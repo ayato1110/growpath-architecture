@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { listConsultations } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
+import { formatDateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -12,16 +13,6 @@ const STATUS_LABEL: Record<string, string> = {
   completed: "Selesai",
   failed: "Gagal",
 };
-
-function formatDate(value: string): string {
-  return new Date(value).toLocaleString("id-ID", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
 
 export default async function LogPage() {
   const token = await getSessionToken();
@@ -63,7 +54,7 @@ export default async function LogPage() {
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="label">{STATUS_LABEL[item.status] ?? item.status}</p>
-                <p className="hint">{formatDate(item.created_at)}</p>
+                <p className="hint">{formatDateTime(item.created_at)}</p>
               </div>
               <p className="mt-2 line-clamp-2">{item.question}</p>
               {item.feedback ? (

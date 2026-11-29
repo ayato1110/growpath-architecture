@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { ApiError, getRoadmap } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
+import { formatDateOnly } from "@/lib/format";
 import type { MilestoneStatus } from "@/types/api";
 
 import { MilestoneForm } from "./milestone-form";
@@ -15,16 +16,6 @@ const STATUS_LABEL: Record<MilestoneStatus, string> = {
   done: "Selesai",
   skipped: "Dilewati",
 };
-
-function formatDate(value: string | null): string | null {
-  if (!value) return null;
-  return new Date(`${value}T00:00:00Z`).toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 export default async function RencanaPage({
   params,
@@ -74,7 +65,7 @@ export default async function RencanaPage({
 
       <div className="grid gap-4">
         {roadmap.milestones.map((milestone) => {
-          const due = formatDate(milestone.due_date);
+          const due = formatDateOnly(milestone.due_date);
           const nextStatus: MilestoneStatus =
             milestone.status === "done" ? "pending" : "done";
           return (

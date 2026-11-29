@@ -9,6 +9,7 @@ import {
   listAssessments,
 } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
+import { formatScore } from "@/lib/format";
 import type { Assessment, AssessmentDetail } from "@/types/api";
 
 import { startAssessmentAction } from "../actions";
@@ -86,7 +87,7 @@ export default async function AsesmenPage() {
           <p className="eyebrow">Asesmen</p>
           <h1 className="h1 mt-2">Asesmen terakhir sudah dinilai</h1>
           <p className="muted mt-2 max-w-[60ch]">
-            Skor {scored.total_score?.toFixed(1)} dari asesmen sebelumnya. Anda
+            Skor {scored.total_score != null ? formatScore(scored.total_score) : "-"} dari asesmen sebelumnya. Anda
             bisa membaca hasilnya atau memulai asesmen baru.
           </p>
         </header>

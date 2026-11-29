@@ -7,6 +7,7 @@ import {
   getScores,
   listAssessments,
 } from "@/lib/api";
+import { clampPercent, formatScore } from "@/lib/format";
 import { getSessionToken } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -40,7 +41,7 @@ export default async function AppHomePage() {
     stepLabel = "Lanjutkan";
   } else if (profile && scores) {
     stepTitle = "Baca hasil dan rencana";
-    stepBody = `Skor ${scores.total_score.toFixed(1)} pada segmen ${scores.segment.name}. Langkah prioritas sudah tersedia.`;
+    stepBody = `Skor ${formatScore(scores.total_score)} pada segmen ${scores.segment.name}. Langkah prioritas sudah tersedia.`;
     stepHref = `/app/hasil/${scores.assessment_id}`;
     stepLabel = "Lihat hasil";
   } else if (profile) {
@@ -83,7 +84,7 @@ export default async function AppHomePage() {
           <div>
             <p className="eyebrow">Skor total</p>
             <p className="mt-1 text-[32px] font-semibold leading-[38px]">
-              {scores.total_score.toFixed(1)}
+              {formatScore(scores.total_score)}
             </p>
             <p className="muted">{scores.segment.name}</p>
           </div>
@@ -93,11 +94,11 @@ export default async function AppHomePage() {
               <div className="mt-2 h-2 w-full rounded-full bg-[var(--rule)]">
                 <div
                   className="h-2 rounded-full bg-[var(--chart-1)]"
-                  style={{ width: `${Math.max(0, Math.min(100, dimension.weighted_score))}%` }}
+                  style={{ width: `${clampPercent(dimension.weighted_score)}%` }}
                 />
               </div>
               <p className="mono mt-1 text-[var(--muted)]">
-                {dimension.weighted_score.toFixed(1)}
+                {formatScore(dimension.weighted_score)}
               </p>
             </div>
           ))}
