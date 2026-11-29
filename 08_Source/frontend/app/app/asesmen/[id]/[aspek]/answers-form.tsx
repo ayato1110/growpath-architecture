@@ -1,14 +1,19 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 
 import type { Criterion } from "@/types/api";
 
-import { saveAnswersAction, type FormState } from "../../../actions";
+import {
+  autosaveAnswersAction,
+  saveAnswersAction,
+  type FormState,
+} from "../../../actions";
 
 const initialState: FormState = {};
 
 type Answers = Record<string, Record<string, unknown>>;
+type SaveState = "idle" | "saving" | "saved" | "error";
 
 export function AnswersForm({
   assessmentId,
@@ -27,9 +32,64 @@ export function AnswersForm({
     saveAnswersAction.bind(null, assessmentId, dimensionCode),
     initialState,
   );
+  const [saveState, setSaveState] = useState<SaveState>("idle");
+  const [savedAt, setSavedAt] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [, startTransition] = useTransition();
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
+  function scheduleSave() {
+    if (timer.current) clearTimeout(timer.current);
+    setSaveState("saving");
+    timer.current = setTimeout(() => {
+      const form = formRef.current;
+      if (!form) return;
+      const formData = new FormData(form);
+      startTransition(async () => {
+        const result = await autosaveAnswersAction(assessmentId, formData);
+        if (result.error) {
+          setSaveState("error");
+          return;
+        }
+        setSavedAt(
+          new Date().toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        );
+        setSaveState("saved");
+      });
+    }, 800);
+  }
 
   return (
-    <form action={action} className="grid gap-4">
+    <form
+      ref={formRef}
+      action={action}
+      onChange={scheduleSave}
+      className="grid gap-4"
+    >
+      <p
+        role={saveState === "error" ? "alert" : "status"}
+        aria-live="polite"
+        className={saveState === "error" ? "error-text" : "hint"}
+      >
+        {saveState === "idle"
+          ? "Jawaban tersimpan otomatis saat Anda mengubahnya."
+          : null}
+        {saveState === "saving" ? "Menyimpan…" : null}
+        {saveState === "saved" ? `Tersimpan ${savedAt}` : null}
+        {saveState === "error"
+          ? "Gagal menyimpan. Jawaban tetap di halaman ini. Ubah lagi setelah koneksi pulih."
+          : null}
+      </p>
+
       {criteria.map((criterion) => {
         const answer = answers[String(criterion.id)] ?? {};
         return (
@@ -86,7 +146,10 @@ export function AnswersForm({
                       type="radio"
                       name={`c_${criterion.id}`}
                       value={option.code}
-                      defaultChecked={answer.option === option.code}
+                      defaultChecked={
+                        answer.option === option.code ||
+                        answer.value === option.code
+                      }
                       required
                     />
                     <span>{option.label}</span>

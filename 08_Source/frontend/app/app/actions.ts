@@ -88,6 +88,61 @@ export async function startAssessmentAction(): Promise<void> {
   redirect("/app/asesmen");
 }
 
+type AnswerInput = {
+  criterion_id: number;
+  raw_value: Record<string, unknown>;
+};
+
+function collectAnswers(
+  formData: FormData,
+  onlyAnswered: boolean,
+): AnswerInput[] {
+  const criterionIds = formData.getAll("criterion_id").map(Number);
+  const answers: AnswerInput[] = [];
+
+  for (const criterionId of criterionIds) {
+    const inputType = String(formData.get(`type_${criterionId}`) ?? "");
+    const field = `c_${criterionId}`;
+    if (inputType === "multi_select") {
+      const options = formData.getAll(field).map(String);
+      if (onlyAnswered && options.length === 0) continue;
+      answers.push({
+        criterion_id: criterionId,
+        raw_value: { options },
+      });
+    } else if (inputType === "number") {
+      const raw = formData.get(field);
+      const value = Number(raw);
+      if (
+        onlyAnswered &&
+        (raw === null || String(raw).trim() === "" || !Number.isFinite(value))
+      ) {
+        continue;
+      }
+      answers.push({
+        criterion_id: criterionId,
+        raw_value: { value },
+      });
+    } else if (inputType === "boolean") {
+      const raw = formData.get(field);
+      if (onlyAnswered && (raw === null || String(raw) === "")) continue;
+      answers.push({
+        criterion_id: criterionId,
+        raw_value: { value: String(raw) === "true" },
+      });
+    } else {
+      const option = String(formData.get(field) ?? "");
+      if (onlyAnswered && option === "") continue;
+      answers.push({
+        criterion_id: criterionId,
+        raw_value: { option },
+      });
+    }
+  }
+
+  return answers;
+}
+
 export async function saveAnswersAction(
   assessmentId: string,
   dimensionCode: string,
@@ -95,37 +150,9 @@ export async function saveAnswersAction(
   formData: FormData,
 ): Promise<FormState> {
   const token = await requireToken();
-  const criterionIds = formData.getAll("criterion_id").map(Number);
-  const answers: { criterion_id: number; raw_value: Record<string, unknown> }[] = [];
-
-  for (const criterionId of criterionIds) {
-    const inputType = String(formData.get(`type_${criterionId}`) ?? "");
-    const field = `c_${criterionId}`;
-    if (inputType === "multi_select") {
-      answers.push({
-        criterion_id: criterionId,
-        raw_value: { options: formData.getAll(field).map(String) },
-      });
-    } else if (inputType === "number") {
-      answers.push({
-        criterion_id: criterionId,
-        raw_value: { value: Number(formData.get(field)) },
-      });
-    } else if (inputType === "boolean") {
-      answers.push({
-        criterion_id: criterionId,
-        raw_value: { value: String(formData.get(field)) === "true" },
-      });
-    } else {
-      answers.push({
-        criterion_id: criterionId,
-        raw_value: { option: String(formData.get(field) ?? "") },
-      });
-    }
-  }
 
   try {
-    await saveAnswers(token, assessmentId, answers);
+    await saveAnswers(token, assessmentId, collectAnswers(formData, false));
   } catch (error) {
     return { error: messageOf(error) };
   }
@@ -134,6 +161,22 @@ export async function saveAnswersAction(
       ? `/app/asesmen/${assessmentId}/pasar`
       : `/app/asesmen/${assessmentId}/tinjau`,
   );
+}
+
+export async function autosaveAnswersAction(
+  assessmentId: string,
+  formData: FormData,
+): Promise<FormState> {
+  const token = await requireToken();
+  const answers = collectAnswers(formData, true);
+  if (answers.length === 0) return { ok: true };
+
+  try {
+    await saveAnswers(token, assessmentId, answers);
+  } catch (error) {
+    return { error: messageOf(error) };
+  }
+  return { ok: true };
 }
 
 export async function submitAssessmentAction(
