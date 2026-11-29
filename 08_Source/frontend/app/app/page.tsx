@@ -4,11 +4,13 @@ import { redirect } from "next/navigation";
 import {
   getAssessment,
   getProfileOrNull,
+  getRoadmap,
   getScores,
   listAssessments,
 } from "@/lib/api";
-import { clampPercent, formatScore } from "@/lib/format";
 import { getSessionToken } from "@/lib/auth";
+import { clampPercent, formatScore } from "@/lib/format";
+import { ProgressPath } from "@/components/app/progress-path";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +29,37 @@ export default async function AppHomePage() {
     latest && latest.status === "scored"
       ? await getScores(token, latest.id)
       : null;
+  const roadmap =
+    latest && latest.status === "scored"
+      ? await getRoadmap(token, latest.id).catch(() => null)
+      : null;
+  const milestonesDone =
+    roadmap?.milestones.filter((item) => item.status === "done").length ?? 0;
+  const milestonesTotal = roadmap?.milestones.length ?? 0;
+  const assessmentDone = latest?.status === "scored";
+  const planDone = milestonesTotal > 0 && milestonesDone === milestonesTotal;
+  const progressSteps = [
+    {
+      label: "Asesmen",
+      state: assessmentDone ? ("done" as const) : ("current" as const),
+    },
+    {
+      label: "Rencana",
+      state: !assessmentDone
+        ? ("upcoming" as const)
+        : planDone
+          ? ("done" as const)
+          : ("current" as const),
+    },
+    {
+      label: "Progres",
+      state: planDone
+        ? ("done" as const)
+        : milestonesDone > 0
+          ? ("current" as const)
+          : ("upcoming" as const),
+    },
+  ];
 
   let stepTitle = "Lengkapi data usaha";
   let stepBody =
@@ -77,6 +110,10 @@ export default async function AppHomePage() {
         <Link className="button-primary mt-6 sm:w-auto" href={stepHref}>
           {stepLabel}
         </Link>
+
+        <div className="mt-8 border-t border-[var(--rule)] pt-5">
+          <ProgressPath steps={progressSteps} />
+        </div>
       </section>
 
       {scores ? (
