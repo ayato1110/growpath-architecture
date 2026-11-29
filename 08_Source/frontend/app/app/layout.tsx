@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { BottomNav } from "@/components/app/bottom-nav";
 import { getSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -74,21 +75,12 @@ export default async function AppLayout({
             </button>
           </form>
         </header>
-        <nav
-          aria-label="Navigasi utama"
-          className="flex gap-4 overflow-x-auto border-b border-[var(--border)] bg-[var(--surface)] px-5 py-3 sm:hidden"
-        >
-          {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <main className="mx-auto w-full max-w-[1120px] px-5 py-8 sm:px-8 sm:py-10">
+        <main className="mx-auto w-full max-w-[1120px] px-5 pb-24 pt-8 sm:px-8 sm:pb-10 sm:pt-10">
           {children}
         </main>
       </div>
+
+      <BottomNav />
     </div>
   );
 }
