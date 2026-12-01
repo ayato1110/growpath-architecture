@@ -49,7 +49,7 @@ export default async function AppLayout({
 
       <div className="min-w-0 flex-1">
         <header className="flex h-12 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-5 lg:hidden">
-          <Link className="brand" href="/app">
+          <Link className="brand flex min-h-[44px] items-center" href="/app">
             Growpath
           </Link>
           <form action="/api/logout" method="post">
