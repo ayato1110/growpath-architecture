@@ -6,13 +6,19 @@ import { redirect } from "next/navigation";
 import {
   ApiError,
   createAssessment,
+  createConsultation,
   saveAnswers,
   saveProfile,
+  sendFeedback,
   submitAssessment,
   updateMilestone,
 } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
-import type { MilestoneStatus, ProfileInput } from "@/types/api";
+import type {
+  FeedbackValue,
+  MilestoneStatus,
+  ProfileInput,
+} from "@/types/api";
 
 export type FormState = { error?: string; ok?: boolean };
 
@@ -87,7 +93,10 @@ type AnswerInput = {
   raw_value: Record<string, unknown>;
 };
 
-function collectAnswers(formData: FormData, onlyAnswered: boolean): AnswerInput[] {
+function collectAnswers(
+  formData: FormData,
+  onlyAnswered: boolean,
+): AnswerInput[] {
   const criterionIds = formData.getAll("criterion_id").map(Number);
   const answers: AnswerInput[] = [];
 
@@ -97,7 +106,10 @@ function collectAnswers(formData: FormData, onlyAnswered: boolean): AnswerInput[
     if (inputType === "multi_select") {
       const options = formData.getAll(field).map(String);
       if (onlyAnswered && options.length === 0) continue;
-      answers.push({ criterion_id: criterionId, raw_value: { options } });
+      answers.push({
+        criterion_id: criterionId,
+        raw_value: { options },
+      });
     } else if (inputType === "number") {
       const raw = formData.get(field);
       const value = Number(raw);
@@ -107,7 +119,10 @@ function collectAnswers(formData: FormData, onlyAnswered: boolean): AnswerInput[
       ) {
         continue;
       }
-      answers.push({ criterion_id: criterionId, raw_value: { value } });
+      answers.push({
+        criterion_id: criterionId,
+        raw_value: { value },
+      });
     } else if (inputType === "boolean") {
       const raw = formData.get(field);
       if (onlyAnswered && (raw === null || String(raw) === "")) continue;
@@ -118,7 +133,10 @@ function collectAnswers(formData: FormData, onlyAnswered: boolean): AnswerInput[
     } else {
       const option = String(formData.get(field) ?? "");
       if (onlyAnswered && option === "") continue;
-      answers.push({ criterion_id: criterionId, raw_value: { option } });
+      answers.push({
+        criterion_id: criterionId,
+        raw_value: { option },
+      });
     }
   }
 
@@ -132,10 +150,9 @@ export async function saveAnswersAction(
   formData: FormData,
 ): Promise<FormState> {
   const token = await requireToken();
-  const answers = collectAnswers(formData, false);
 
   try {
-    await saveAnswers(token, assessmentId, answers);
+    await saveAnswers(token, assessmentId, collectAnswers(formData, false));
   } catch (error) {
     return { error: messageOf(error) };
   }
@@ -189,4 +206,36 @@ export async function updateMilestoneAction(
   }
   revalidatePath(`/app/rencana/${assessmentId}`);
   return { ok: true };
+}
+
+
+export async function askConsultationAction(
+  assessmentId: string,
+  _state: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const token = await requireToken();
+  const question = text(formData, "question");
+  let consultation;
+  try {
+    consultation = await createConsultation(token, assessmentId, question);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 503) {
+      return {
+        error: "Layanan AI belum siap. Coba lagi setelah konfigurasi selesai.",
+      };
+    }
+    return { error: messageOf(error) };
+  }
+  redirect(`/app/konsultasi/${consultation.id}`);
+}
+
+export async function feedbackAction(
+  consultationId: string,
+  value: FeedbackValue,
+): Promise<void> {
+  const token = await requireToken();
+  await sendFeedback(token, consultationId, value);
+  revalidatePath(`/app/konsultasi/${consultationId}`);
+  revalidatePath("/app/log");
 }
