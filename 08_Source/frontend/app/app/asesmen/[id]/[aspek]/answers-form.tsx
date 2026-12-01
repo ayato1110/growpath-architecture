@@ -93,10 +93,18 @@ export function AnswersForm({
       {criteria.map((criterion) => {
         const answer = answers[String(criterion.id)] ?? {};
         return (
-          <fieldset key={criterion.id} className="sheet p-6 sm:p-7">
-            <legend className="px-1 text-[16px] font-medium leading-[22px]">
+          <div
+            key={criterion.id}
+            role="group"
+            aria-labelledby={`criterion-${criterion.id}-label`}
+            className="sheet p-6 sm:p-7"
+          >
+            <p
+              id={`criterion-${criterion.id}-label`}
+              className="text-[16px] font-medium leading-[22px]"
+            >
               {criterion.question}
-            </legend>
+            </p>
             <input
               type="hidden"
               name="criterion_id"
@@ -200,7 +208,7 @@ export function AnswersForm({
                 ))}
               </div>
             ) : null}
-          </fieldset>
+          </div>
         );
       })}
 
