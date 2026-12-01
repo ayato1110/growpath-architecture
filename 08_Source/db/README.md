@@ -44,3 +44,32 @@ python 08_Source/db/run_sql.py 08_Source/db/migrations/001_init.sql 08_Source/db
 ```
 
 `DATABASE_URL` dibaca dari environment. `001_init.sql` menghapus tabel Growpath, jadi jangan jalankan tanpa `--yes` di database berisi data.
+
+## Transaksi proses kritis
+
+Proses kritis P14 adalah submit asesmen: menulis skor per kriteria, skor per dimensi, segmen, dan roadmap. Semua penulisan itu berjalan dalam satu transaksi.
+
+- `08_Source/backend/app/services/assessment.py` memanggil repository dengan `commit=False`.
+- Hanya ada satu `session.commit()` di akhir, setelah skor dan roadmap siap.
+- Kalau satu langkah gagal, commit tidak pernah terjadi dan sesi ditutup tanpa perubahan. Tidak ada skor yang tertinggal tanpa roadmap.
+
+Bukti: `08_Source/backend/tests/test_assessment_transaction.py` memuat tiga tes.
+
+| Tes | Yang dibuktikan |
+|---|---|
+| `test_kegagalan_saat_simpan_skor_tidak_commit` | Gagal menulis skor, tidak ada commit |
+| `test_kegagalan_saat_simpan_roadmap_tidak_commit` | Skor sudah ditulis lalu roadmap gagal, tetap tidak ada commit |
+| `test_asesmen_tidak_lengkap_ditolak_sebelum_menulis` | Validasi menolak lebih dulu, belum ada penulisan |
+
+Jalankan dengan:
+
+```bash
+cd 08_Source/backend
+python -m pytest -q tests/test_assessment_transaction.py
+```
+
+## Kenapa tidak ada stored procedure
+
+Aturan skor dan pemilihan rekomendasi ada di Python (`services/scoring.py` dan `services/recommendation.py`). Tujuannya dua: bisa diuji tanpa database, dan dipakai bersama oleh API. Menyalin aturan yang sama ke PL/pgSQL membuat dua sumber kebenaran yang mudah menyimpang, sementara batas transaksi sudah dijaga oleh satu commit di lapisan aplikasi.
+
+Procedure baru masuk akal kalau nanti ada klien yang menulis langsung ke database di luar API, misalnya proses batch. Sampai itu ada, keputusan ini dicatat dan tidak diubah diam-diam.
