@@ -35,8 +35,8 @@ export default async function AppLayout({
 
   return (
     <div className="min-h-dvh sm:flex">
-      <aside className="hidden border-r border-[var(--border)] bg-[var(--surface)] p-5 lg:flex lg:w-[228px] lg:flex-col">
-        <Link className="brand" href="/app">
+      <aside className="hidden border-r border-[var(--border)] bg-[var(--surface)] p-5 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[228px] lg:flex-col lg:self-start lg:overflow-y-auto">
+        <Link className="brand px-3" href="/app">
           Growpath
         </Link>
         <SideNav />
