@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { ApiError, getAssessment, getRoadmap, getScores } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
+import { clampPercent, formatScore } from "@/lib/format";
 import type { Roadmap } from "@/types/api";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,7 @@ export default async function HasilPage({
       <section className="sheet p-6 sm:p-8">
         <p className="eyebrow">Skor total</p>
         <p className="mt-2 text-[40px] font-semibold leading-[46px]">
-          {scores.total_score.toFixed(1)}
+          {formatScore(scores.total_score)}
         </p>
         <p className="h2 mt-1">{scores.segment.name}</p>
         <p className="muted mt-2 max-w-[60ch]">
@@ -60,17 +61,14 @@ export default async function HasilPage({
               <div className="flex items-baseline justify-between gap-4">
                 <p className="label">{dimension.dimension_name}</p>
                 <p className="mono text-[var(--muted)]">
-                  {dimension.weighted_score.toFixed(1)}
+                  {formatScore(dimension.weighted_score)}
                 </p>
               </div>
               <div className="mt-2 h-2 w-full rounded-full bg-[var(--rule)]">
                 <div
                   className="h-2 rounded-full bg-[var(--chart-1)]"
                   style={{
-                    width: `${Math.max(
-                      0,
-                      Math.min(100, dimension.weighted_score),
-                    )}%`,
+                    width: `${clampPercent(dimension.weighted_score)}%`,
                   }}
                 />
               </div>

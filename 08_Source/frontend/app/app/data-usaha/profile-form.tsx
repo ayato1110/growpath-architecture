@@ -5,6 +5,8 @@ import { useActionState } from "react";
 
 import type { Profile } from "@/types/api";
 
+import { clampPercent, formatPercent } from "@/lib/format";
+
 import { saveProfileAction, type FormState } from "../actions";
 
 const SECTORS: { value: string; label: string }[] = [
@@ -41,13 +43,13 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
           <div className="flex items-baseline justify-between gap-4">
             <p className="label">Kelengkapan data</p>
             <p className="mono text-[var(--muted)]">
-              {profile.completeness_pct.toFixed(0)}%
+              {formatPercent(profile.completeness_pct)}%
             </p>
           </div>
           <div className="mt-2 h-2 w-full rounded-full bg-[var(--rule)]">
             <div
               className="h-2 rounded-full bg-[var(--accent)]"
-              style={{ width: `${profile.completeness_pct}%` }}
+              style={{ width: `${clampPercent(profile.completeness_pct)}%` }}
             />
           </div>
         </div>

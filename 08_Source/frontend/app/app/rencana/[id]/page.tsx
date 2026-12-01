@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 
 import { ApiError, getRoadmap } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
+import { formatDateOnly } from "@/lib/format";
+import { ProgressPath } from "@/components/app/progress-path";
 import type { MilestoneStatus } from "@/types/api";
 
 import { MilestoneForm } from "./milestone-form";
@@ -15,16 +17,6 @@ const STATUS_LABEL: Record<MilestoneStatus, string> = {
   done: "Selesai",
   skipped: "Dilewati",
 };
-
-function formatDate(value: string | null): string | null {
-  if (!value) return null;
-  return new Date(`${value}T00:00:00Z`).toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 export default async function RencanaPage({
   params,
@@ -58,6 +50,22 @@ export default async function RencanaPage({
   }
 
   const done = roadmap.milestones.filter((item) => item.status === "done").length;
+  const planDone = roadmap.milestones.length > 0 && done === roadmap.milestones.length;
+  const pathSteps = [
+    { label: "Asesmen", state: "done" as const },
+    {
+      label: "Rencana",
+      state: planDone ? ("done" as const) : ("current" as const),
+    },
+    {
+      label: "Progres",
+      state: planDone
+        ? ("done" as const)
+        : done > 0
+          ? ("current" as const)
+          : ("upcoming" as const),
+    },
+  ];
 
   return (
     <div className="grid gap-6">
@@ -72,9 +80,13 @@ export default async function RencanaPage({
         </p>
       </header>
 
+      <section className="sheet p-5 sm:p-6">
+        <ProgressPath steps={pathSteps} />
+      </section>
+
       <div className="grid gap-4">
         {roadmap.milestones.map((milestone) => {
-          const due = formatDate(milestone.due_date);
+          const due = formatDateOnly(milestone.due_date);
           const nextStatus: MilestoneStatus =
             milestone.status === "done" ? "pending" : "done";
           return (

@@ -50,8 +50,9 @@ export default async function AspectPage({
         </p>
         <h1 className="h1 mt-2">{aspect.name}</h1>
         <p className="muted mt-2 max-w-[60ch]">
-          {criteria.length} pertanyaan. Jawaban tersimpan saat Anda menekan
-          tombol di bawah.
+          {criteria.length} pertanyaan. Jawaban tersimpan otomatis saat Anda
+          mengubahnya. Tombol di bawah menyimpan aspek ini lalu pindah ke
+          langkah berikutnya.
         </p>
       </header>
 

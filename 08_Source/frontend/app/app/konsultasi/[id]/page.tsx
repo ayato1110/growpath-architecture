@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { ApiError, getConsultation } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
+import { formatDateTime } from "@/lib/format";
 
 import { feedbackAction } from "../../actions";
 
@@ -14,16 +15,6 @@ const STATUS_LABEL: Record<string, string> = {
   completed: "Selesai",
   failed: "Gagal",
 };
-
-function formatDate(value: string): string {
-  return new Date(value).toLocaleString("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
 
 export default async function KonsultasiDetailPage({
   params,
@@ -61,7 +52,7 @@ export default async function KonsultasiDetailPage({
       <header>
         <p className="eyebrow">Konsultasi / {STATUS_LABEL[consultation.status]}</p>
         <h1 className="h1 mt-2">Jawaban untuk pertanyaan Anda</h1>
-        <p className="hint mt-2">{formatDate(consultation.created_at)}</p>
+        <p className="hint mt-2">{formatDateTime(consultation.created_at)}</p>
       </header>
 
       <section className="sheet p-6 sm:p-8">

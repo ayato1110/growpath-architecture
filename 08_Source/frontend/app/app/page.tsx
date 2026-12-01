@@ -4,10 +4,13 @@ import { redirect } from "next/navigation";
 import {
   getAssessment,
   getProfileOrNull,
+  getRoadmap,
   getScores,
   listAssessments,
 } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
+import { clampPercent, formatScore } from "@/lib/format";
+import { ProgressPath } from "@/components/app/progress-path";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +29,37 @@ export default async function AppHomePage() {
     latest && latest.status === "scored"
       ? await getScores(token, latest.id)
       : null;
+  const roadmap =
+    latest && latest.status === "scored"
+      ? await getRoadmap(token, latest.id).catch(() => null)
+      : null;
+  const milestonesDone =
+    roadmap?.milestones.filter((item) => item.status === "done").length ?? 0;
+  const milestonesTotal = roadmap?.milestones.length ?? 0;
+  const assessmentDone = latest?.status === "scored";
+  const planDone = milestonesTotal > 0 && milestonesDone === milestonesTotal;
+  const progressSteps = [
+    {
+      label: "Asesmen",
+      state: assessmentDone ? ("done" as const) : ("current" as const),
+    },
+    {
+      label: "Rencana",
+      state: !assessmentDone
+        ? ("upcoming" as const)
+        : planDone
+          ? ("done" as const)
+          : ("current" as const),
+    },
+    {
+      label: "Progres",
+      state: planDone
+        ? ("done" as const)
+        : milestonesDone > 0
+          ? ("current" as const)
+          : ("upcoming" as const),
+    },
+  ];
 
   let stepTitle = "Lengkapi data usaha";
   let stepBody =
@@ -40,7 +74,7 @@ export default async function AppHomePage() {
     stepLabel = "Lanjutkan";
   } else if (profile && scores) {
     stepTitle = "Baca hasil dan rencana";
-    stepBody = `Skor ${scores.total_score.toFixed(1)} pada segmen ${scores.segment.name}. Langkah prioritas sudah tersedia.`;
+    stepBody = `Skor ${formatScore(scores.total_score)} pada segmen ${scores.segment.name}. Langkah prioritas sudah tersedia.`;
     stepHref = `/app/hasil/${scores.assessment_id}`;
     stepLabel = "Lihat hasil";
   } else if (profile) {
@@ -76,6 +110,10 @@ export default async function AppHomePage() {
         <Link className="button-primary mt-6 sm:w-auto" href={stepHref}>
           {stepLabel}
         </Link>
+
+        <div className="mt-8 border-t border-[var(--rule)] pt-5">
+          <ProgressPath steps={progressSteps} />
+        </div>
       </section>
 
       {scores ? (
@@ -83,7 +121,7 @@ export default async function AppHomePage() {
           <div>
             <p className="eyebrow">Skor total</p>
             <p className="mt-1 text-[32px] font-semibold leading-[38px]">
-              {scores.total_score.toFixed(1)}
+              {formatScore(scores.total_score)}
             </p>
             <p className="muted">{scores.segment.name}</p>
           </div>
@@ -93,11 +131,11 @@ export default async function AppHomePage() {
               <div className="mt-2 h-2 w-full rounded-full bg-[var(--rule)]">
                 <div
                   className="h-2 rounded-full bg-[var(--chart-1)]"
-                  style={{ width: `${Math.max(0, Math.min(100, dimension.weighted_score))}%` }}
+                  style={{ width: `${clampPercent(dimension.weighted_score)}%` }}
                 />
               </div>
               <p className="mono mt-1 text-[var(--muted)]">
-                {dimension.weighted_score.toFixed(1)}
+                {formatScore(dimension.weighted_score)}
               </p>
             </div>
           ))}
