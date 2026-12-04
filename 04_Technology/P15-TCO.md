@@ -37,14 +37,16 @@ Risiko: database bisa pause, tidak ada backup harian, deployment bisa terlindung
 |---|---|---:|---:|
 | Frontend + backend | Vercel Pro | $20 | $240 |
 | Database | Supabase Pro (Micro) | $25 | $300 |
-| AI | Gemini 3.5 Flash-Lite berbayar | ±$1,92 | ±$23 |
+| AI | Gemini 3.5 Flash-Lite berbayar | ±$1,92 | ±$23,04 |
 | Monitoring | Sentry Team | $26 | $312 |
 | Domain | `.id` (estimasi) | ±$1 | ±$12 |
 | CDN/WAF | Cloudflare Free | $0 | $0 |
-| **Total** | | **±$72,92** | **±$887** |
-| **Dengan kontingensi 20%** | | **±$87,50** | **±$1.064** |
+| **Total** | | **±$73,92** | **±$887,04** |
+| **Dengan kontingensi 20%** | | **±$88,70** | **±$1.064,45** |
 
-Dalam rupiah: sekitar **Rp1,2 juta/bulan** atau **Rp14,4 juta/tahun** sebelum kontingensi; sekitar **Rp17,6 juta/tahun** dengan kontingensi.
+Dalam rupiah: sekitar **Rp1,22 juta/bulan** atau **Rp14,64 juta/tahun** sebelum kontingensi; sekitar **Rp1,46 juta/bulan** atau **Rp17,56 juta/tahun** dengan kontingensi.
+
+Total bulanan: $20 + $25 + $1,92 + $26 + $1 = $73,92. Total 12 bulan: $73,92 × 12 = $887,04. Kontingensi dihitung dari nilai sebelum pembulatan: $73,92 × 1,20 = $88,704/bulan dan $887,04 × 1,20 = $1.064,448/tahun. Nilai tabel dibulatkan ke dua desimal; konversi rupiah memakai kurs asumsi Rp16.500/USD.
 
 Perhitungan AI: 1.000 konsultasi × 2.000 token input = 2 juta token × $0,30/1 juta = $0,60. Output 0,4 juta token × $2,50/1 juta = $1,00. Retry 20% menjadi ±$1,92.
 
