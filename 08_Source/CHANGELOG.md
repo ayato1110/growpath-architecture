@@ -16,3 +16,8 @@
 - P14 staging: `render.yaml` dan `04_Technology/P14-Staging-Deployment.md`.
 - P14 bukti: 15 test case, skrip smoke test, audit kontribusi, dan checklist Gate 2 di `07_Evidence/P14/`.
 - Fitur Must ketiga dan keempat dibangun setelah P14.
+- P15 asesmen: mengaktifkan 31 kriteria pada lima aspek dan satu konfigurasi aspek frontend.
+- P15 rekomendasi: menambahkan teks aksi untuk 19 kriteria Proses Internal, Lingkungan, dan Keuangan.
+- P15 dashboard: menambahkan aktivitas terakhir dan menjaga skor dari asesmen terakhir saat ada draf baru.
+- P15 waktu: menampilkan waktu aktivitas dan log dalam zona Asia/Jakarta.
+- P15 bukti: menambahkan tes cakupan rekomendasi 31 kriteria dan uji end-to-end 31/31.

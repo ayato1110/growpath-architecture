@@ -16,8 +16,6 @@ from app.models import (
 )
 from app.services.scoring import AnswerScore
 
-SCORED_DIMENSION_CODES = ("PSY", "PAS")
-
 
 def get_for_tenant(
     session: Session, assessment_id: UUID, tenant_id: UUID
@@ -71,7 +69,6 @@ def list_criteria(session: Session) -> list[tuple[Criterion, Dimension]]:
         select(Criterion, Dimension)
         .join(Dimension, Dimension.id == Criterion.dimension_id)
         .where(
-            Dimension.code.in_(SCORED_DIMENSION_CODES),
             Dimension.is_scored.is_(True),
             Criterion.is_active.is_(True),
         )

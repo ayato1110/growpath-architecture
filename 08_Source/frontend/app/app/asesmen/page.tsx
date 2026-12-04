@@ -8,6 +8,7 @@ import {
   getProfileOrNull,
   listAssessments,
 } from "@/lib/api";
+import { ASSESSMENT_ASPECTS } from "@/lib/assessment-aspects";
 import { getSessionToken } from "@/lib/auth";
 import { formatScore } from "@/lib/format";
 import type { Assessment, AssessmentDetail } from "@/types/api";
@@ -15,21 +16,6 @@ import type { Assessment, AssessmentDetail } from "@/types/api";
 import { startAssessmentAction } from "../actions";
 
 export const dynamic = "force-dynamic";
-
-const ASPECTS = [
-  {
-    code: "PSY",
-    slug: "psikografi",
-    name: "Psikografi",
-    description: "Motif, alasan memilih bidang usaha, dan sikap terhadap risiko.",
-  },
-  {
-    code: "PAS",
-    slug: "pasar",
-    name: "Pasar",
-    description: "Branding, saluran penjualan, cakupan pasar, dan kesiapan bersaing.",
-  },
-];
 
 export default async function AsesmenPage() {
   const token = await getSessionToken();
@@ -136,7 +122,7 @@ export default async function AsesmenPage() {
         <p className="eyebrow">Asesmen</p>
         <h1 className="h1 mt-2">Apa kondisi usaha Anda saat ini?</h1>
         <p className="muted mt-2 max-w-[60ch]">
-          Dua aspek, {detail.criteria.length} pertanyaan. Jawaban tersimpan
+          Lima aspek, {detail.criteria.length} pertanyaan. Jawaban tersimpan
           sebagai draf dan bisa dilanjutkan kapan saja.
         </p>
       </header>
@@ -159,14 +145,14 @@ export default async function AsesmenPage() {
       </div>
 
       <div className="grid gap-4">
-        {ASPECTS.map((aspect, index) => {
+        {ASSESSMENT_ASPECTS.map((aspect, index) => {
           const criteria = criteriaByCode.get(aspect.code) ?? [];
           const filled = criteria.filter((item) => answered.has(item.id)).length;
           const complete = filled === criteria.length;
           return (
             <section key={aspect.code} className="sheet p-6 sm:p-8">
               <p className="eyebrow">
-                Aspek {index + 1} dari {ASPECTS.length}
+                Aspek {index + 1} dari {ASSESSMENT_ASPECTS.length}
               </p>
               <h2 className="h2 mt-2">{aspect.name}</h2>
               <p className="muted mt-2 max-w-[60ch]">{aspect.description}</p>

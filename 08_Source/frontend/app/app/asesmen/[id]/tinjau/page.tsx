@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { getAssessment } from "@/lib/api";
+import { aspectByCode } from "@/lib/assessment-aspects";
 import { getSessionToken } from "@/lib/auth";
 import type { AssessmentAnswer, Criterion } from "@/types/api";
 
@@ -84,17 +85,19 @@ export default async function TinjauPage({
         const criteria = detail.criteria.filter(
           (criterion) => criterion.dimension_code === dimension.dimension_code,
         );
-        const slug = dimension.dimension_code === "PSY" ? "psikografi" : "pasar";
+        const aspect = aspectByCode(dimension.dimension_code);
         return (
           <section key={dimension.dimension_code} className="sheet p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="h2">{dimension.dimension_name}</h2>
-              <Link
-                className="button-secondary sm:w-auto"
-                href={`/app/asesmen/${id}/${slug}`}
-              >
-                Ubah
-              </Link>
+              {aspect ? (
+                <Link
+                  className="button-secondary sm:w-auto"
+                  href={`/app/asesmen/${id}/${aspect.slug}`}
+                >
+                  Ubah
+                </Link>
+              ) : null}
             </div>
             <dl className="mt-4 grid gap-4">
               {criteria.map((criterion) => {
