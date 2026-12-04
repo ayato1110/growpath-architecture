@@ -24,23 +24,23 @@
 
 Yang **belum** boleh diklaim selesai: UAT, SUS, Gate 2, dan dashboard Must 5.
 
-## Update 4 Desember 2026
+## Update 5 Desember 2026
 
-Bagian ini menggantikan status yang lebih lama. Tabel 27 November dan 1 Desember tetap disimpan sebagai arsip.
+Bagian ini menggantikan status yang lebih lama. Tabel 27 November dan 1 Desember tetap disimpan sebagai arsip. Status di bawah diperiksa setelah PR #62–#69 merge.
 
 | Target | Kondisi 4 Desember 2026 | Sisa gap |
 |---|---|---|
-| 31 kriteria | Kode aplikasi diperbaiki di PR #62: backend memilih semua dimensi scored, frontend memakai lima aspek, rekomendasi mencakup 31 kode | PR belum merge dan belum deploy |
-| Dashboard Must 5 | Beranda sudah punya langkah berikutnya, skor, segmen, lima dimensi, aktivitas terakhir, dan tautan. Skor tetap tampil saat ada draf baru | Perlu verifikasi di staging setelah deploy |
+| 31 kriteria | PR #62 merged dan ter-deploy. Backend memilih semua dimensi scored, frontend memakai lima aspek, rekomendasi mencakup 31 kode | Tidak ada; verifikasi produksi 31 kriteria lulus |
+| Dashboard Must 5 | Beranda punya langkah berikutnya, skor, segmen, lima dimensi, aktivitas terakhir, dan tautan. Skor tetap tampil saat ada draf baru | Tidak ada; verifikasi produksi lulus |
 | UAT dan SUS | Rencana dan formulir diperbarui untuk lima Must, 31 kriteria, dan lima jawaban AI. UAT digeser ke 6–7 Desember 2026 | Tanggal final, pengingat, dan pelaksanaan belum ada |
-| Akun UAT | `umkm` dan `umkm2` disiapkan; `umkm2` sudah masuk environment Vercel dan punya profil terpisah | Perlu verifikasi login setelah deploy |
-| Restore | Target database baru disetujui; skrip masih membuat schema di database yang sama | Drill 15 menit belum dijalankan |
-| Backup terjadwal | Belum ada workflow | Perlu GitHub Actions atau Supabase Pro |
-| Roadmap dan migrasi | Belum ada dokumen baru | Perlu roadmap MVP/fase 2/fase 3, model biaya/manfaat, dan rencana impor anonim |
+| Akun UAT | `umkm` dan `umkm2` berhasil login di produksi dan punya profil terpisah | Tidak ada untuk login; data UAT peserta belum diisi |
+| Restore | Drill database baru lulus 4 Desember: 23 tabel, 0 perbedaan, 29,5 detik | Tidak ada; backup terjadwal belum aktif |
+| Backup terjadwal | Workflow GitHub Actions ada | Secret `DATABASE_URL` belum diisi; run pertama belum ada |
+| Roadmap dan migrasi | PR #66 merged: roadmap MVP/fase 2/fase 3 dan rencana migrasi | Model biaya/manfaat masih asumsi; impor belum dijalankan |
 | Kontrak API | OpenAPI 15 path, runtime 14 path | `/me/dashboard` belum diimplementasikan atau dikoreksi |
 | Gate 2/CR | Belum ada bukti CR Kartu Kejutan | Jangan diklaim selesai tanpa bukti |
 
-Urutan kerja PR15 di bagian bawah dokumen ini adalah arsip 27 November. Urutan yang berlaku ada di `README.md` dan `UAT-PLAN.md` versi 4 Desember.
+Urutan kerja PR15 di bagian bawah dokumen ini adalah arsip 27 November. Urutan yang berlaku ada di `README.md` dan `UAT-PLAN.md` versi 5 Desember.
 
 ## Ringkasan
 

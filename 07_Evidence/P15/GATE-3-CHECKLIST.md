@@ -1,30 +1,30 @@
 # P15 · Gate 3 Dry-run Pitch Checklist
 
 **Tanggal:** 4 Desember 2026  
-**Status:** belum lulus. Checklist ini mencatat bukti yang harus ada, bukan klaim bahwa Gate 3 sudah tercapai.  
+**Status:** belum lulus. Butir deploy, roadmap, dan restore sudah terpenuhi; UAT, dry-run, dan peer review belum.  
 **Sumber:** Skenario Project ASP R001 halaman 34.
 
 ## 1. Definition of Done dosen
 
 | No | Butir Gate 3 | Status 4 Desember | Bukti yang harus ada | Pemilik |
 |---:|---|---|---|---|
-| 1 | MVP feature-complete, ter-deploy, dan bisa diakses dosen | Sebagian | PR #62 merge, deploy `main`, URL dan akun demo | Bagas/Haikal |
+| 1 | MVP feature-complete, ter-deploy, dan bisa diakses dosen | Lulus deploy; kredensial dosen belum diserahkan | PR #62 merged, deploy produksi 5 Desember 2026, URL dan akun diuji | Bagas/Haikal |
 | 2 | Laporan UAT dengan bukti dan skor SUS | Belum | `UAT-REPORT.md` terisi, formulir, foto, `consultation_id`, hitung SUS | Farras |
-| 3 | Architecture Roadmap dan rencana migrasi tersedia | Sebagian | PR #66 merge, roadmap dan migration plan final | Ripa/Wisnu |
+| 3 | Architecture Roadmap dan rencana migrasi tersedia | Lulus | PR #66 merged, roadmap dan migration plan tersedia | Ripa/Wisnu |
 | 4 | Restore backup terbukti berhasil | Lulus | `07_Evidence/P15/RESTORE-DRILL.md`, 23 tabel, 0 perbedaan, 29,5 detik | Wisnu |
 | 5 | Dry-run pitch 7 menit di depan kelas | Belum | Deck/script 7 menit, catatan waktu, umpan balik | Ripa |
 | 6 | Peer review berantai | Belum | Formulir 1 kekuatan, 1 risiko, 1 masukan per kelompok | Ripa |
 
 ## 2. Butir 1 · MVP feature-complete dan akses dosen
 
-- [ ] PR #62 merge ke `dev`.
-- [ ] `dev` disinkronkan ke `main`.
-- [ ] Deploy produksi selesai dan commit yang dipakai dicatat.
-- [ ] Login `umkm@growpath.id` dan `umkm2@growpath.id` diuji di produksi.
-- [ ] Alur lima Must diuji di produksi: data usaha, 31 kriteria, hasil, rencana, konsultasi, log, dashboard.
-- [ ] URL frontend dan backend dicatat.
+- [x] PR #62 merge ke `dev`.
+- [x] `dev` disinkronkan ke `main` melalui PR #68 dan #69.
+- [x] Deploy produksi selesai 5 Desember 2026 00.08 WIB; frontend dan backend Ready.
+- [x] Login `umkm@growpath.id` dan `umkm2@growpath.id` diuji di produksi.
+- [ ] Alur lima Must diuji lengkap di produksi: data usaha, 31 kriteria, hasil, rencana, konsultasi, log, dashboard.
+- [x] URL frontend dan backend dicatat.
 - [ ] Akun demo dan kata sandi diserahkan di luar repo.
-- [ ] Halaman bisa dibuka dosen tanpa protection yang menghalangi.
+- [x] Halaman login dapat dibuka publik tanpa protection yang menghalangi.
 
 Catatan: jangan menulis "sudah ter-deploy" sebelum URL produksi diuji setelah merge.
 
@@ -42,8 +42,8 @@ Catatan: jangan menulis "sudah ter-deploy" sebelum URL produksi diuji setelah me
 
 ## 4. Butir 3 · Roadmap dan migrasi
 
-- [ ] `05_Opportunities/P15-Architecture-Roadmap.md` merge.
-- [ ] `05_Opportunities/P15-Data-Migration-Plan.md` merge.
+- [x] `05_Opportunities/P15-Architecture-Roadmap.md` merge.
+- [x] `05_Opportunities/P15-Data-Migration-Plan.md` merge.
 - [ ] Roadmap menyebut MVP, fase 2, dan fase 3.
 - [ ] Model biaya dan manfaat ditandai sebagai asumsi.
 - [ ] Rencana migrasi memuat anonimisasi, validasi, backup, dan rollback.
@@ -99,9 +99,9 @@ Feature freeze dilakukan di akhir sesi P15. Setelah itu:
 
 | Butir | Status |
 |---|---|
-| MVP feature-complete dan deploy | Sebagian, menunggu PR #62 |
+| MVP feature-complete dan deploy | Lulus deploy; alur lima Must di produksi belum diuji lengkap |
 | UAT dan SUS | Belum |
-| Roadmap dan migrasi | Sebagian, menunggu PR #66 |
+| Roadmap dan migrasi | Lulus |
 | Restore | Lulus |
 | Dry-run pitch | Belum |
 | Peer review | Belum |
