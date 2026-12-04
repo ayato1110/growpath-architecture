@@ -1,0 +1,35 @@
+GROWPATH RESTORE DARI ARTEFAK BACKUP TERJADWAL
+Waktu: 2026-12-05 00.36–00.37 WIB
+Sumber: artefak GitHub Actions `growpath-backup-1` dari run 47388274715
+Target: database baru `growpath_artifact_restore_20261205`
+Tujuan: membuktikan backup terjadwal benar-benar bisa dipulihkan, bukan hanya dibuat.
+
+HASIL
+  Tabel sumber              23
+  Database baru             dibuat
+  Skema                     001_init.sql 160 statement, 002_p14.sql 4 statement
+  Tabel berbeda             0
+  verify_p14.sql            lulus
+  v_assessment_report       39 baris
+  Durasi restore            28,8 detik
+  Database drill            dihapus
+
+ANGKA KUNCI
+  ai_answer_log             18
+  assessment                39
+  assessment_answer        139
+  consultation              18
+  criterion                 31
+  dimension                  6
+  dimension_score           18
+  milestone                 27
+  roadmap                    9
+  tenant                     4
+  umkm_profile              32
+  user                      32
+
+CATATAN
+  - Artefak diunduh ke folder sementara, dipakai untuk restore, lalu dihapus.
+  - Tidak ada token, password, atau connection string di file ini.
+  - Ini restore logis, bukan restore fisik/WAL.
+  - Database staging tidak disentuh.
