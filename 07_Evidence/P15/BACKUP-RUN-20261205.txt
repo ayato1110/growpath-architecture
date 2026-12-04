@@ -1,0 +1,39 @@
+GROWPATH BACKUP TERJADWAL - RUN PERTAMA
+Waktu: 2026-12-05 00.33 WIB (2026-12-04 17.33 UTC)
+Workflow: P15 scheduled backup
+Trigger: workflow_dispatch
+Run: https://github.com/ayato1110/growpath-architecture/actions/runs/47388274715
+Kesimpulan: success
+Durasi: sekitar 29 detik
+Artifact: growpath-backup-1, 21.950 byte, retensi 7 hari
+
+TABEL DAN JUMLAH BARIS
+  ai_answer_log                18
+  assessment                   39
+  assessment_answer           139
+  audit_log                     0
+  consultation                 18
+  criterion                    31
+  dimension                     6
+  dimension_score              18
+  invoice                       0
+  knowledge_chunk               1
+  knowledge_document            1
+  mentor_session                0
+  milestone                    27
+  notification                  0
+  plan                           3
+  progress_log                  7
+  report                        0
+  roadmap                       9
+  segment                       4
+  subscription                  0
+  tenant                        4
+  umkm_profile                 32
+  user                         32
+
+CATATAN
+  - Secret DATABASE_URL diisi sebagai repository secret dan tidak ditampilkan di log.
+  - Workflow berikutnya berjalan otomatis pukul 19.00 UTC atau 02.00 WIB.
+  - Artefak berisi data uji. Jangan menyebarkan file backup.
+  - Restore dari artefak GitHub belum diuji; drill restore 4 Desember memakai backup lokal.

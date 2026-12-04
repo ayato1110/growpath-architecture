@@ -1,7 +1,7 @@
 # P15 · Backup Terjadwal
 
 **Tanggal:** 4 Desember 2026  
-**Status:** workflow ditambahkan, belum dijalankan karena secret `DATABASE_URL` belum diisi di GitHub Actions. Jangan mengklaim backup terjadwal aktif sebelum ada run yang berhasil.
+**Status:** aktif. Secret `DATABASE_URL` sudah diisi dan run pertama berhasil 5 Desember 2026. Lihat `07_Evidence/P15/BACKUP-RUN-20261205.txt`.
 
 ## 1. Keputusan
 
@@ -38,7 +38,20 @@ File: `.github/workflows/p15-backup.yml`
 
 Jangan menaruh nilai secret di repo, issue, pull request, atau dokumen.
 
-## 4. Pemulihan
+## 4. Bukti run pertama
+
+| Butir | Hasil |
+|---|---|
+| Waktu | 5 Desember 2026 00.33 WIB |
+| Run | https://github.com/ayato1110/growpath-architecture/actions/runs/47388274715 |
+| Status | Success, sekitar 29 detik |
+| Artefak | `growpath-backup-1`, 21.950 byte, retensi 7 hari |
+| Tabel | 23 tabel, jumlah baris tercatat di `07_Evidence/P15/BACKUP-RUN-20261205.txt` |
+| Secret | `DATABASE_URL` tidak tampil di log |
+
+Jadwal berikutnya berjalan otomatis pukul 19.00 UTC atau 02.00 WIB. Restore dari artefak GitHub belum diuji; drill 4 Desember memakai backup lokal.
+
+## 5. Pemulihan
 
 1. Unduh artefak backup.
 2. Jalankan `python 08_Source/db/restore_new_database.py --source <folder> --database growpath_restore_drill_YYYYMMDD`.
@@ -47,7 +60,7 @@ Jangan menaruh nilai secret di repo, issue, pull request, atau dokumen.
 
 Bukti drill 4 Desember 2026: 23 tabel, 0 perbedaan, 29,5 detik. Lihat `07_Evidence/P15/RESTORE-DRILL.md`.
 
-## 5. Batas
+## 6. Batas
 
 - RPO: 24 jam bila workflow berjalan setiap hari.
 - RTO: di bawah 15 menit berdasarkan drill 4 Desember 2026, tetapi belum diuji dari artefak GitHub Actions.
