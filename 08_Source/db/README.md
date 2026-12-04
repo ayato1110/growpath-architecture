@@ -73,3 +73,16 @@ python -m pytest -q tests/test_assessment_transaction.py
 Aturan skor dan pemilihan rekomendasi ada di Python (`services/scoring.py` dan `services/recommendation.py`). Tujuannya dua: bisa diuji tanpa database, dan dipakai bersama oleh API. Menyalin aturan yang sama ke PL/pgSQL membuat dua sumber kebenaran yang mudah menyimpang, sementara batas transaksi sudah dijaga oleh satu commit di lapisan aplikasi.
 
 Procedure baru masuk akal kalau nanti ada klien yang menulis langsung ke database di luar API, misalnya proses batch. Sampai itu ada, keputusan ini dicatat dan tidak diubah diam-diam.
+
+## Restore ke database baru
+
+Simulasi pemulihan P15 memakai `restore_new_database.py`. Skrip membuat database baru, menjalankan `001_init.sql` dan `002_p14.sql`, menyalin data dari backup logis, menjalankan `verify_p14.sql`, lalu menghapus database drill.
+
+```bash
+python 08_Source/db/backup_restore.py backup --out <folder-backup>
+python 08_Source/db/restore_new_database.py --source <folder-backup> --database growpath_restore_drill_YYYYMMDD
+```
+
+Gunakan `--keep` bila database ingin diperiksa sebelum dihapus. `DATABASE_URL` dibaca dari environment. Skrip membutuhkan `pglast` dan `psycopg` dari `requirements-tools.txt`.
+
+Bukti drill 4 Desember 2026 ada di `07_Evidence/P15/RESTORE-DRILL.md`: 23 tabel, 0 perbedaan, 29,5 detik.
