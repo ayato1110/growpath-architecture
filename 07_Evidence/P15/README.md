@@ -18,6 +18,7 @@
 | Konsultasi AI dan log jawaban | Ada, teruji live 2 Desember | Gemini 3.5 Flash-Lite; `AI-PROBE-*`, `screenshots-staging/` |
 | Dokumentasi route/endpoint | Sebagian | `08_Source/docs/routes.md`; OpenAPI kontrak 15 path, runtime 14 path |
 | TCO 12 bulan | Selesai | `04_Technology/P15-TCO.md`; PR #61 merged |
+| Migrasi/impor anonim | Skrip dan uji drill selesai | `IMPORT-ANONIM-20261205.txt`; 3 baris, 3 profil, database drill dihapus. Belum ada data mitra asli |
 | Staging | Ada dan diperbarui | https://growpath-staging.vercel.app dan https://growpath-api.vercel.app |
 | Lima Must | Selesai di kode dan produksi | PR #62 merged; 31 kriteria dan dashboard aktif di produksi |
 

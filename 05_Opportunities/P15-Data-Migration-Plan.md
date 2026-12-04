@@ -1,7 +1,7 @@
 # P15 · Rencana Migrasi dan Impor Data
 
 **Tanggal:** 4 Desember 2026  
-**Status:** rencana. Skrip impor belum dibuat dan belum ada data mitra yang diimpor.  
+**Status:** rencana dan skrip impor tersedia. Uji 5 Desember 2026 memakai tiga baris anonim pada database drill; belum ada data mitra asli yang diimpor.  
 **Pemilik:** Wisnu Nugroho, dengan review Ripa dan Farras.
 
 ## 1. Tujuan
@@ -125,4 +125,6 @@ Aturan:
 
 ## 11. Status
 
-Belum ada impor yang dijalankan. Dokumen ini rencana, bukan bukti. Jangan menulis "data mitra sudah dimigrasikan" sebelum ada CSV anonim, backup, log impor, dan verifikasi.
+Skrip `08_Source/db/import_profiles.py` sudah dibuat dan diuji 5 Desember 2026 pada database drill. Hasil: tiga baris anonim, tiga user, tiga profil, tenant `impor-p15-20261205`, lalu database drill dihapus. Bukti ada di `07_Evidence/P15/IMPORT-ANONIM-20261205.txt`.
+
+Belum ada data mitra asli yang diimpor ke staging. Jangan menulis "data mitra sudah dimigrasikan" sebelum ada CSV anonim yang disetujui, backup, log impor, dan verifikasi pada target yang disepakati.
