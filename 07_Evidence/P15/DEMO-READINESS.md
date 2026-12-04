@@ -1,7 +1,7 @@
 # P15 · Checklist Kesiapan Demo
 
 **Tanggal:** 4 Desember 2026  
-**Status:** belum siap. Checklist ini alat kerja, bukan bukti demo sudah berhasil.
+**Status:** aplikasi sudah ter-deploy dan dua akun teruji. Demo belum siap sampai data demo, video cadangan, dan latihan 7 menit selesai.
 
 ## 1. Target demo
 
@@ -17,23 +17,23 @@
 
 | Butir | Status | Catatan |
 |---|---|---|
-| Build 31 kriteria dan dashboard | Menunggu PR #62 | Deploy setelah merge ke `main` |
-| Login dua akun UMKM | Sebagian | `umkm` aktif; `umkm2` menunggu deploy env |
+| Build 31 kriteria dan dashboard | Siap | PR #62 merged dan deploy produksi 5 Desember 2026 |
+| Login dua akun UMKM | Siap | `umkm` dan `umkm2` berhasil login di produksi |
 | Data usaha | Ada | Perlu data demo yang rapi |
-| Asesmen 31 kriteria | Ada di PR #62 | Perlu uji produksi |
+| Asesmen 31 kriteria | Siap | API produksi mengembalikan 31 kriteria; halaman lima aspek tampil |
 | Hasil, segmen, lima dimensi | Ada | Perlu uji produksi |
 | Rencana aksi | Ada | Perlu uji produksi |
 | Konsultasi AI | Ada | Siapkan lima pertanyaan dan cadangan |
 | Log jawaban | Ada | Perlu uji filter tanggal |
 | Dashboard | Ada | Perlu uji aktivitas terakhir |
 | HTTPS | Ada | Vercel |
-| Akses dosen | Belum diuji | Pastikan protection tidak menghalangi |
+| Akses dosen | Sebagian | URL publik dan login terbuka; kredensial demo belum diserahkan |
 
 ## 3. Akun dan data demo
 
-- [ ] Akun `umkm` bisa login di produksi.
-- [ ] Akun `umkm2` bisa login di produksi.
-- [ ] Profil kedua akun terpisah.
+- [x] Akun `umkm` bisa login di produksi.
+- [x] Akun `umkm2` bisa login di produksi.
+- [x] Profil kedua akun terpisah.
 - [ ] Data usaha tidak memakai nomor atau alamat asli.
 - [ ] Asesmen sudah selesai dan menghasilkan skor.
 - [ ] Rencana aksi punya tiga milestone.

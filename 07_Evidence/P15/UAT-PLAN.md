@@ -2,7 +2,7 @@
 
 **Mitra:** Rumah Setrika  
 **Tanggal:** dijadwalkan ulang ke 6–7 Desember 2026. Tanggal dan jam final menunggu konfirmasi mitra. Jadwal awal 5 Desember 2026 pukul 10.00 WIB tidak dipakai lagi.  
-**Status:** belum dijalankan. Dokumen ini rencana, bukan hasil.  
+**Status:** belum dijalankan. Dokumen ini rencana, bukan hasil. Build final sudah ter-deploy 5 Desember 2026.  
 **Ruang lingkup:** lima Must, 31 kriteria, konsultasi AI, log, dan dashboard UMKM.
 
 ## 1. Tujuan
@@ -29,7 +29,7 @@ Setiap peserta memakai akun dan profil sendiri. Jangan memakai satu profil Pudin
 
 Akun staging yang disiapkan:
 - `umkm@growpath.id` untuk peserta pertama.
-- `umkm2@growpath.id` untuk peserta kedua. Akun ini sudah ditambahkan ke environment staging pada 4 Desember 2026 dan profil ujinya disiapkan terpisah.
+- `umkm2@growpath.id` untuk peserta kedua. Login kedua akun sudah diuji di produksi pada 5 Desember 2026. Profil ujinya terpisah.
 
 ## 3. Prasyarat
 
@@ -142,7 +142,7 @@ Angka di atas adalah target, bukan hasil. Jangan menulis skor SUS atau nilai AI 
 | Internet mitra tidak stabil | Siapkan tethering dan catat kegagalan |
 | Peserta tidak terbiasa perangkat | Pendamping hanya membantu perangkat, bukan mengisi |
 | 31 pertanyaan melebihi waktu | Prioritaskan asesmen, hasil, AI, dan SUS; catat tugas yang dilewati |
-| Hanya satu akun UMKM aktif | Pastikan `umkm2` sudah bisa login sebelum sesi |
+| Akun peserta bermasalah saat hari H | Uji login H-1 dan siapkan akun cadangan |
 | AI free tier membatasi atau gagal | Catat kegagalan; jangan mengarang jawaban |
 | Data peserta sensitif | Anonimkan dan minta izin tertulis |
 
