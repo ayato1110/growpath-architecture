@@ -86,3 +86,16 @@ python 08_Source/db/restore_new_database.py --source <folder-backup> --database 
 Gunakan `--keep` bila database ingin diperiksa sebelum dihapus. `DATABASE_URL` dibaca dari environment. Skrip membutuhkan `pglast` dan `psycopg` dari `requirements-tools.txt`.
 
 Bukti drill 4 Desember 2026 ada di `07_Evidence/P15/RESTORE-DRILL.md`: 23 tabel, 0 perbedaan, 29,5 detik.
+
+
+## Impor profil anonim
+
+`import_profiles.py` membaca CSV anonim, memvalidasi kolom, membuat satu user dan satu profil per baris, lalu melaporkan jumlah berhasil. Jalankan pada database uji atau database hasil restore, bukan staging berisi data pengguna.
+
+```bash
+python 08_Source/db/import_profiles.py 05_Opportunities/contoh-impor-anonim.csv   --create-tenant --tenant-slug impor-p15-YYYYMMDD --dry-run
+```
+
+Hapus `--dry-run` untuk impor. Gunakan `--tenant-id` bila ingin memakai tenant yang sudah ada. Kolom WhatsApp dan email harus kosong kecuali `--allow-contact` diberikan. Rollback: hapus tenant impor atau pulihkan dari backup.
+
+Bukti 5 Desember 2026: 3 baris, 3 user, 3 profil, tenant `impor-p15-20261205`, database drill dihapus. Lihat `07_Evidence/P15/IMPORT-ANONIM-20261205.txt`.
