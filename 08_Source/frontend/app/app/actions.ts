@@ -13,6 +13,7 @@ import {
   submitAssessment,
   updateMilestone,
 } from "@/lib/api";
+import { nextAspectByCode } from "@/lib/assessment-aspects";
 import { getSessionToken } from "@/lib/auth";
 import type {
   FeedbackValue,
@@ -156,9 +157,10 @@ export async function saveAnswersAction(
   } catch (error) {
     return { error: messageOf(error) };
   }
+  const nextAspect = nextAspectByCode(dimensionCode);
   redirect(
-    dimensionCode === "PSY"
-      ? `/app/asesmen/${assessmentId}/pasar`
+    nextAspect
+      ? `/app/asesmen/${assessmentId}/${nextAspect.slug}`
       : `/app/asesmen/${assessmentId}/tinjau`,
   );
 }

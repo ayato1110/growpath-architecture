@@ -49,7 +49,7 @@ export default async function HasilPage({
         </p>
         <p className="hint mt-3">
           {scores.criteria_answered} dari {scores.criteria_total} kriteria
-          dinilai. P14 menilai aspek Psikografi dan Pasar; aspek lain menyusul.
+          dinilai. Skor dihitung dari jawaban Anda pada lima aspek.
         </p>
       </section>
 

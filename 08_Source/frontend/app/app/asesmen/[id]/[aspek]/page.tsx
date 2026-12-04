@@ -2,16 +2,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { getAssessment } from "@/lib/api";
+import { aspectBySlug, nextAspectByCode } from "@/lib/assessment-aspects";
 import { getSessionToken } from "@/lib/auth";
 
 import { AnswersForm } from "./answers-form";
 
 export const dynamic = "force-dynamic";
-
-const ASPECTS: Record<string, { code: string; name: string; next: string }> = {
-  psikografi: { code: "PSY", name: "Psikografi", next: "pasar" },
-  pasar: { code: "PAS", name: "Pasar", next: "tinjau" },
-};
 
 export default async function AspectPage({
   params,
@@ -19,8 +15,9 @@ export default async function AspectPage({
   params: Promise<{ id: string; aspek: string }>;
 }) {
   const { id, aspek } = await params;
-  const aspect = ASPECTS[aspek];
+  const aspect = aspectBySlug(aspek);
   if (!aspect) notFound();
+  const nextAspect = nextAspectByCode(aspect.code);
 
   const token = await getSessionToken();
   if (!token) redirect("/login");
@@ -60,9 +57,9 @@ export default async function AspectPage({
         assessmentId={id}
         dimensionCode={aspect.code}
         nextLabel={
-          aspect.next === "tinjau"
-            ? "Simpan dan tinjau jawaban"
-            : "Simpan dan lanjut ke Pasar"
+          nextAspect
+            ? `Simpan dan lanjut ke ${nextAspect.name}`
+            : "Simpan dan tinjau jawaban"
         }
         criteria={criteria}
         answers={Object.fromEntries(answers)}
