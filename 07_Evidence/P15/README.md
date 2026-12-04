@@ -13,7 +13,7 @@
 | Kuesioner SUS 10 butir | Ada | `SUS-KUESIONER.md` |
 | Formulir UAT | Siap | `UAT-FORMS.md`, termasuk profil peserta dan lembar penilaian AI |
 | Backup dan restore | Lulus drill baru | Restore ke database baru 23 tabel, 0 perbedaan, 29,5 detik; lihat `RESTORE-DRILL.md` |
-| Backup terjadwal | Aktif, run pertama sukses | `.github/workflows/p15-backup.yml`; run 47388274715, artefak `growpath-backup-1`, 21.950 byte |
+| Backup terjadwal | Aktif, run pertama dan restore artefak sukses | Run 47388274715, artefak `growpath-backup-1`, restore 23 tabel 0 perbedaan 28,8 detik |
 | Transaksi proses kritis | Ada, bukti terbatas | Submit asesmen satu commit; tes memakai sesi tiruan, bukan rollback PostgreSQL nyata |
 | Konsultasi AI dan log jawaban | Ada, teruji live 2 Desember | Gemini 3.5 Flash-Lite; `AI-PROBE-*`, `screenshots-staging/` |
 | Dokumentasi route/endpoint | Sebagian | `08_Source/docs/routes.md`; OpenAPI kontrak 15 path, runtime 14 path |

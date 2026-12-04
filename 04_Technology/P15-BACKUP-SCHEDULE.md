@@ -48,8 +48,9 @@ Jangan menaruh nilai secret di repo, issue, pull request, atau dokumen.
 | Artefak | `growpath-backup-1`, 21.950 byte, retensi 7 hari |
 | Tabel | 23 tabel, jumlah baris tercatat di `07_Evidence/P15/BACKUP-RUN-20261205.txt` |
 | Secret | `DATABASE_URL` tidak tampil di log |
+| Restore artefak | Berhasil, 23 tabel, 0 perbedaan, 28,8 detik |
 
-Jadwal berikutnya berjalan otomatis pukul 19.00 UTC atau 02.00 WIB. Restore dari artefak GitHub belum diuji; drill 4 Desember memakai backup lokal.
+Jadwal berikutnya berjalan otomatis pukul 19.00 UTC atau 02.00 WIB. Restore dari artefak GitHub sudah diuji 5 Desember 2026: 23 tabel, 0 perbedaan, 28,8 detik. Lihat `07_Evidence/P15/BACKUP-ARTIFACT-RESTORE-20261205.txt`.
 
 ## 5. Pemulihan
 
@@ -63,7 +64,7 @@ Bukti drill 4 Desember 2026: 23 tabel, 0 perbedaan, 29,5 detik. Lihat `07_Eviden
 ## 6. Batas
 
 - RPO: 24 jam bila workflow berjalan setiap hari.
-- RTO: di bawah 15 menit berdasarkan drill 4 Desember 2026, tetapi belum diuji dari artefak GitHub Actions.
+- RTO: di bawah 15 menit berdasarkan drill 4 Desember 2026 dan restore artefak 5 Desember 2026 (28,8 detik).
 - Backup logis bukan point-in-time recovery.
 - Jangan menjalankan backup terhadap database yang sedang di-restore atau dimigrasi.
 - Jangan mengklaim backup terjadwal berhasil sebelum run pertama tercatat.
