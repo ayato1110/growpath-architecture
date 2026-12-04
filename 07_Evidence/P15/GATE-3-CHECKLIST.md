@@ -21,7 +21,7 @@
 - [x] `dev` disinkronkan ke `main` melalui PR #68 dan #69.
 - [x] Deploy produksi selesai 5 Desember 2026 00.08 WIB; frontend dan backend Ready.
 - [x] Login `umkm@growpath.id` dan `umkm2@growpath.id` diuji di produksi.
-- [ ] Alur lima Must diuji lengkap di produksi: data usaha, 31 kriteria, hasil, rencana, konsultasi, log, dashboard.
+- [x] Alur lima Must diuji lengkap di produksi: data usaha, 31 kriteria, hasil, rencana, konsultasi, log, dashboard. Bukti: `PRODUCTION-SMOKE-20261205.txt`.
 - [x] URL frontend dan backend dicatat.
 - [ ] Akun demo dan kata sandi diserahkan di luar repo.
 - [x] Halaman login dapat dibuka publik tanpa protection yang menghalangi.
@@ -99,7 +99,7 @@ Feature freeze dilakukan di akhir sesi P15. Setelah itu:
 
 | Butir | Status |
 |---|---|
-| MVP feature-complete dan deploy | Lulus deploy; alur lima Must di produksi belum diuji lengkap |
+| MVP feature-complete dan deploy | Lulus deploy dan smoke test lima Must |
 | UAT dan SUS | Belum |
 | Roadmap dan migrasi | Lulus |
 | Restore | Lulus |
