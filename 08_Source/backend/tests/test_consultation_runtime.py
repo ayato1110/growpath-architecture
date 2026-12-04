@@ -7,9 +7,9 @@ import pytest
 
 from app.core.config import Settings
 from app.core.errors import ApiError, problem_response
-from app.services import consultation
-from app.repositories import profiles
 from app.models import UmkmProfile
+from app.repositories import profiles
+from app.services import consultation
 
 
 def test_consultation_quota_accepts_default_settings(monkeypatch):
