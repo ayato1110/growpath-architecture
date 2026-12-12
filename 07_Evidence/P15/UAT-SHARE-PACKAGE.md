@@ -19,7 +19,7 @@ Jangan menyebut UAT sudah selesai. Jangan menjanjikan manfaat yang belum diukur.
 
 - [ ] Tanggal dan jam dikonfirmasi mitra.
 - [ ] Pengingat dikirim.
-- [ ] Dua akun UMKM diuji login.
+- [x] Dua akun UMKM diuji login dan alur penuh.
 - [ ] Data asesmen uji peserta dibersihkan.
 - [ ] Panduan dicetak atau dikirim.
 - [ ] Form SUS diuji bisa dibuka tanpa login.
