@@ -14,6 +14,7 @@
 | Formulir UAT | Siap | `UAT-FORMS.md`, termasuk profil peserta dan lembar penilaian AI |
 | Panduan peserta | Siap dibagikan | `PANDUAN-TESTING-UMKM.docx` dan `.md` |
 | Form UAT daring | Siap | Satu formulir empat bagian: https://docs.google.com/forms/d/e/1FAIpQLSc-wsPZmPbM7_IBnsjlTHvEbOTa8nZABNyTOBo-2InENXFlGQ/viewform |
+| Verifikasi akun UMKM | Lulus | `UAT-ACCOUNT-CHECK-20261212.txt`: dua akun login, umkm2 full flow 31/31, 5 dimensi, AI succeeded |
 | Paket share mitra | Siap | `UAT-SHARE-PACKAGE.md` |
 | Backup dan restore | Lulus drill baru | Restore ke database baru 23 tabel, 0 perbedaan, 29,5 detik; lihat `RESTORE-DRILL.md` |
 | Backup terjadwal | Aktif, run pertama dan restore artefak sukses | Run 47388274715, artefak `growpath-backup-1`, restore 23 tabel 0 perbedaan 28,8 detik |
