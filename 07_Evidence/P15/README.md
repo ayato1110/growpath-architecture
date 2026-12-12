@@ -1,6 +1,6 @@
 # P15 · Status PR15 dan kesiapan UAT
 
-**Diperbarui:** 5 Desember 2026, 00.40 WIB  
+**Diperbarui:** 12 Desember 2026  
 **Arti PR15:** pekerjaan rumah sebelum P15, bukan pull request GitHub.
 
 ## 1. Status butir PR15
@@ -12,6 +12,9 @@
 | Skenario UAT berbasis tugas | Siap | `UAT-PLAN.md`, sepuluh tugas, lima Must, 31 kriteria, dan penilaian lima jawaban AI |
 | Kuesioner SUS 10 butir | Ada | `SUS-KUESIONER.md` |
 | Formulir UAT | Siap | `UAT-FORMS.md`, termasuk profil peserta dan lembar penilaian AI |
+| Panduan peserta | Siap dibagikan | `PANDUAN-TESTING-UMKM.docx` dan `.md` |
+| Form SUS daring | Siap | Google Form: https://docs.google.com/forms/d/e/1FAIpQLSdWMXgP6FrxyWOsEyW9VqV9D0NWnPRB8fI_cdj2JdxMcdl7Lw/viewform |
+| Paket share mitra | Siap | `UAT-SHARE-PACKAGE.md` |
 | Backup dan restore | Lulus drill baru | Restore ke database baru 23 tabel, 0 perbedaan, 29,5 detik; lihat `RESTORE-DRILL.md` |
 | Backup terjadwal | Aktif, run pertama dan restore artefak sukses | Run 47388274715, artefak `growpath-backup-1`, restore 23 tabel 0 perbedaan 28,8 detik |
 | Transaksi proses kritis | Ada, bukti terbatas | Submit asesmen satu commit; tes memakai sesi tiruan, bukan rollback PostgreSQL nyata |
