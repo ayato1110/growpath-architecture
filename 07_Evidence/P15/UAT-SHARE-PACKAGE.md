@@ -4,10 +4,11 @@
 
 ## 1. Yang dikirim ke mitra
 
-1. `PANDUAN-TESTING-UMKM.docx` — panduan peserta.
-2. Tautan form UAT (satu formulir, empat bagian): https://docs.google.com/forms/d/e/1FAIpQLSc-wsPZmPbM7_IBnsjlTHvEbOTa8nZABNyTOBo-2InENXFlGQ/viewform
-3. Akun dan kata sandi, dikirim terpisah. Jangan gabungkan kata sandi di dokumen publik.
-4. Waktu sesi dan nama fasilitator.
+1. Folder UAT di Google Drive: https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv
+2. Google Docs panduan: https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit
+3. Form UAT (satu formulir, empat bagian): https://docs.google.com/forms/d/e/1FAIpQLSc-wsPZmPbM7_IBnsjlTHvEbOTa8nZABNyTOBo-2InENXFlGQ/viewform
+4. Akun dan kata sandi, dikirim terpisah. Jangan gabungkan kata sandi di dokumen publik.
+5. Waktu sesi dan nama fasilitator.
 
 ## 2. Contoh pesan WhatsApp
 

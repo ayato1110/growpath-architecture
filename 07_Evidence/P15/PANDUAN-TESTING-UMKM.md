@@ -1,6 +1,8 @@
 # Panduan Testing UMKM Growpath
 
 **Berkas cetak:** `PANDUAN-TESTING-UMKM.docx`  
+**Google Docs:** https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit  
+**Folder UAT:** https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv  
 **Untuk:** peserta UAT P15, peran UMKM  
 **Status:** siap dibagikan setelah tanggal UAT baru dikonfirmasi. UAT 6–7 Desember 2026 sudah lewat dan belum dijalankan.
 
@@ -13,6 +15,8 @@
 | Akun P-02 | `umkm2@growpath.id` |
 | Kata sandi | diberikan fasilitator, tidak ditulis di repo |
 | Form UAT (satu formulir) | https://docs.google.com/forms/d/e/1FAIpQLSc-wsPZmPbM7_IBnsjlTHvEbOTa8nZABNyTOBo-2InENXFlGQ/viewform |
+| Folder Google Drive | https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv |
+| Google Docs panduan | https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit |
 
 ## 2. Alur tugas
 
