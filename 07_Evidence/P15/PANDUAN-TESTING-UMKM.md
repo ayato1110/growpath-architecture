@@ -13,6 +13,7 @@
 | Akun P-02 | `umkm2@growpath.id` |
 | Kata sandi | diberikan fasilitator, tidak ditulis di repo |
 | Form SUS | https://docs.google.com/forms/d/e/1FAIpQLSdWMXgP6FrxyWOsEyW9VqV9D0NWnPRB8fI_cdj2JdxMcdl7Lw/viewform |
+| Form penilaian 5 jawaban AI | https://docs.google.com/forms/d/e/1FAIpQLSdXiswkwdZ9Q5p1wyCj8j1KP8lwWJF_WXeepjW191n2UXHI4A/viewform |
 
 ## 2. Alur tugas
 
