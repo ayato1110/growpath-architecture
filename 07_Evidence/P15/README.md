@@ -14,6 +14,7 @@
 | Formulir UAT | Siap | `UAT-FORMS.md`, termasuk profil peserta dan lembar penilaian AI |
 | Panduan peserta | Siap dibagikan | `PANDUAN-TESTING-UMKM.docx` dan `.md` |
 | Form SUS daring | Siap | Google Form: https://docs.google.com/forms/d/e/1FAIpQLSdWMXgP6FrxyWOsEyW9VqV9D0NWnPRB8fI_cdj2JdxMcdl7Lw/viewform |
+| Form penilaian AI | Siap | Google Form: https://docs.google.com/forms/d/e/1FAIpQLSdXiswkwdZ9Q5p1wyCj8j1KP8lwWJF_WXeepjW191n2UXHI4A/viewform |
 | Paket share mitra | Siap | `UAT-SHARE-PACKAGE.md` |
 | Backup dan restore | Lulus drill baru | Restore ke database baru 23 tabel, 0 perbedaan, 29,5 detik; lihat `RESTORE-DRILL.md` |
 | Backup terjadwal | Aktif, run pertama dan restore artefak sukses | Run 47388274715, artefak `growpath-backup-1`, restore 23 tabel 0 perbedaan 28,8 detik |
