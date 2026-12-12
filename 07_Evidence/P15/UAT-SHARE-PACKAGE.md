@@ -5,8 +5,8 @@
 ## 1. Yang dikirim ke mitra
 
 1. `PANDUAN-TESTING-UMKM.docx` — panduan peserta.
-2. Tautan form SUS: https://tinyurl.com/23bvnxcb (asli: https://docs.google.com/forms/d/e/1FAIpQLSdWMXgP6FrxyWOsEyW9VqV9D0NWnPRB8fI_cdj2JdxMcdl7Lw/viewform)
-3. Tautan form penilaian 5 jawaban AI: https://tinyurl.com/223qjb4q (asli: https://docs.google.com/forms/d/e/1FAIpQLSdXiswkwdZ9Q5p1wyCj8j1KP8lwWJF_WXeepjW191n2UXHI4A/viewform)
+2. Tautan form SUS: https://docs.google.com/forms/d/e/1FAIpQLSdWMXgP6FrxyWOsEyW9VqV9D0NWnPRB8fI_cdj2JdxMcdl7Lw/viewform
+3. Tautan form penilaian 5 jawaban AI: https://docs.google.com/forms/d/e/1FAIpQLSdXiswkwdZ9Q5p1wyCj8j1KP8lwWJF_WXeepjW191n2UXHI4A/viewform
 4. Akun dan kata sandi, dikirim terpisah. Jangan gabungkan kata sandi di dokumen publik.
 5. Waktu sesi dan nama fasilitator.
 
