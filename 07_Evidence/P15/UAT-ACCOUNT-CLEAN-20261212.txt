@@ -1,0 +1,13 @@
+GROWPATH UAT ACCOUNT CLEANUP
+Waktu: 2026-12-12
+Tujuan: mengosongkan dua akun UMKM agar peserta UAT mengisi data sendiri.
+Tenant 11111111 (umkm) dan 22222222 (umkm2).
+
+tenant 11111111 before: profiles 1 assessments 9 consults 18
+tenant 22222222 before: profiles 1 assessments 0 consults 0
+tenant 11111111 after:  profiles 0 assessments 0 consults 0
+tenant 22222222 after:  profiles 0 assessments 0 consults 0
+umkm@growpath.id login 200 profile 404
+  frontend login 200 | empty dashboard: True
+umkm2@growpath.id login 200 profile 404
+  frontend login 200 | empty dashboard: True
