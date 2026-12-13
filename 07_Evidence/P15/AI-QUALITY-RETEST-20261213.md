@@ -28,6 +28,20 @@
 
 Hasil: **5 dari 5 pertanyaan dijawab**, tidak ada `Informasi belum tersedia`. Empat jawaban memakai konteks skor asesmen; dua jawaban memakai jalur saran umum yang diberi label.
 
+### 2.1 Uji produksi setelah deploy
+
+Kode yang sama diuji di `https://growpath-api.vercel.app` pada 13 Desember 2026, lima pertanyaan dengan jeda 15 detik.
+
+| No | HTTP | Waktu | Status | Sumber |
+|---:|---:|---:|---|---|
+| 1 | 201 | 7,2 s | Succeeded | Skor aspek Pasar, tiga prioritas |
+| 2 | 201 | 7,1 s | Succeeded | Tidak ada |
+| 3 | 201 | 7,0 s | Succeeded | Catat transaksi harian |
+| 4 | 201 | 7,0 s | Succeeded | Skor aspek Pasar |
+| 5 | 201 | 7,0 s | Succeeded | Skor aspek Pasar |
+
+Hasil produksi: **5/5 succeeded**, tanpa `502`. Data uji dihapus setelah pengujian.
+
 ## 3. Perbandingan dengan UAT
 
 | Butir | Sebelum (v1) | Sesudah (v2) |
@@ -48,6 +62,6 @@ Pertanyaan 3 sempat gagal `502` karena model mengembalikan JSON tidak valid. Set
 
 ## 6. Tindak lanjut
 
-1. Deploy backend dan frontend ke produksi.
-2. Minta P-01 dan P-02 menilai ulang lima jawaban yang sama.
+1. ~~Deploy backend dan frontend ke produksi.~~ Selesai 13 Desember 2026; produksi 5/5.
+2. Minta P-01 dan P-02 menilai ulang lima jawaban yang sama lewat template chat, tanpa membuat formulir kedua.
 3. Catat nilai baru di `UAT-RESULTS-20261213.md`; jangan menghapus nilai lama.
