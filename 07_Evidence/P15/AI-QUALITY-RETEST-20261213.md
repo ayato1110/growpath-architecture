@@ -6,6 +6,7 @@
 
 - Prompt `growpath-consult-v2`: tetap memberi saran umum yang aman saat dokumen rujukan kosong, dengan awalan `Saran umum:` dan tanpa mengklaim sumber.
 - Provider Gemini mengulang otomatis saat HTTP 429 atau 5xx, maksimal 3 percobaan.
+- Keluaran model memakai `responseSchema` dan `responseMimeType: application/json` agar selalu JSON valid; provider juga mengulang bila JSON tidak valid.
 - Batas burst konsultasi naik dari 3 menjadi 6 per menit agar satu sesi lima pertanyaan tidak terpotong.
 
 ## 1. Metode
@@ -35,13 +36,17 @@ Hasil: **5 dari 5 pertanyaan dijawab**, tidak ada `Informasi belum tersedia`. Em
 | Jawaban yang menjawab pertanyaan | 1/5 pada P-01, 3/5 pada P-02 | 5/5 |
 | Nilai peserta | 1,8 | Belum diukur ulang |
 
-## 4. Batas pengujian
+## 4. Uji khusus pertanyaan harga
+
+Pertanyaan 3 sempat gagal `502` karena model mengembalikan JSON tidak valid. Setelah `responseSchema` dipakai, pertanyaan yang sama diuji tiga kali: **3/3 berhasil** (201, status `succeeded`, panjang 604, 535, dan 339 karakter).
+
+## 5. Batas pengujian
 
 - Ini uji teknis, **bukan** penilaian peserta. Nilai 1,8 belum bisa diganti sebelum P-01 dan P-02 atau proksi berlabel menilai ulang.
 - Dokumen pengetahuan masih satu chunk draft. Jawaban yang tidak memakai sumber diberi label saran umum, bukan rujukan.
 - Kuota Gemini dapat membatasi permintaan beruntun. Provider sekarang mengulang, lalu mengembalikan `503 AI_PROVIDER_BUSY` dengan pesan yang bisa ditindaklanjuti, bukan `502` tanpa penjelasan.
 
-## 5. Tindak lanjut
+## 6. Tindak lanjut
 
 1. Deploy backend dan frontend ke produksi.
 2. Minta P-01 dan P-02 menilai ulang lima jawaban yang sama.
