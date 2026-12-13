@@ -205,7 +205,7 @@ class AssessmentAnswer(Base):
     assessment_id: Mapped[UUID] = mapped_column(ForeignKey("assessment.id", ondelete="CASCADE"))
     criterion_id: Mapped[int] = mapped_column(ForeignKey("criterion.id"))
     raw_value: Mapped[dict] = mapped_column(JSONB)
-    numeric_value: Mapped[Decimal | None] = mapped_column(Numeric(8, 2))
+    numeric_value: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
     score: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
     answered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

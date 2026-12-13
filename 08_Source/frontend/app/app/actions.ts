@@ -58,6 +58,14 @@ export async function saveProfileAction(
 ): Promise<FormState> {
   const token = await requireToken();
   const gender = text(formData, "gender");
+  const whatsapp =
+    optionalText(formData, "whatsapp")?.replace(/[\s-]/g, "") ?? null;
+  if (whatsapp && !/^(\+62|62|0)[0-9]{8,14}$/.test(whatsapp)) {
+    return {
+      error:
+        "Nomor WhatsApp harus diawali 08, 62, atau +62 dan berisi 8–14 angka.",
+    };
+  }
   const payload: ProfileInput = {
     business_name: text(formData, "business_name"),
     owner_name: text(formData, "owner_name"),
@@ -66,7 +74,7 @@ export async function saveProfileAction(
         ? gender
         : null,
     age: optionalNumber(formData, "age"),
-    whatsapp: optionalText(formData, "whatsapp")?.replace(/[\s-]/g, "") ?? null,
+    whatsapp,
     email: optionalText(formData, "email"),
     address: optionalText(formData, "address"),
     sector: text(formData, "sector") as ProfileInput["sector"],

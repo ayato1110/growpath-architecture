@@ -5,6 +5,8 @@ Folder ini memuat skema dan seed PostgreSQL P13.
 ```text
 db/
   migrations/001_init.sql
+  migrations/002_p14.sql
+  migrations/003_p15_numeric_value.sql
   seed/seed.sql
 ```
 
@@ -16,6 +18,7 @@ Dari root repo:
 psql "$DATABASE_URL" -f 08_Source/db/migrations/001_init.sql
 psql "$DATABASE_URL" -f 08_Source/db/seed/seed.sql
 psql "$DATABASE_URL" -f 08_Source/db/migrations/002_p14.sql
+psql "$DATABASE_URL" -f 08_Source/db/migrations/003_p15_numeric_value.sql
 psql "$DATABASE_URL" -f 08_Source/db/verify_p14.sql
 ```
 

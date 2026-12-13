@@ -269,7 +269,7 @@ CREATE TABLE assessment_answer (
   assessment_id   uuid NOT NULL REFERENCES assessment(id) ON DELETE CASCADE,
   criterion_id    smallint NOT NULL REFERENCES criterion(id) ON DELETE RESTRICT,
   raw_value       jsonb NOT NULL,
-  numeric_value   numeric(8,2),
+  numeric_value   numeric(18,2),
   score           numeric(5,2) CHECK (score BETWEEN 0 AND 100),
   answered_at     timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT assessment_answer_unique UNIQUE (assessment_id, criterion_id)
