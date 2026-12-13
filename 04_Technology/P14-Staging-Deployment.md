@@ -18,14 +18,14 @@ Deploy dilakukan lewat Vercel CLI dari branch `staging`, bukan dari `main`, agar
 
 ## 1. Rencana awal (digantikan §0)
 
-Tabel ini adalah rencana sebelum eksekusi. Yang benar-benar dipakai: frontend Vercel, backend Vercel Functions Python 3.12, database Supabase Seoul, dan Gemini 3.5 Flash-Lite dengan DeepSeek sebagai cadangan. Baris Render dan baris AI di bawah tidak berlaku.
+Tabel ini adalah rencana sebelum eksekusi. Yang benar-benar dipakai: frontend Vercel, backend Vercel Functions Python 3.12, database Supabase Seoul, dan Gemini 3.5 Flash-Lite sebagai penyedia AI tunggal. Baris Render dan baris AI di bawah tidak berlaku.
 
 | Komponen | Layanan | Region | Catatan |
 |---|---|---|---|
 | Frontend | Vercel Hobby | Singapore (fra1 terdekat) | Proyek akademik non-komersial |
 | Backend | ~~Render Free, Python 3.12~~ | Singapore | Tidak dipakai. Digantikan Vercel Functions, lihat D-049 |
 | Database | Supabase PostgreSQL 17 + pgvector | Northeast Asia (Seoul), ap-northeast-2 | Session pooler port 5432; region mengikuti pilihan Asia-Pacific saat provisioning |
-| AI | ~~DeepSeek API~~ | - | Tidak dipakai P14. Di P15: Gemini 3.5 Flash-Lite utama, DeepSeek cadangan |
+| AI | ~~DeepSeek API~~ | - | Tidak dipakai. Di P15: Gemini 3.5 Flash-Lite sebagai penyedia tunggal |
 | Observability | Sentry | - | Ditambahkan setelah staging hidup |
 
 Alur rencana awal: browser → Vercel (Next.js server) → Render (FastAPI) → Supabase (PostgreSQL). Alur yang berjalan: browser → Vercel (Next.js server) → Vercel Functions (FastAPI) → Supabase. Browser tidak pernah menghubungi database langsung.
@@ -46,8 +46,7 @@ Variabel di bawah dibaca dari dashboard Vercel project `growpath-api`.
 | `CORS_ORIGINS` | URL produksi Vercel, tanpa garis miring di akhir |
 | `DB_POOL_SIZE` | `5` |
 | `DB_MAX_OVERFLOW` | `5` |
-| `GEMINI_API_KEY` | diisi di P15; tidak pernah masuk repo |
-| `DEEPSEEK_API_KEY` | cadangan P15; tidak pernah masuk repo |
+| `GEMINI_API_KEY` | API key Gemini; hanya di backend, tidak pernah masuk repo |
 
 `APP_ENV=production` menolak `AUTH_MODE=local`; karena itu staging memakai `APP_ENV=staging`.
 
@@ -58,7 +57,7 @@ Variabel di bawah dibaca dari dashboard Vercel project `growpath-api`.
 | `BACKEND_URL` | `https://growpath-api.vercel.app` |
 | `AUTH_MODE` | `local` |
 
-Jangan menaruh `DATABASE_URL`, service role key, atau API key DeepSeek di frontend.
+Jangan menaruh `DATABASE_URL`, service role key, atau API key Gemini di frontend.
 
 ## 3. Langkah deploy
 
