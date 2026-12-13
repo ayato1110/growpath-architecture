@@ -208,6 +208,15 @@ def answer(
             str(exc),
             {"consultation_id": str(consultation.id)},
         ) from exc
+    except ai.AIProviderBusy as exc:
+        _log_failure(session, consultation, settings, {**precheck.flags, "error": str(exc)})
+        raise ApiError(
+            503,
+            "AI_PROVIDER_BUSY",
+            "Layanan AI sedang sibuk",
+            "Pertanyaan tersimpan. Tunggu beberapa detik lalu coba lagi.",
+            {"consultation_id": str(consultation.id)},
+        ) from exc
     except ai.AIProviderError as exc:
         _log_failure(session, consultation, settings, {**precheck.flags, "error": str(exc)})
         raise ApiError(

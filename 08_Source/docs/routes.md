@@ -185,11 +185,11 @@ Nilai: `helpful` atau `not_helpful`. `409 CONSULTATION_NOT_ANSWERED` untuk jawab
 | Batas | Nilai |
 |---|---:|
 | Konsultasi per pengguna per hari | 10 |
-| Pertanyaan per menit | 3 |
+| Pertanyaan per menit | 6 |
 | Panjang pertanyaan | 3–1000 karakter |
 | Panjang jawaban | 180 kata |
 | Timeout model | 20 detik |
-| Retry | 1 kali |
+| Retry | 2 kali ulang |
 | Reset kuota | 00.00 Asia/Jakarta |
 
 ## 8. Catatan operasional
