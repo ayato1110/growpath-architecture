@@ -3,7 +3,7 @@
 **Sumber:** user story P13 dan aturan skor `P13-31-KRITERIA.md`.  
 **Lingkup:** data usaha, asesmen Psikografi + Pasar, skor, segmen, rekomendasi.  
 **Dijalankan:** 27 November 2026 di lokal (`http://127.0.0.1:8001`) dan staging (`https://growpath-api.vercel.app`).  
-**Hasil:** 14 lulus, 1 lulus sebagian, 0 gagal. Bukti: `smoke-report.json`, `smoke-report-staging.json`, dan tangkapan layar di `screenshots/`.  
+**Hasil:** 14 lulus, 1 lulus sebagian, 0 gagal. Bukti: `smoke-report.json` dan tangkapan layar di `screenshots/`.  
 **Uji manual terakhir:** 1 Desember 2026, lokal, memakai akun uji kedua yang belum punya profil.
 
 ## Prasyarat
@@ -34,7 +34,7 @@
 
 ## Catatan eksekusi
 
-- Dijalankan dua kali: 27 November 2026 pukul 07.42 UTC di lokal dan 08.35 UTC di staging. Keduanya 15 lulus, 2 skip, 0 gagal; rincian per kasus ada di `smoke-report.json` dan `smoke-report-staging.json`.
+- Dijalankan 27 November 2026 pukul 07.42 UTC di lokal: 15 lulus, 2 skip, 0 gagal. Rincian per kasus ada di `smoke-report.json`.
 - Hasil di kolom status berasal dari smoke test API. Lapisan UI diperiksa lewat tangkapan layar di `screenshots/`, bukan E2E otomatis.
 - TC-03 dan TC-07 ditutup 1 Desember 2026 dengan akun uji kedua `umkm2@growpath.id` yang belum punya profil. Pengujian dilakukan di lokal, bukan staging, karena `LOCAL_USERS` staging tidak diubah.
 - Akun kedua hanya ada di `08_Source/backend/.env` lokal dan tidak di-commit. Isinya: email `umkm2@growpath.id`, peran `umkm`, tenant `22222222-2222-4222-8222-222222222222`.

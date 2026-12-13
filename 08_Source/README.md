@@ -2,7 +2,7 @@
 
 Folder ini memuat kode aplikasi, struktur kerja, changelog, dan panduan menjalankan.
 
-Status P13: pola aplikasi, struktur folder, branch, dan kerangka login/role sudah ada. Fitur MVP P14-P15 menyusul.
+Status 13 Desember 2026: lima Must sudah berjalan di produksi. Backend 98 tes lulus, 5 skip; frontend lint/build lulus; UAT form sudah diisi dua peserta. Lihat `../04_Technology/P15-Deployment.md`.
 
 ## Struktur
 
@@ -10,9 +10,8 @@ Status P13: pola aplikasi, struktur folder, branch, dan kerangka login/role suda
 08_Source/
   frontend/       Next.js App Router dan TypeScript
   backend/        FastAPI, Pydantic v2
-  db/             Migrasi dan seed PostgreSQL P13
-  infra/          Docker, Railway, dan script operasional
-  tests/          E2E Playwright dan fixture
+  db/             Migrasi, seed, backup, restore, impor anonim
+  tests/          Smoke test live P14
   docs/           Catatan implementasi
   README.md
   CHANGELOG.md
@@ -20,7 +19,7 @@ Status P13: pola aplikasi, struktur folder, branch, dan kerangka login/role suda
 
 Dokumen lengkap: [`../03_Application/P13-App-Structure.md`](../03_Application/P13-App-Structure.md).
 
-Folder `infra`, `tests`, dan `docs` masih placeholder. SQLAlchemy, Alembic, dan Playwright menyusul di P14. Folder `db/` memuat migrasi dan seed P13; rincian di [`db/README.md`](db/README.md).
+Folder `tests/` berisi smoke test live, bukan unit test backend. Unit test ada di `backend/tests/`. Folder `docs/` memuat panduan pengguna dan daftar route. Folder `db/` memuat migrasi 001–003, seed, backup, restore, dan impor; rincian di [`db/README.md`](db/README.md).
 
 ## Branch
 
@@ -34,11 +33,11 @@ Jangan push langsung ke `main` atau `dev`. Aturan lengkap ada di [`../CONTRIBUTI
 
 ## Batas P13 dan implementasi lokal
 
-P13 menetapkan pola, struktur folder, kontrak API, dan branch. Implementasi lokal yang sudah masuk: scaffold Next.js/FastAPI, login, role, health check, dan README cara menjalankan. Form data usaha dan fitur MVP lain masuk P14-P15.
+P13 menetapkan pola, struktur folder, kontrak API, dan branch. P14–P15 mengisi implementasi: data usaha, asesmen 31 kriteria, skor, rekomendasi, konsultasi AI, log, dan dashboard. Deploy final ada di Vercel dan Supabase.
 
 ## Menjalankan aplikasi
 
-Bagian ini mencakup PR14-06 dan PR14-07: kerangka aplikasi lokal, login, dan role. Fitur P14 lain belum ada di folder ini.
+Bagian ini menjelaskan cara menjalankan aplikasi lokal dan produksi. Lima Must sudah ada di folder ini.
 
 | Folder | Isi | Port lokal |
 |---|---|---|
@@ -244,6 +243,6 @@ Tes frontend otomatis (Vitest dan Playwright sesuai TRD) belum ada. Alur login d
 
 ### Batas scope
 
-Bagian menjalankan aplikasi mencakup PR14-06 dan PR14-07: aplikasi lokal dengan login, role `umkm`, route `/app` terlindungi, dan README ini. Belum ada dashboard, data usaha, asesmen, skor, konsultasi, AI, atau log. Belum ada UAT dan belum ada pengukuran SUS.
+Aplikasi sudah mencakup login, data usaha, asesmen 31 kriteria, skor, rekomendasi, konsultasi AI, log, dan dashboard. UAT form sudah diisi dua peserta; SUS 65,0 dan nilai AI 1,8 masih di bawah target, jadi Gate 3 dan v1.0 belum diklaim.
 
 Backend menyediakan dependency `require_role` untuk endpoint yang membatasi peran. Pada PR ini endpoint yang ada, `/auth/me`, memang terbuka untuk semua peran yang sah, jadi pembatasan peran baru terpakai saat endpoint asesmen dan konsultasi datang.

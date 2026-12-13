@@ -8,8 +8,4 @@ Folder ini memuat peluang, gap, dan roadmap.
 - `P15-Data-Migration-Plan.md`: rencana migrasi, aturan anonimisasi, dan langkah impor.
 - `contoh-impor-anonim.csv`: contoh tiga baris tanpa data pribadi.
 
-## Arsip
-
-- `Architecture Roadmap - Growpath.png`: roadmap arsitektur lama. Bukan status P15 dan bukan pengganti dokumen tertulis.
-
 Gap utama adalah G-01 sampai G-06, yaitu verifikasi 31 kriteria, asesmen manual, pengetahuan tersebar, progres tidak tercatat, laporan B2G manual, serta RBAC dan audit. Untuk status P15, baca `P15-Architecture-Roadmap.md` dan `../07_Evidence/P15/README.md`.
