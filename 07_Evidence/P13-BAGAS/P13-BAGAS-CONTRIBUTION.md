@@ -16,7 +16,7 @@
 
 - Dokumen pola aplikasi: `03_Application/P13-App-Structure.md`.
 - ADR: `06_Governance/ADR-002-application-structure.md`.
-- Struktur kode: `08_Source/frontend`, `08_Source/backend`, `08_Source/db`, `08_Source/infra`, `08_Source/tests`, `08_Source/docs`.
+- Struktur kode: `08_Source/frontend`, `08_Source/backend`, `08_Source/db`, `08_Source/tests`, `08_Source/docs`.
 - Branch: `main` untuk rilis, `dev` untuk integrasi, `feature/*`/`docs/*` untuk pekerjaan.
 
 ## 3. PR14-06 dan PR14-07

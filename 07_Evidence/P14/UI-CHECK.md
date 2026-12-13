@@ -2,7 +2,7 @@
 
 **Tanggal:** 28 November 2026  
 **Acuan:** `APP-DEV/DESIGN.md`, high-fidelity FigCraft, dan screenshot implementasi.  
-**Bukti:** `screenshots/` (desktop + mobile 390) dan `screenshots-staging/`.
+**Bukti:** `screenshots/` (desktop + mobile 390).
 
 ## Ringkasan
 

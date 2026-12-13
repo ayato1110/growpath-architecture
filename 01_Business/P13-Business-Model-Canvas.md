@@ -3,13 +3,24 @@
 **Deliverable:** PR14-02
 **Pemilik:** Ripa Bagaskara
 **Disusun oleh:** Tim Growpath P13, 22 November 2026
-**Status:** Final P13, dibekukan 22 November 2026
+**Status:** v2.0, 13 Desember 2026. Canvas tetap; model ekonomi dan pembelaan diperdalam di `P15-Business-Model.md`.
 
 ## Canvas
 
 ![Business Model Canvas Growpath](diagrams/P13-Business-Model-Canvas.png)
 
 Sumber editable: `diagrams/P13-Business-Model-Canvas.drawio`.
+
+## 0. Ringkasan v2
+
+- **Pembayar:** institusi pembina (dinas, inkubator, koperasi sekunder, CSR, kampus). **Pengguna:** pendamping dan UMKM. UMKM tidak membayar layanan inti.
+- **Yang dijual:** lisensi program tahunan, implementasi, dan laporan dampak. Bukan iklan, bukan penjualan data, bukan skor berbayar.
+- **Paket usulan:** 50 UMKM Rp45 juta/tahun (Rp900 ribu/UMKM); 200 UMKM Rp140 juta/tahun (Rp700 ribu/UMKM). Harga belum divalidasi.
+- **Titik impas langsung:** sekitar Rp496 ribu/UMKM/tahun pada skala 50 UMKM. Margin kontribusi 41–52% sebelum biaya tim inti.
+- **Pembeda:** katalog 31 kriteria yang berversi, skor deterministik, data benchmark, dan jejak audit — bukan model AI.
+- **Status bukti:** UAT baru dua peserta; SUS 65,0 dan nilai AI 1,8. Model belum boleh diklaim tervalidasi.
+
+Rincian unit economics, go-to-market, moat, risiko, dan kriteria berhenti ada di `P15-Business-Model.md`.
 
 ## 1. Ringkasan model
 
@@ -64,7 +75,7 @@ Untuk UMKM:
 | Mentor | Bagi hasil sesi, fase 2 |
 | Layanan pendampingan data | Implementasi dan pelatihan |
 
-Harga per kontrak institusi.
+Harga per kontrak institusi. Rentang usulan: Rp45 juta/tahun untuk 50 UMKM, Rp140 juta/tahun untuk 200 UMKM. Angka ini belum diuji dan bukan janji harga.
 
 ### 2.6 Key resources
 
@@ -118,3 +129,22 @@ Harga per kontrak institusi.
 | Key resources | `erd-3nf.md`, katalog 31 kriteria |
 | Key activities | `bpmn-target.md` |
 | Cost structure | `hosting-options.md`, `nfr.md` |
+
+## 4. Bukti, asumsi, dan batas klaim
+
+| Butir | Status 13 Desember 2026 | Bukti |
+|---|---|---|
+| Mitra UAT | Satu, Rumah Setrika | `07_Evidence/P14-01/` |
+| UAT | Form terisi 2 respons; laporan lengkap belum | `07_Evidence/P15/UAT-RESULTS-20261213.md` |
+| SUS | 65,0 (target 68) | Form UAT |
+| Nilai AI | 1,8/5 (target 4,0); uji ulang teknis 5/5 menjawab | `AI-QUALITY-RETEST-20261213.md` |
+| Kesiapan bayar institusi | Belum diuji | Belum ada LOI/kontrak |
+| Biaya infrastruktur | Dihitung dari harga daftar | `04_Technology/P15-TCO.md` |
+| Margin | Estimasi, bukan laba | `P15-Business-Model.md` §6 |
+
+## 5. Rujukan
+
+- `P15-Business-Model.md` — model ekonomi, go-to-market, moat, risiko, kriteria berhenti.
+- `../04_Technology/P15-TCO.md` — biaya infrastruktur.
+- `../05_Opportunities/P15-Architecture-Roadmap.md` — roadmap MVP, fase 2, fase 3.
+- `../00_Vision/P13-Vision-v1.0.md` — visi, KPI, asumsi.

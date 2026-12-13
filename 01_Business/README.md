@@ -4,6 +4,11 @@ Folder ini memuat arsitektur bisnis Growpath.
 
 Fokus proses to-be ada pada konsultasi AI, rekomendasi, dan dashboard. Lima fitur Must menjadi batas MVP.
 
+## P15
+
+- `P15-Business-Model.md` — model bisnis v2: pelanggan, harga, unit economics, go-to-market, moat, risiko, dan kriteria berhenti.
+- `P13-Business-Model-Canvas.md` — canvas v2 dengan ringkasan model dan status bukti.
+
 ## P13
 
 - `use-cases.md`
