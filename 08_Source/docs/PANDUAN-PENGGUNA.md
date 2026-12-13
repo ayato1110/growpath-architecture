@@ -63,7 +63,7 @@ Skor dihitung dari jawaban Anda, bukan oleh AI. Segmen memakai ambang 0, 30, 55,
 4. Baca sumber dan penafian.
 5. Tandai jawaban berguna atau tidak berguna.
 
-Batas konsultasi adalah 10 pertanyaan per pengguna per hari, dengan maksimal 3 pertanyaan per menit. Kuota kembali pada 00.00 Asia/Jakarta.
+Batas konsultasi adalah 10 pertanyaan per pengguna per hari, dengan maksimal 6 pertanyaan per menit. Kuota kembali pada 00.00 Asia/Jakarta.
 
 Jawaban AI bisa keliru. Untuk keputusan hukum, pajak, atau keuangan, periksa sumber resmi atau tanyakan kepada pendamping.
 

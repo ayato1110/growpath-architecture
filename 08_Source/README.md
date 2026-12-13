@@ -146,9 +146,11 @@ Skor dihitung di `backend/app/services/scoring.py` dengan aturan tetap. Rekomend
 | `LOCAL_AUTH_SECRET` | Kunci HS256 token lokal. Ganti dengan nilai acak. |
 | `LOCAL_TOKEN_TTL_MINUTES` | Umur token lokal dalam menit. |
 | `LOCAL_USERS` | Daftar akun uji dalam JSON, satu objek per peran. |
-| `DEEPSEEK_API_KEY` | API key DeepSeek untuk backend. Jangan isi di frontend. |
-| `DEEPSEEK_BASE_URL` | Base URL API DeepSeek, bawaan `https://api.deepseek.com`. |
-| `DEEPSEEK_MODEL` | Model awal, `deepseek-flash`. |
+| `GEMINI_API_KEY` | API key Gemini untuk backend. Jangan isi di frontend. |
+| `GEMINI_BASE_URL` | Base URL Google Generative Language, bawaan `https://generativelanguage.googleapis.com/v1beta`. |
+| `GEMINI_MODEL` | Model yang dipakai, `gemini-3.5-flash-lite`. |
+| `AI_DAILY_QUOTA` | Kuota konsultasi per pengguna per hari, bawaan 10. |
+| `AI_BURST_LIMIT` | Kuota konsultasi per pengguna per menit, bawaan 6. |
 
 ### Variabel lingkungan frontend
 

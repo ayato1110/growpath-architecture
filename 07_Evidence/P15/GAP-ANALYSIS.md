@@ -11,7 +11,7 @@
 | Target | Kondisi 27 November 2026 | Kondisi 1 Desember 2026 | Sisa gap |
 |---|---|---|---|
 | Staging | Belum ada | Frontend `growpath-staging.vercel.app`, backend `growpath-api.vercel.app`, Supabase Seoul | Shareable link Hobby perlu diaktifkan ulang setelah redeploy |
-| Must 2 konsultasi AI | Belum | Dibangun: Gemini 3.5 Flash-Lite sebagai penyedia utama, DeepSeek sebagai cadangan | Uji kuota dan biaya saat pemakaian nyata |
+| Must 2 konsultasi AI | Belum | Dibangun: Gemini 3.5 Flash-Lite sebagai penyedia tunggal; DeepSeek tidak dipakai | Uji kualitas jawaban dan kuota saat pemakaian nyata |
 | Must 4 log jawaban | Belum | Dibangun: log tersimpan dan halaman log tersedia | Filter tanggal dan aspek belum ada |
 | Dokumentasi route | Belum | `08_Source/docs/routes.md` memuat route profil, asesmen, skor, roadmap, milestone, dan konsultasi | Perbarui bila endpoint berubah |
 | Transaksi proses kritis | Submit asesmen satu transaksi | Sama, satu `session.commit()` di akhir, ditambah 3 tes batas transaksi | Tidak ada; tes ada di `08_Source/backend/tests/test_assessment_transaction.py` |
