@@ -110,6 +110,8 @@ Keluaran: JSON sesuai skema.
 
 ### 5.2 Skema keluaran model
 
+Panggilan memakai `responseMimeType: application/json` dan `responseSchema` yang sama dengan objek di bawah. Jika model tetap mengembalikan JSON tidak valid, provider mengulang permintaan.
+
 ```json
 {
   "answer": "string, maksimal 180 kata",

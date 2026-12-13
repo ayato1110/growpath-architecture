@@ -14,6 +14,24 @@ from typing import Any
 import httpx
 
 PROMPT_VERSION = "growpath-consult-v2"
+RESPONSE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "answer": {"type": "STRING"},
+        "reason": {"type": "STRING"},
+        "steps": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "used_source_ids": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "refusal": {
+            "type": "OBJECT",
+            "nullable": True,
+            "properties": {
+                "code": {"type": "STRING"},
+                "message": {"type": "STRING"},
+            },
+        },
+    },
+    "required": ["answer", "reason", "steps", "used_source_ids"],
+}
 DISCLAIMER = (
     "Jawaban ini disusun dari data asesmen Anda dan materi rujukan yang tersedia. "
     "Jawaban bisa keliru. Untuk keputusan hukum, pajak, atau keuangan, periksa "
@@ -217,6 +235,10 @@ def parse_answer(raw_text: str) -> AnswerPayload:
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*", "", text)
         text = re.sub(r"\s*```$", "", text)
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end > start:
+        text = text[start : end + 1]
     try:
         data = json.loads(text)
     except json.JSONDecodeError as exc:
@@ -302,7 +324,7 @@ class GeminiProvider:
         model: str,
         base_url: str,
         timeout_seconds: float = 20.0,
-        max_output_tokens: int = 900,
+        max_output_tokens: int = 1400,
         client: httpx.Client | None = None,
     ) -> None:
         self.api_key = api_key
@@ -323,6 +345,7 @@ class GeminiProvider:
                 "temperature": 0.3,
                 "maxOutputTokens": self.max_output_tokens,
                 "responseMimeType": "application/json",
+                "responseSchema": RESPONSE_SCHEMA,
             },
         }
         client = self.client or httpx.Client()
@@ -368,12 +391,18 @@ class GeminiProvider:
             except (KeyError, IndexError, TypeError, ValueError) as exc:
                 raise AIProviderError("Struktur respons model tidak dikenal.") from exc
             if not text.strip():
+                if attempt < max_attempts - 1:
+                    time.sleep(0.5)
+                    continue
                 raise AIProviderError("Model tidak mengembalikan teks.")
             usage = data.get("usageMetadata") or {}
             try:
                 payload = json.loads(text)
-            except json.JSONDecodeError as exc:
-                raise AIProviderError("Jawaban model bukan JSON yang valid.") from exc
+            except json.JSONDecodeError:
+                if attempt < max_attempts - 1:
+                    time.sleep(0.5)
+                    continue
+                raise AIProviderError("Jawaban model bukan JSON yang valid.")
             return ProviderResult(
                 payload=payload,
                 token_count=int(usage.get("totalTokenCount") or 0) or None,

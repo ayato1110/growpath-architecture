@@ -187,7 +187,9 @@ def test_provider_retries_once_on_server_error(monkeypatch):
     assert result.payload["answer"] == "ok"
 
 
-def test_provider_rejects_invalid_json():
+def test_provider_rejects_invalid_json(monkeypatch):
+    monkeypatch.setattr(ai.time, "sleep", lambda seconds: None)
+
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
             200,
@@ -287,3 +289,50 @@ def test_provider_raises_busy_after_repeated_429(monkeypatch):
         provider.generate("prompt")
 
     assert calls["n"] == 3
+
+
+def test_provider_uses_structured_output_and_retries_invalid_json(monkeypatch):
+    calls = {"n": 0}
+    bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        bodies.append(json.loads(request.content))
+        if calls["n"] == 1:
+            return httpx.Response(
+                200,
+                json={
+                    "candidates": [
+                        {"content": {"parts": [{"text": "bukan json"}]}}
+                    ]
+                },
+            )
+        return _ok_response(
+            json.dumps(
+                {
+                    "answer": "Saran umum: hitung biaya.",
+                    "reason": "Data harga belum ada.",
+                    "steps": ["Hitung biaya"],
+                    "used_source_ids": [],
+                    "refusal": None,
+                }
+            )
+        )
+
+    monkeypatch.setattr(ai.time, "sleep", lambda seconds: None)
+    provider = GeminiProvider(
+        "test-key",
+        "gemini-3.8-flash",
+        "https://example.test",
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+
+    result = provider.generate("prompt")
+
+    assert calls["n"] == 2
+    assert bodies[0]["generationConfig"]["responseSchema"]["type"] == "OBJECT"
+    assert (
+        bodies[0]["generationConfig"]["responseSchema"]["required"]
+        == ["answer", "reason", "steps", "used_source_ids"]
+    )
+    assert result.payload["answer"].startswith("Saran umum")
