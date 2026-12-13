@@ -11,7 +11,7 @@
 |---|---|---|
 | Vision v1.0 dibekukan | Terpenuhi | `../00_Vision/P13-Vision-v1.0.md`, status v1.0 tanggal 22 November 2026 |
 | Matriks ketelusuran minimal 5 baris | Terpenuhi | `P13-Traceability-Matrix.md`, 15 baris |
-| ERD 3NF konsisten dengan use case | Terpenuhi, review silang selesai | `../02_Data/erd-3nf.md`, `../02_Data/diagrams/erd-3nf.drawio`, `../01_Business/use-cases.md`, `../07_Evidence/P13-CROSS-REVIEW.md` |
+| ERD 3NF konsisten dengan use case | Terpenuhi, review silang selesai | `../02_Data/erd-3nf.md`, `../02_Data/diagrams/erd-actual.png`, `../01_Business/use-cases.md`, `../07_Evidence/P13-CROSS-REVIEW.md` |
 | Backlog MoSCoW, Must maksimal 5 | Terpenuhi | `../00_Vision/P13-MoSCoW-Backlog.md`, 5 Must |
 | Repo dan papan kerja aktif, setiap anggota punya kartu atau commit | Terpenuhi dengan work board repo | `../07_Evidence/P13-WORK-BOARD.md`, repo aktif |
 | Tim Charter ditandatangani | Terpenuhi | `P13-Tim-Charter.md`, `P13-Tim-Charter-Signed.pdf` |

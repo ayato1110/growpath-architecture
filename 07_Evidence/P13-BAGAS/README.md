@@ -14,7 +14,6 @@ Folder ini berisi bukti kontribusi Bagas untuk P13-12, P13-13, PR14-06, dan PR14
 ## Kode dan dokumen utama
 
 - `08_Source/backend/tests/test_roles_matrix.py`
-- `08_Source/docs/P13-BAGAS-CONTRIBUTION.md`
 - `03_Application/P13-App-Structure.md`
 - `06_Governance/ADR-002-application-structure.md`
 - `08_Source/README.md`

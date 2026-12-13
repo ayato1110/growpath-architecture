@@ -10,11 +10,8 @@ Folder ini memuat arsitektur data P13.
 - `kamus-data-p13.md` - kamus data 23 entitas
 - `seed-data.md` - penjelasan data uji
 - `P13-Backup-Script-Wisnu-v01.sh` - backup dan verifikasi restore
-- `diagrams/erd-3nf.drawio` - sumber ERD
-- `diagrams/erd-inti.png`
-- `diagrams/erd-katalog-jawaban.png`
-- `diagrams/erd-advisory-ai.png`
-- `diagrams/erd-pendukung-fase2.png`
+- `diagrams/erd-actual.png` - satu ERD aktual 23 tabel, 38 foreign key, dari database produksi
+- `diagrams/render_erd_actual.py` - skrip render ulang ERD dari `information_schema`
 
 DDL: `../08_Source/db/migrations/001_init.sql`.
 Seed: `../08_Source/db/seed/seed.sql`.

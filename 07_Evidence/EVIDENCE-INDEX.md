@@ -1,32 +1,47 @@
-# Indeks Bukti
+# Indeks Bukti Final
 
-| Bukti | Status | Catatan |
+**Diperbarui:** 13 Desember 2026. Indeks ini menggantikan indeks P13 yang sudah tidak sesuai.
+
+## 1. Bukti per tahap
+
+| Bukti | Status | Lokasi |
 |---|---|---|
-| Wawancara 40 UMKM | Ada di laporan | Sampel awal, bukan nasional |
-| Responden SIGINJAI TERRA 24 | Ada di laporan | Sampel awal |
-| Konfirmasi mitra Rumah Setrika | Terkonfirmasi: UAT 5 Desember 2026 pukul 10.00 WIB; pengingat H-1 | `07_Evidence/P14-01/PR14-01-Surat-Konfirmasi-Rumah-Setrika.pdf`, `07_Evidence/P14-01/balasan/2026-11-23-2301-WhatsApp-Rumah-Setrika.png` |
-| UAT mitra | Belum | Dijadwalkan P15 |
-| SUS | Belum | Dijadwalkan P15 |
-| Foto dan rekaman | Belum | Dikumpulkan P15 |
-| Login dan role lokal (PR14-06, PR14-07) | Ada, sudah merge | `07_Evidence/PR14-06/` dan `07_Evidence/PR14-06-Login-Role.md` |
-| Kontribusi P13 Bagas | Ada, sudah merge | PR #26, `07_Evidence/P13-BAGAS/`, `08_Source/backend/tests/test_roles_matrix.py` |
-| Use case dan BPMN P13 | Ada, sudah merge | PR #9, `01_Business/` |
-| Governance, BMC, dan AI P13 | Ada, sudah merge | PR #11, `00_Vision/`, `01_Business/P13-Business-Model-Canvas.md`, `03_Application/ai/` |
-| Tim Charter bertanda tangan | Selesai, 23 November 2026 | `06_Governance/P13-Tim-Charter-Signed.pdf` |
-| Notulen stand-up P13 | Ada | `06_Governance/P13-Notulen-Stand-Up.md` |
-| Asumsi 31 kriteria | Ada, belum divalidasi KBUMN | `02_Data/P13-31-Kriteria-Asumsi.md` |
-| Kepatuhan P13/PR14 ke skenario dosen | Ada | `07_Evidence/P13-DOSEN-COMPLIANCE.md` |
-| Pola aplikasi dan struktur folder | Ada, sudah merge | PR #16, `03_Application/P13-App-Structure.md`, `06_Governance/ADR-002-application-structure.md` |
-| Wireframe, high-fidelity, dan Tinjau jawaban | Ada di repo | `03_Application/ux/`, termasuk `P13-Tinjau-Fix.md` |
-| Rekaman video prototipe (desktop & mobile) | Menunggu unggah | `07_Evidence/rekaman/` |
-| Review silang use case, ERD, DDL | Selesai | `07_Evidence/P13-CROSS-REVIEW.md` |
-| Kartu papan kerja P13 | Ada | `07_Evidence/P13-WORK-BOARD.md` |
-| NFR, topologi as-is/target, hosting, deployment | Ada di repo | `04_Technology/P13-NFR.md`, `P13-Topology-As-Is.png`, `P13-Topology-Target.png`, `P13-Hosting-Options.md`, `P13-Deployment-Diagram.png` |
-| QA teknologi P13 | Ada | `07_Evidence/P13-HAIKAL/P13-HAIKAL-QA.md` |
-| Data P13, DDL, seed, RLS | Ada, sudah merge | PR #15, `02_Data/`, `08_Source/db/`, bukti di folder ini |
-| Eksekusi DDL PostgreSQL (23 tabel) | Selesai | `08_Source/db/migrations/001_init.sql`, bukti di `07_Evidence/DDL.png` |
-| Eksekusi Seed Data (31 kriteria, 30 profil) | Selesai | `08_Source/db/seed/seed.sql`, bukti di `07_Evidence/SEED.png` |
-| Verifikasi jumlah baris & skor kosong | Selesai | Bukti di `07_Evidence/Verifikasi Jumlah Baris & Skor Kosong.png` (user=30, umkm_profile=30, assessment=30, assessment_answer=31, criterion=31, skor_terisi=0) |
-| Uji trigger append-only (`audit_log`) | Selesai | Bukti di `07_Evidence/Uji Trigger.png` (DELETE ditolak trigger `prevent_mutation`) |
-| Uji RLS isolasi Tenant 1 | Selesai | Bukti di `07_Evidence/Uji RLS (Row-Level Security) sebagai Tenant 1 .png` (`profil_terlihat_tenant_1 = 30`) |
-| Uji RLS isolasi Tenant 2 | Selesai | Bukti di `07_Evidence/Uji RLS (Row-Level Security) sebagai Tenant 2 .png` (`profil_terlihat_tenant_2 = 0`) |
+| Konfirmasi mitra Rumah Setrika | Ada | `P14-01/PR14-01-Surat-Konfirmasi-Rumah-Setrika.pdf`, `P14-01/balasan/` |
+| Tim Charter bertanda tangan | Ada | `../06_Governance/P13-Tim-Charter-Signed.pdf` |
+| Notulen stand-up P13 | Ada | `../06_Governance/P13-Notulen-Stand-Up.md` |
+| Kontribusi anggota | Ada | `P13-BAGAS/`, `P13-HAIKAL/`, `PR14-06/`, `P13-WORK-BOARD.md` |
+| Review silang use case, ERD, DDL | Ada | `P13-CROSS-REVIEW.md` |
+| DDL 23 tabel | Ada | `DDL.png`, `../08_Source/db/migrations/001_init.sql` |
+| Seed 31 kriteria | Ada | `SEED.png`, `../08_Source/db/seed/seed.sql` |
+| RLS dan trigger | Ada | `Uji RLS*.png`, `Uji Trigger.png` |
+| Smoke test P14 | Ada | `P14/smoke-report.json`, `P14/TEST-CASES-P14.md` |
+| Screenshot P14 | Ada | `P14/screenshots/` |
+| UAT form | Ada, 2 respons | `P15/UAT-RESULTS-20261213.md` |
+| Laporan UAT lengkap | Belum | Waktu tugas, daftar hadir, persetujuan, bukti observasi belum lengkap |
+| SUS | Ada, 65,0 | `P15/UAT-RESULTS-20261213.md` |
+| Nilai AI peserta | Ada, 1,8/5 | `P15/UAT-RESULTS-20261213.md` |
+| Uji ulang AI teknis | Ada, 5/5 menjawab | `P15/AI-QUALITY-RETEST-20261213.md` |
+| Penilaian ulang peserta | Belum | Template: `P15/UAT-RERATE-CHAT-TEMPLATE.md` |
+| Backup terjadwal | Ada | `P15/BACKUP-RUN-20261205.txt` |
+| Restore database baru | Ada | `P15/RESTORE-DRILL.md`, `P15/RESTORE-DRILL-20261204.txt` |
+| Restore artefak backup | Ada | `P15/BACKUP-ARTIFACT-RESTORE-20261205.txt` |
+| Impor anonim | Ada | `P15/IMPORT-ANONIM-20261205.txt` |
+| Gate 3 | Belum | `P15/GATE-3-CHECKLIST.md` |
+
+## 2. Artefak yang sering ditanya
+
+| Pertanyaan | Jawaban |
+|---|---|
+| ERD aktual | `../02_Data/diagrams/erd-actual.png` |
+| Deployment final | `../04_Technology/P15-Deployment-Diagram.png`, `../04_Technology/P15-Deployment.md` |
+| Model bisnis | `../01_Business/P15-Business-Model.md` |
+| Traceability | `../06_Governance/P13-Traceability-Matrix.md` |
+| TCO | `../04_Technology/P15-TCO.md` |
+| Roadmap | `../05_Opportunities/P15-Architecture-Roadmap.md` |
+
+## 3. Aturan
+
+- Bukti rencana tidak sama dengan bukti pelaksanaan.
+- Tangkapan layar tanpa tanggal dan konteks bukan bukti penuh.
+- Angka SUS, nilai AI, dan waktu tugas tidak boleh diisi tanpa data peserta.
+- Data pribadi peserta tidak ditampilkan; gunakan kode P-01/P-02.

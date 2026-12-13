@@ -3,22 +3,25 @@
 **Deliverable:** P13-09, P13-11
 **Pemilik:** Wisnu Nugroho
 **Disusun oleh:** Tim Growpath P13, 22 November 2026
-**Status:** v1.0, 23 entitas
+**Status:** v2.0, 13 Desember 2026. Satu ERD aktual, 23 tabel, sesuai database produksi.
 
 ## 1. Notasi dan sumber
 
-Diagram memakai notasi crow's foot (IE notation): persegi untuk entitas, garis untuk relasi, simbol satu dan banyak di ujung relasi, serta lingkaran untuk relasi opsional. Sumber notasi: Redgate Data Modeler, *Crow's Foot Notation*, diakses 22 November 2026; Gordon Everest (1976) sebagai asal notasi.
+Diagram memakai notasi crow's foot (IE notation): persegi untuk entitas, garis untuk relasi, simbol satu dan banyak di ujung relasi, serta tanda tanya pada tipe untuk kolom nullable. Sumber notasi: Redgate Data Modeler, *Crow's Foot Notation*, diakses 22 November 2026; Gordon Everest (1976) sebagai asal notasi.
 
-File: `diagrams/erd-3nf.drawio`, empat halaman.
+**Satu gambar untuk laporan:** `diagrams/erd-actual.png`.
 
-| Halaman | Isi | PNG |
-|---|---|---|
-| Inti | Tenant, User, UMKMProfile, Assessment, Segment, DimensionScore | `diagrams/erd-inti.png` |
-| Katalog dan Jawaban | Assessment, AssessmentAnswer, Criterion, Dimension | `diagrams/erd-katalog-jawaban.png` |
-| Advisory dan AI | Assessment, Roadmap, Milestone, ProgressLog, Consultation, AIAnswerLog, KnowledgeDocument, KnowledgeChunk | `diagrams/erd-advisory-ai.png` |
-| Pendukung Fase 2 | Tenant, User, Subscription, Plan, Invoice, MentorSession, Report, Notification, AuditLog | `diagrams/erd-pendukung-fase2.png` |
+Gambar itu dibuat ulang dari database produksi, bukan dari salinan dokumen lama. Skrip `diagrams/render_erd_actual.py` membaca `information_schema` PostgreSQL dan menggambar seluruh tabel beserta foreign key-nya. Tabel fase 2 yang sudah ada di skema tetapi belum dipakai MVP diberi garis putus-putus agar tidak diklaim sebagai fitur berjalan.
 
-Entitas yang muncul di dua halaman adalah rujukan agar relasi tetap terbaca. Entitas fisiknya hanya satu.
+| Butir | Nilai |
+|---|---|
+| Jumlah tabel | 23 |
+| Jumlah foreign key | 38 |
+| Sumber | PostgreSQL 17, Supabase Seoul, database produksi |
+| Tanggal baca skema | 13 Desember 2026 |
+| Migrasi yang tercakup | `001_init.sql`, `002_p14.sql`, `003_p15_numeric_value.sql` |
+
+Dokumen ini tetap memuat daftar entitas, kardinalitas, dan bukti 3NF. Gambar tunggal dipakai untuk laporan; halaman terpisah lama tidak dipakai lagi.
 
 ## 2. Daftar entitas
 

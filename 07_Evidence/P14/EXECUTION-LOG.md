@@ -80,7 +80,6 @@ Ringkasan database ada di `db-verify.txt`. Tangkapan layar ada di `screenshots/`
 - `pyproject.toml` dihapus dan diganti `ruff.toml` + `pytest.ini` karena Vercel mengabaikan `requirements.txt` bila `pyproject.toml` ada tanpa daftar dependency.
 - Backend dilindungi Vercel Authentication; frontend server mengirim header `x-vercel-protection-bypass` dari environment `VERCEL_BYPASS_SECRET`.
 - Frontend dibuka untuk publik lewat shareable link Hobby.
-- Smoke test staging: 15 lulus, 0 gagal, 2 skip (`smoke-report-staging.json`).
-- Screenshot staging: `screenshots-staging/`.
+- Staging diverifikasi pada P14; bukti final P15 ada di `07_Evidence/P15/PRODUCTION-SMOKE-20261205.txt` dan screenshot P15.
 
 Catatan: setelah redeploy frontend, setelan shareable link mungkin perlu diaktifkan ulang. Jangan menaruh nilai bypass di repo.

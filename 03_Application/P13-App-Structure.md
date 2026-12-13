@@ -97,19 +97,21 @@
     .env.example
   db/
     migrations/001_init.sql
+    migrations/002_p14.sql
+    migrations/003_p15_numeric_value.sql
     seed/seed.sql
+    backup_restore.py
+    import_profiles.py
+    restore_new_database.py
+    verify_p14.sql
     README.md
-  infra/
-    docker/
-    railway/
-    scripts/
   tests/
-    e2e/
-      login.spec.ts
-      assessment.spec.ts
-      consultation.spec.ts
-    fixtures/
+    p14_smoke.py
+    README.md
   docs/
+    PANDUAN-PENGGUNA.md
+    routes.md
+    README.md
     README.md
   README.md
   CHANGELOG.md

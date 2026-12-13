@@ -8,11 +8,11 @@
 
 | No | Butir | Status | Bukti yang sudah ada | Kekurangan |
 |---:|---|---|---|---|
-| 1 | Demo langsung 2 fitur Must end-to-end dengan database nyata | Terbukti lokal + staging | `smoke-report.json`, `smoke-report-staging.json`, 19 screenshot, `db-verify.txt` | Demo tatap muka di kelas |
+| 1 | Demo langsung 2 fitur Must end-to-end dengan database nyata | Terbukti lokal + staging | `smoke-report.json`, 19 gambar di `screenshots/`, `db-verify.txt` | Demo tatap muka di kelas |
 | 2 | ADR tech stack tertulis dan disetujui CEO | Lulus | `06_Governance/ADR-001-tech-stack.md`, Accepted 27 November 2026 | - |
-| 3 | Topologi + deployment diagram final, versi awal ter-deploy ke staging | Lulus | `04_Technology/P14-Deployment-Diagram.png`, frontend/backend Vercel, database Supabase | - |
+| 3 | Topologi + deployment diagram final, versi awal ter-deploy ke staging | Lulus | `04_Technology/P15-Deployment-Diagram.png` (final, menggantikan draf P14), frontend/backend Vercel, database Supabase | - |
 | 4 | Change Request dari Kartu Kejutan terdokumentasi dengan keputusan | Belum | `06_Governance/CHANGE-REQUEST-LOG.md` | CR dari skenario kelas belum ada |
-| 5 | Tidak ada anggota dengan nol kontribusi | Lulus | `07_Evidence/P14/CONTRIBUTION-AUDIT.md` | Perbarui setelah PR P14 merge |
+| 5 | Tidak ada anggota dengan nol kontribusi | Lulus | `07_Evidence/P13-WORK-BOARD.md`, riwayat commit | Perbarui setelah PR P14 merge |
 
 ## Bukti teknis yang harus dilampirkan
 
@@ -25,7 +25,7 @@
 | Lint backend | `ruff check app tests` | Lulus lokal |
 | Lint frontend | `npm run lint` | Lulus lokal |
 | Build frontend | `npm run build` | Lulus lokal |
-| Screenshot alur | Data usaha → asesmen → tinjau → hasil → rencana | 14 lokal + 5 staging di `screenshots/` dan `screenshots-staging/` |
+| Screenshot alur | Data usaha → asesmen → tinjau → hasil → rencana | 19 gambar di `screenshots/` |
 | UI vs prototipe | Bandingkan dengan DESIGN.md dan high-fidelity | `07_Evidence/P14/UI-CHECK.md` |
 | Health check staging | `GET /health` dengan bypass | Lulus, `{"status":"ok"}` |
 | Log dan error bersih | Konsol browser dan log Render | Konsol lokal bersih; log Render belum |
@@ -44,7 +44,7 @@
 2. Jalankan backend dan frontend lokal.
 3. Jalankan `tests/p14_smoke.py`; simpan `07_Evidence/P14/smoke-report.json`.
 4. Ambil screenshot setiap langkah ke `07_Evidence/P14/screenshots/`.
-5. Deploy staging sesuai `P14-Staging-Deployment.md`.
+5. Deploy staging sesuai `04_Technology/P15-Deployment.md`.
 6. Ulangi smoke test ke URL staging.
 7. Isi Change Request dari Kartu Kejutan saat kelas.
 8. Baru ubah status Gate 2.

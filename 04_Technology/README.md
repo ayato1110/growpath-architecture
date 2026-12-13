@@ -12,12 +12,12 @@ Folder ini memuat arsitektur teknologi P13.
 - `P13-Topology-Target.png` - topologi target
 - `P13-Deployment-Diagram.png` - deployment
 
-## P14
+## P15 final
 
-- `P14-Staging-Deployment.md` - pilihan hosting final, variabel lingkungan, langkah deploy, IP plan, dan rollback.
-- `P14-Deployment-Diagram.drawio` dan `.png` - diagram deployment final P14.
+- `P15-Deployment.md` - deployment produksi, zona kepercayaan, alur request, port, keamanan, risiko, dan bukti.
+- `P15-Deployment-Diagram.drawio`, `.png`, `.svg` - satu diagram deployment final dengan hubungan antar komponen.
 - `P15-TCO.md` - estimasi biaya infrastruktur 12 bulan.
 
 Topologi as-is adalah versi generik: UMKM datang ke rumah binaan, mengisi formulir, data direkap lembaga, lalu konsultasi atau pelatihan on-site. Detail lokasi menyesuaikan setelah mitra dikonfirmasi.
 
-Teknologi utama: Cloudflare, Vercel Hobby, Supabase, Gemini API, dan Sentry. Region aplikasi di Singapura; database staging Supabase memakai Seoul (ap-northeast-2).
+Teknologi utama: Vercel (frontend + backend Functions), Supabase PostgreSQL, Gemini API, GitHub Actions, dan Sentry (rencana). Region aplikasi di Singapura; database produksi Supabase memakai Seoul (ap-northeast-2).

@@ -1,6 +1,6 @@
 # P15 · Status PR15 dan kesiapan UAT
 
-**Diperbarui:** 12 Desember 2026  
+**Diperbarui:** 13 Desember 2026  
 **Arti PR15:** pekerjaan rumah sebelum P15, bukan pull request GitHub.
 
 ## 1. Status butir PR15
@@ -12,6 +12,7 @@
 | Skenario UAT berbasis tugas | Siap | `UAT-PLAN.md`, sepuluh tugas, lima Must, 31 kriteria, dan penilaian lima jawaban AI |
 | Kuesioner SUS 10 butir | Ada | `SUS-KUESIONER.md` |
 | Formulir UAT | Siap | `UAT-FORMS.md`, termasuk profil peserta dan lembar penilaian AI |
+| Data UAT di akun `umkm` | Ada, jangan dihapus | Profil Rumah Setrika/Ratna Dewi dibuat 13 Desember 2026; bagian dari bukti UAT |
 | Hasil UAT | Ada, perlu validasi ulang | `UAT-RESULTS-20261213.md`: 2 respons, SUS 65,0, nilai AI 1,8. Uji ulang prompt v2 lokal dan produksi: 5/5 pertanyaan dijawab (`AI-QUALITY-RETEST-20261213.md`). Nilai peserta belum diukur ulang; template di `UAT-RERATE-CHAT-TEMPLATE.md` |
 | Panduan peserta | Siap dibagikan | Google Docs: https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit |
 | Folder UAT | Siap dibagikan | https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv |
