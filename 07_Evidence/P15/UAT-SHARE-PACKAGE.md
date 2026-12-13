@@ -1,22 +1,26 @@
 # Paket UAT P15 untuk Mitra
 
-**Status:** siap dibagikan setelah tanggal baru dikonfirmasi. UAT 6–7 Desember 2026 sudah lewat dan belum ada bukti pelaksanaan.
+**Status:** siap dibagikan setelah tanggal baru dikonfirmasi. UAT 6–7 Desember 2026 sudah lewat dan belum ada bukti pelaksanaan. Rencana saat ini satu mitra, Rumah Setrika, dengan dua peserta.
 
 ## 1. Yang dikirim ke mitra
 
 1. Folder UAT di Google Drive: https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv
 2. Google Docs panduan: https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit
 3. Form UAT (satu formulir, empat bagian): https://docs.google.com/forms/d/e/1FAIpQLSc-wsPZmPbM7_IBnsjlTHvEbOTa8nZABNyTOBo-2InENXFlGQ/viewform
-4. Akun dan kata sandi, dikirim terpisah. Jangan gabungkan kata sandi di dokumen publik.
+4. Kata sandi akun uji ada di Google Docs panduan.
 5. Waktu sesi dan nama fasilitator.
 
-## 2. Contoh pesan WhatsApp
+## 2. Template chat lengkap
+
+Lihat `UAT-CHAT-TEMPLATE.md` untuk undangan, pengingat H-1, hari-H, dan pesan setelah sesi.
+
+## 3. Contoh pesan WhatsApp
 
 > Selamat pagi Bapak/Ibu, kami dari Kelompok 6 Growpath. Kami ingin menjadwalkan ulang sesi UAT aplikasi Growpath setelah jadwal sebelumnya berhalangan. Sesi membutuhkan sekitar 30–40 menit dan akan dipandu oleh tim kami. Kami lampirkan panduan singkat dan tautan kuesioner. Apakah Bapak/Ibu tersedia pada [tanggal] pukul [jam]? Terima kasih.
 
 Jangan menyebut UAT sudah selesai. Jangan menjanjikan manfaat yang belum diukur.
 
-## 3. Checklist H-1
+## 4. Checklist H-1
 
 - [ ] Tanggal dan jam dikonfirmasi mitra.
 - [ ] Pengingat dikirim.
@@ -30,7 +34,7 @@ Jangan menyebut UAT sudah selesai. Jangan menjanjikan manfaat yang belum diukur.
 - [ ] Formulir persetujuan tercetak di panduan peserta.
 - [ ] Pencatat dan fasilitator siap.
 
-## 4. Checklist hari-H
+## 5. Checklist hari-H
 
 - [ ] Peserta mengisi data sendiri.
 - [ ] Fasilitator tidak membantu mengisi.
@@ -40,7 +44,7 @@ Jangan menyebut UAT sudah selesai. Jangan menjanjikan manfaat yang belum diukur.
 - [ ] Bukti foto/rekaman dengan izin.
 - [ ] Data peserta dianonimkan.
 
-## 5. Batas
+## 6. Batas
 
 - Form SUS hanya mengukur usability, bukan kualitas AI.
 - Penilaian lima jawaban AI dicatat di lembar peserta.
