@@ -48,7 +48,7 @@ Penyebab: kolom `assessment_answer.numeric_value` hanya `numeric(8,2)`, sehingga
 - P-01: 4 dari 5 pertanyaan dijawab `Informasi belum tersedia`; hanya pertanyaan promosi lokal yang relevan.
 - P-02: 2 dari 5 jawaban `belum tersedia`; 3 jawaban lain hanya mengarahkan ke prioritas asesmen, belum menjawab pertanyaan.
 
-Ini konsisten dengan rata-rata nilai AI 1,8. Sudah diperbaiki pada 13 Desember 2026: prompt `growpath-consult-v2` memberi saran umum berlabel saat dokumen rujukan kosong. Uji ulang teknis: 5 dari 5 pertanyaan dijawab. Bukti: `AI-QUALITY-RETEST-20261213.md`. Nilai peserta belum diukur ulang.
+Ini konsisten dengan rata-rata nilai AI 1,8. Sudah diperbaiki pada 13 Desember 2026: prompt `growpath-consult-v2` memberi saran umum berlabel saat dokumen rujukan kosong, dan keluaran dipaksa JSON valid. Uji ulang teknis lokal dan produksi: 5 dari 5 pertanyaan dijawab. Bukti: `AI-QUALITY-RETEST-20261213.md`. Nilai peserta belum diukur ulang; template chat ada di `UAT-RERATE-CHAT-TEMPLATE.md`.
 
 ### Sedang: pesan validasi WhatsApp tidak menjelaskan format
 
