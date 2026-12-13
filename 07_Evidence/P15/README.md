@@ -14,10 +14,11 @@
 | Formulir UAT | Siap | `UAT-FORMS.md`, termasuk profil peserta dan lembar penilaian AI |
 | Panduan peserta | Siap dibagikan | Google Docs: https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit |
 | Folder UAT | Siap dibagikan | https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv |
+| Kata sandi UAT | Ada di Google Docs | Hanya untuk akun uji; jangan disebar di luar sesi |
 | Form UAT daring | Siap | Satu formulir empat bagian: https://docs.google.com/forms/d/e/1FAIpQLSc-wsPZmPbM7_IBnsjlTHvEbOTa8nZABNyTOBo-2InENXFlGQ/viewform |
 | Verifikasi akun UMKM | Lulus | `UAT-ACCOUNT-CHECK-20261212.txt`: dua akun login, umkm2 full flow 31/31, 5 dimensi, AI succeeded |
 | Akun UAT kosong | Siap | `UAT-ACCOUNT-CLEAN-20261212.txt`: dua profil, asesmen, dan konsultasi dihapus; login 200, profil 404 |
-| Paket share mitra | Siap | `UAT-SHARE-PACKAGE.md` |
+| Paket share mitra | Siap | `UAT-SHARE-PACKAGE.md`, `UAT-CHAT-TEMPLATE.md` |
 | Backup dan restore | Lulus drill baru | Restore ke database baru 23 tabel, 0 perbedaan, 29,5 detik; lihat `RESTORE-DRILL.md` |
 | Backup terjadwal | Aktif, run pertama dan restore artefak sukses | Run 47388274715, artefak `growpath-backup-1`, restore 23 tabel 0 perbedaan 28,8 detik |
 | Transaksi proses kritis | Ada, bukti terbatas | Submit asesmen satu commit; tes memakai sesi tiruan, bukan rollback PostgreSQL nyata |
