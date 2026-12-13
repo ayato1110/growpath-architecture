@@ -230,9 +230,19 @@ export async function askConsultationAction(
   try {
     consultation = await createConsultation(token, assessmentId, question);
   } catch (error) {
-    if (error instanceof ApiError && error.status === 503) {
+    if (
+      error instanceof ApiError &&
+      error.problem.code === "AI_NOT_CONFIGURED"
+    ) {
       return {
-        error: "Layanan AI belum siap. Coba lagi setelah konfigurasi selesai.",
+        error: "Layanan AI belum dikonfigurasi. Hubungi pengelola sistem.",
+      };
+    }
+    if (error instanceof ApiError && error.status === 429) {
+      return {
+        error:
+          error.problem.detail ??
+          "Terlalu banyak pertanyaan. Tunggu satu menit lalu coba lagi.",
       };
     }
     return { error: messageOf(error) };

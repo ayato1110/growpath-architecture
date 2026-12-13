@@ -48,7 +48,7 @@ Penyebab: kolom `assessment_answer.numeric_value` hanya `numeric(8,2)`, sehingga
 - P-01: 4 dari 5 pertanyaan dijawab `Informasi belum tersedia`; hanya pertanyaan promosi lokal yang relevan.
 - P-02: 2 dari 5 jawaban `belum tersedia`; 3 jawaban lain hanya mengarahkan ke prioritas asesmen, belum menjawab pertanyaan.
 
-Ini konsisten dengan rata-rata nilai AI 1,8. Belum diperbaiki. Perlu perbaikan konteks, sumber pengetahuan, atau prompt, tanpa melanggar guardrail dan tanpa membuat AI menghitung skor.
+Ini konsisten dengan rata-rata nilai AI 1,8. Sudah diperbaiki pada 13 Desember 2026: prompt `growpath-consult-v2` memberi saran umum berlabel saat dokumen rujukan kosong. Uji ulang teknis: 5 dari 5 pertanyaan dijawab. Bukti: `AI-QUALITY-RETEST-20261213.md`. Nilai peserta belum diukur ulang.
 
 ### Sedang: pesan validasi WhatsApp tidak menjelaskan format
 
@@ -72,7 +72,7 @@ Catatan peserta menyebut data usaha, asesmen 31 kriteria, hasil, rencana aksi, l
 | Nilai AI ≥ 4,0 | Tidak, 1,8 |
 | Bug kritis rupiah | Diperbaiki dan diuji |
 | Validasi WhatsApp | Diperbaiki |
-| Kualitas AI | Belum, perlu perbaikan dan pengujian ulang |
+| Kualitas AI | Diperbaiki, belum dinilai ulang | Prompt v2: 5/5 pertanyaan dijawab; lihat `AI-QUALITY-RETEST-20261213.md` |
 
 **Kesimpulan:** UAT formulir sudah berjalan, tetapi Gate 3 belum bisa diklaim lulus. Perbaiki kualitas AI dan lakukan validasi ulang minimal untuk lima jawaban AI. SUS perlu diukur ulang setelah perbaikan bila memungkinkan.
 

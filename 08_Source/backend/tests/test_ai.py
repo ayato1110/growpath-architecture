@@ -206,3 +206,84 @@ def test_provider_rejects_invalid_json():
     )
     with pytest.raises(AIProviderError):
         provider.generate("prompt")
+
+
+def test_prompt_v2_allows_safe_general_advice():
+    assert ai.PROMPT_VERSION == "growpath-consult-v2"
+    prompt = build_prompt(
+        {
+            "business_name": "Rumah Setrika",
+            "sector": "jasa",
+            "operation_months": 60,
+            "total_score": 21.13,
+            "segment": "Foundation Builders",
+            "dimensions": [{"name": "Pasar", "score": 10.0}],
+            "priorities": ["Catat transaksi harian"],
+            "sources": [{"source_id": "dimension:PAS", "label": "Skor aspek Pasar"}],
+        },
+        "Bagaimana menentukan harga jual?",
+    )
+    assert "Jangan menolak hanya karena tidak ada dokumen rujukan" in prompt
+    assert "Saran umum:" in prompt
+    assert "Jangan mengarang source_id" in prompt
+
+
+def _ok_response(text: str) -> httpx.Response:
+    return httpx.Response(
+        200,
+        json={"candidates": [{"content": {"parts": [{"text": text}]}}]},
+    )
+
+
+def test_provider_retries_busy_then_succeeds(monkeypatch):
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(429, headers={"retry-after": "2"})
+        return _ok_response(
+            json.dumps(
+                {
+                    "answer": "Saran umum: catat penjualan harian.",
+                    "reason": "Data asesmen belum cukup.",
+                    "steps": ["Catat penjualan"],
+                    "used_source_ids": [],
+                    "refusal": None,
+                }
+            )
+        )
+
+    monkeypatch.setattr(ai.time, "sleep", lambda seconds: None)
+    provider = GeminiProvider(
+        "test-key",
+        "gemini-3.8-flash",
+        "https://example.test",
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+
+    result = provider.generate("prompt")
+
+    assert calls["n"] == 2
+    assert result.payload["answer"].startswith("Saran umum")
+
+
+def test_provider_raises_busy_after_repeated_429(monkeypatch):
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        return httpx.Response(429)
+
+    monkeypatch.setattr(ai.time, "sleep", lambda seconds: None)
+    provider = GeminiProvider(
+        "test-key",
+        "gemini-3.8-flash",
+        "https://example.test",
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+
+    with pytest.raises(ai.AIProviderBusy):
+        provider.generate("prompt")
+
+    assert calls["n"] == 3

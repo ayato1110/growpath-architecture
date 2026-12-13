@@ -25,7 +25,7 @@ def test_gemini_settings_load_from_environment(monkeypatch):
     settings = Settings(_env_file=None)
     assert settings.gemini_api_key == "test-key-not-a-secret"
     assert settings.gemini_model == "test-model"
-    assert settings.ai_burst_limit == 3
+    assert settings.ai_burst_limit == 6
     assert settings.ai_daily_quota == 10
 
 
