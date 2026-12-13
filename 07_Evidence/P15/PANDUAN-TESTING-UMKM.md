@@ -4,7 +4,7 @@
 **Google Docs:** https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit  
 **Folder UAT:** https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv  
 **Untuk:** peserta UAT P15, peran UMKM  
-**Status:** siap dibagikan setelah tanggal UAT baru dikonfirmasi. UAT 6–7 Desember 2026 sudah lewat dan belum dijalankan.
+**Status:** siap dibagikan setelah tanggal UAT baru dikonfirmasi. UAT 6–7 Desember 2026 sudah lewat dan belum dijalankan. Versi Google Docs memakai teks hitam-putih dan tautan form dapat diklik.
 
 ## 1. Akses
 
@@ -47,3 +47,11 @@
 - Jangan menulis kata sandi di dokumen atau repo.
 - Data peserta dianonimkan dalam laporan.
 - UAT belum dijalankan. Jangan mengisi hasil atau SUS sebelum sesi.
+
+
+## Istilah: UMKM dan Proksi UMKM
+
+- **UMKM**: peserta asli, yaitu pelaku usaha yang mewakili mitra atau UMKM nyata.
+- **Proksi UMKM**: pengganti bila mitra berhalangan. Profil dan konteks usahanya harus jelas, dan statusnya wajib ditulis sebagai proksi di laporan, bukan sebagai mitra asli.
+
+Prioritaskan dua UMKM asli. Bila tidak tersedia, gunakan minimal tiga proksi dengan profil jelas.
