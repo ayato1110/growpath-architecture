@@ -9,7 +9,7 @@
 | No | Butir Gate 3 | Status 4 Desember | Bukti yang harus ada | Pemilik |
 |---:|---|---|---|---|
 | 1 | MVP feature-complete, ter-deploy, dan bisa diakses dosen | Lulus deploy; kredensial dosen belum diserahkan | PR #62 merged, deploy produksi 5 Desember 2026, URL dan akun diuji | Bagas/Haikal |
-| 2 | Laporan UAT dengan bukti dan skor SUS | Belum | `UAT-REPORT.md` terisi, formulir, foto, `consultation_id`, hitung SUS | Farras |
+| 2 | Laporan UAT dengan bukti dan skor SUS | Sebagian | Form 2 respons; SUS 65,0; AI 1,8; laporan lengkap belum | Farras |
 | 3 | Architecture Roadmap dan rencana migrasi tersedia | Lulus | PR #66 merged, roadmap dan migration plan tersedia | Ripa/Wisnu |
 | 4 | Restore backup terbukti berhasil | Lulus | `07_Evidence/P15/RESTORE-DRILL.md`, 23 tabel, 0 perbedaan, 29,5 detik | Wisnu |
 | 5 | Dry-run pitch 7 menit di depan kelas | Belum | Deck/script 7 menit, catatan waktu, umpan balik | Ripa |

@@ -1,6 +1,6 @@
 # Laporan UAT P15 · Growpath
 
-**Status:** templat. Belum ada hasil sampai sesi UAT benar-benar dijalankan.  
+**Status:** templat. Form UAT sudah menerima 2 respons pada 13 Desember 2026; hasil ringkas ada di `UAT-RESULTS-20261213.md`. Laporan ini belum lengkap karena waktu tugas, observasi, persetujuan, dan bukti belum terkumpul.  
 **Mitra:** Rumah Setrika  
 **Tanggal:** dijadwalkan ulang ke 6–7 Desember 2026, menunggu konfirmasi final.
 
