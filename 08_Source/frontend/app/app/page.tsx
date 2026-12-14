@@ -20,6 +20,7 @@ export default async function AppHomePage() {
   if (!token) redirect("/login");
 
   const profile = await getProfileOrNull(token);
+  if (!profile) redirect("/app/data-usaha");
   const assessments = profile ? await listAssessments(token) : { items: [] };
   const latestDraft =
     assessments.items.find((item) => item.status === "draft") ?? null;

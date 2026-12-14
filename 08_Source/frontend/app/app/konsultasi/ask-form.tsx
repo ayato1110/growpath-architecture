@@ -26,7 +26,7 @@ export function AskForm({ assessmentId }: { assessmentId: string }) {
           maxLength={1000}
           required
           aria-describedby="question-hint"
-          placeholder="Contoh: bagaimana cara menaikkan penjualan di marketplace?"
+          placeholder="Bagaimana cara menaikkan penjualan di marketplace?"
         />
         <p className="hint" id="question-hint">
           3 sampai 1000 karakter. Jangan tulis nomor identitas atau rekening.
