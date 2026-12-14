@@ -260,13 +260,31 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
         </p>
       ) : null}
 
+      {state.ok ? (
+        <p className="hint" role="status">
+          Perubahan tersimpan.
+        </p>
+      ) : null}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
         <Link className="button-secondary sm:w-auto" href="/app">
           Batal
         </Link>
         <button
+          className="button-secondary sm:w-auto"
+          type="submit"
+          name="intent"
+          value="stay"
+          disabled={pending}
+          aria-busy={pending}
+        >
+          Simpan
+        </button>
+        <button
           className="button-primary sm:w-auto"
           type="submit"
+          name="intent"
+          value="continue"
           disabled={pending}
           aria-busy={pending}
         >

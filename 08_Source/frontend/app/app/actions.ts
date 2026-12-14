@@ -88,6 +88,10 @@ export async function saveProfileAction(
   } catch (error) {
     return { error: messageOf(error) };
   }
+  if (text(formData, "intent") === "stay") {
+    revalidatePath("/app/data-usaha");
+    return { ok: true };
+  }
   redirect("/app/asesmen");
 }
 
