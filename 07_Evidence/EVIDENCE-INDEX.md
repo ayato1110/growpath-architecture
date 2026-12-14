@@ -27,6 +27,7 @@
 | Restore artefak backup | Ada | `P15/BACKUP-ARTIFACT-RESTORE-20261205.txt` |
 | Impor anonim | Ada | `P15/IMPORT-ANONIM-20261205.txt` |
 | Gate 3 | Belum | `P15/GATE-3-CHECKLIST.md` |
+| Kesiapan P16 | Sebagian | `P16/READINESS-20261214.md` |
 
 ## 2. Artefak yang sering ditanya
 
