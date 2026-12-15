@@ -13,6 +13,7 @@
 - PR #115: panggilan Beranda dan Hasil dijalankan paralel.
 - PR #116: Beranda tinggal dua gelombang panggilan.
 - Proyek `growpath-api` di Vercel: Function Region diubah dari `iad1` ke `icn1`. Hanya satu region, sesuai batas paket Hobby.
+- Proyek `growpath-staging` (frontend): Function Region diubah dari `iad1` ke `icn1` pada 15 Desember 2026. Hasil ukur setelah redeploy dicatat di bagian 4.
 - Tidak ada perubahan kode pada dokumen ini. Deployment baru dipicu oleh merge ke `main`.
 
 ## Verifikasi
