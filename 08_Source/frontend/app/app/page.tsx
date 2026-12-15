@@ -21,23 +21,26 @@ export default async function AppHomePage() {
 
   const profile = await getProfileOrNull(token);
   if (!profile) redirect("/app/data-usaha");
-  const assessments = profile ? await listAssessments(token) : { items: [] };
+
+  const [assessments, consultations] = await Promise.all([
+    listAssessments(token),
+    listConsultations(token, 1).catch(() => null),
+  ]);
   const latestDraft =
     assessments.items.find((item) => item.status === "draft") ?? null;
   const latestScored =
     assessments.items.find((item) => item.status === "scored") ?? null;
-  const detail = latestDraft ? await getAssessment(token, latestDraft.id) : null;
-  const scores = latestScored ? await getScores(token, latestScored.id) : null;
-  const roadmap = latestScored
-    ? await getRoadmap(token, latestScored.id).catch(() => null)
-    : null;
+  const [detail, scores, roadmap] = await Promise.all([
+    latestDraft ? getAssessment(token, latestDraft.id) : Promise.resolve(null),
+    latestScored ? getScores(token, latestScored.id) : Promise.resolve(null),
+    latestScored
+      ? getRoadmap(token, latestScored.id).catch(() => null)
+      : Promise.resolve(null),
+  ]);
   const milestonesDone =
     roadmap?.milestones.filter((item) => item.status === "done").length ?? 0;
   const milestonesTotal = roadmap?.milestones.length ?? 0;
   const assessmentDone = latestScored !== null;
-  const consultations = profile
-    ? await listConsultations(token, 1).catch(() => null)
-    : null;
   const latestConsultation = consultations?.items[0] ?? null;
   const latestMilestone = roadmap?.milestones
     .filter((item) => item.status === "done" && item.completed_at)
