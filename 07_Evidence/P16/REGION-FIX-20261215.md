@@ -1,6 +1,6 @@
 # Perbaikan Region Fungsi Backend · 15 Desember 2026
 
-**Status:** region proyek `growpath-api` di Vercel sudah diubah dari `iad1` ke `icn1` (Seoul). Redeploy produksi dipicu lewat PR ini. Hasil ukur setelah deploy dicatat menyusul di dokumen ini.
+**Status:** region proyek `growpath-api` di Vercel sudah diubah dari `iad1` ke `icn1` (Seoul), redeploy produksi selesai, dan hasil ukur sudah dicatat di bagian 3.
 
 ## Masalah
 
@@ -20,3 +20,24 @@
 - Cek header `x-vercel-id` dari `https://growpath-api.vercel.app/health` setelah deploy selesai: fungsi harus `icn1`.
 - Ukur ulang waktu panggilan database dan `/app` setelah deploy.
 - Uji ulang `/app` beberapa kali muat untuk memastikan error boundary tidak muncul lagi.
+
+## 3. Hasil setelah deploy
+
+**Header region:** `X-Vercel-Id: sin1::icn1::...`, sebelumnya `sin1::iad1::...`.
+
+| Ukur | Sebelum (region `iad1`) | Sesudah (region `icn1`) |
+|---|---|---|
+| `/auth/login` | 0,45 detik | 0,45 detik |
+| `/me/profile` | 1,80 detik | 0,47 sampai 0,66 detik |
+| `/assessments` | 1,99 detik | 0,46 detik |
+| `/assessments/{id}/scores` | 2,53 detik | 0,25 detik |
+| `/assessments/{id}/roadmap` | 2,17 detik | 0,27 detik |
+| Respons server `/app` | 9,87 sampai 10,29 detik | 1,24 sampai 1,64 detik |
+| Respons server `/app/hasil/{id}` | 7,30 detik | 1,16 detik |
+| Navigasi browser `/app` | sekitar 10 detik, sesekali error boundary | sekitar 1 detik, h1 "Rumah Setrika" tampil |
+
+Catatan:
+
+- Ada jeda singkat saat deployment baru saja selesai; setelah halaman dimuat ulang, `/app` konsisten cepat dan error boundary tidak muncul lagi.
+- Console browser hanya mencatat satu error dari skrip pihak ketiga `docs.google.com/forms`, bukan dari aplikasi.
+- Hasil ukur diambil 15 Desember 2026 dari akun `umkm@growpath.id`.
