@@ -19,13 +19,12 @@ export default async function AppHomePage() {
   const token = await getSessionToken();
   if (!token) redirect("/login");
 
-  const profile = await getProfileOrNull(token);
-  if (!profile) redirect("/app/data-usaha");
-
-  const [assessments, consultations] = await Promise.all([
-    listAssessments(token),
+  const [profile, assessments, consultations] = await Promise.all([
+    getProfileOrNull(token),
+    listAssessments(token).catch(() => ({ items: [] })),
     listConsultations(token, 1).catch(() => null),
   ]);
+  if (!profile) redirect("/app/data-usaha");
   const latestDraft =
     assessments.items.find((item) => item.status === "draft") ?? null;
   const latestScored =
