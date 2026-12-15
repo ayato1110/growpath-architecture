@@ -42,3 +42,13 @@ Catatan:
 - Ada jeda singkat saat deployment baru saja selesai; setelah halaman dimuat ulang, `/app` konsisten cepat dan error boundary tidak muncul lagi.
 - Console browser hanya mencatat satu error dari skrip pihak ketiga `docs.google.com/forms`, bukan dari aplikasi.
 - Hasil ukur diambil 15 Desember 2026 dari akun `umkm@growpath.id`.
+
+## 4. Hasil setelah frontend pindah ke icn1
+
+**Header frontend:** `X-Vercel-Id: sin1::icn1::...`, sebelumnya `sin1::iad1::...`.
+
+| Ukur | Sebelum (frontend `iad1`) | Sesudah (frontend `icn1`) |
+|---|---|---|
+| Respons server `/app` | 1,24 sampai 1,64 detik | 0,71 sampai 1,26 detik |
+
+Catatan: database berada di Seoul, jadi backend tetap di `icn1`. Memindahkan backend ke `sin1` akan menambah jarak ke database dan berpotensi memperlambat setiap query.
