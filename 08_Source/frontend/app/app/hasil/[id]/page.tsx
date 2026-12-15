@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { ApiError, getAssessment, getRoadmap, getScores } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth";
 import { clampPercent, formatScore } from "@/lib/format";
-import type { Roadmap } from "@/types/api";
 
 export const dynamic = "force-dynamic";
 
@@ -22,13 +21,13 @@ export default async function HasilPage({
     redirect(`/app/asesmen/${id}/tinjau`);
   }
 
-  const scores = await getScores(token, id);
-  let roadmap: Roadmap | null = null;
-  try {
-    roadmap = await getRoadmap(token, id);
-  } catch (error) {
-    if (!(error instanceof ApiError && error.status === 404)) throw error;
-  }
+  const [scores, roadmap] = await Promise.all([
+    getScores(token, id),
+    getRoadmap(token, id).catch((error) => {
+      if (error instanceof ApiError && error.status === 404) return null;
+      throw error;
+    }),
+  ]);
 
   return (
     <div className="grid gap-6">
