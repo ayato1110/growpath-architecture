@@ -13,6 +13,7 @@ Folder ini mengumpulkan **file uji asli** dan **ringkasan yang sudah diolah** su
 | Kalau dosen minta... | Buka |
 |---|---|
 | Ringkasan semua tes dalam satu dokumen | `Bank-Bukti-Pengujian-Growpath-P16.pdf` atau `00_Bank-Bukti-Pengujian-Growpath-P16.md` |
+| Data responden UAT dalam Excel (8 sheet, siap ditunjuk) | `Bukti-Pengujian-UAT-Responden-Growpath-P16.xlsx` |
 | Jawaban pertanyaan mendalam | `01_QA-Pengujian-Mendalam.md` |
 | Batas bukti / yang belum diuji | `02_Batas-Bukti-dan-Yang-Belum-Diuji.md` |
 | Unit test backend (pytest) | `A_Unit-Test-Backend/` |
@@ -48,6 +49,7 @@ Folder ini mengumpulkan **file uji asli** dan **ringkasan yang sudah diolah** su
 - `Naskah-Presentasi-dan-Panduan-QA-Growpath-P16.pdf` — Bagian 7–11: verifikasi ERD/DB, jenis data, 38 FK, bukti UAT, proyeksi.
 - `Growpath-P16-Demo-Day.pdf` — deck 10 slide presentasi.
 - `Bank-Bukti-Pengujian-Growpath-P16.pdf` — ringkasan paket ini.
+- `Bukti-Pengujian-UAT-Responden-Growpath-P16.xlsx` — workbook Excel 8 sheet berisi data responden langsung P-01 & P-02: ringkasan, profil & jejak 6 respons, 10 skenario UAT, nilai lima jawaban AI (awal vs ulang), SUS 10 butir (awal vs revisi) beserta rumus & grafik, temuan tindak lanjut, dan indeks bukti.
 
 ## Aturan menjawab
 
