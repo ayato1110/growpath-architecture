@@ -2,6 +2,8 @@
 
 Repositori arsitektur Kelompok 6, Kelas R001, proyek Growpath: platform advisory UMKM berbasis AI. Repositori ini mengikuti TOGAF ADM dari Preliminary sampai Fase H dan menjadi lampiran laporan akhir P16.
 
+> **Navigasi artefak per fase TOGAF ADM:** lihat [`TOGAF-ADM/README.md`](TOGAF-ADM/README.md) — salinan artefak dikelompokkan per fase (Preliminary sampai Fase H + Requirements Management) untuk kebutuhan presentasi P16.
+
 ## Status 13 Desember 2026
 
 | Area | Status | Bukti |
