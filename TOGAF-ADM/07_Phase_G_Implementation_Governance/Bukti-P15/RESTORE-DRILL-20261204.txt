@@ -1,0 +1,37 @@
+Target database: growpath_restore_drill_20261204
+Waktu mulai: 2026-12-04T12:59:24.562395+00:00
+Tabel sumber: 23
+  OK database baru dibuat
+  OK 001_init.sql: 160 statement
+  OK 002_p14.sql: 4 statement
+  Perbandingan jumlah baris:
+    OK   ai_answer_log                17
+    OK   assessment                   41
+    OK   assessment_answer           170
+    OK   audit_log                     0
+    OK   consultation                 17
+    OK   criterion                    31
+    OK   dimension                     6
+    OK   dimension_score              23
+    OK   invoice                       0
+    OK   knowledge_chunk               1
+    OK   knowledge_document            1
+    OK   mentor_session                0
+    OK   milestone                    30
+    OK   notification                  0
+    OK   plan                          3
+    OK   progress_log                  7
+    OK   report                        0
+    OK   roadmap                      10
+    OK   segment                       4
+    OK   subscription                  0
+    OK   tenant                        4
+    OK   umkm_profile                 32
+    OK   user                         32
+  Verifikasi skema dan seed:
+  OK verify_p14.sql: 2 statement
+  OK v_assessment_report: 41 baris
+Tabel berbeda: 0
+Durasi restore: 29.5 detik
+Waktu selesai: 2026-12-04T12:59:54.022522+00:00
+Database drill dihapus.
