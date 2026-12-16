@@ -49,6 +49,15 @@ Folder ini adalah **kumpulan artefak Growpath yang disusun per fase TOGAF ADM**.
 - **Kalau ditanya angka terbaru UAT:** rujuk laporan akhir Bab 6.4 dan panduan P16; folder `07_Phase_G.../Bukti-P15/UAT-RESULTS-20261213.md` adalah arsip respons awal 13 Desember (2 respons), bukan angka penilaian ulang 15 Desember.
 - **Laporan akhir** tetap ada di `LAPORAN/LaporanAkhir_R001_Growpath.pdf` (di luar folder `TOGAF-ADM/`).
 
+## Bukti pengujian mendalam
+
+Kalau dosen bertanya detail pengujian (unit test, smoke test, UAT/SUS, kualitas AI, RLS, trigger, backup/restore, impor anonim, performa), buka paket khusus:
+
+- [`../BUKTI-PENGUJIAN/README.md`](../BUKTI-PENGUJIAN/README.md) — indeks file uji asli + ringkasan.
+- `../BUKTI-PENGUJIAN/Bank-Bukti-Pengujian-Growpath-P16.pdf` — ringkasan 7 halaman siap tunjuk.
+- `../BUKTI-PENGUJIAN/01_QA-Pengujian-Mendalam.md` — tanya-jawab dosen.
+- `../BUKTI-PENGUJIAN/02_Batas-Bukti-dan-Yang-Belum-Diuji.md` — batas klaim.
+
 ## Aturan navigasi cepat
 
 - **Mau bukti visual?** Cari folder `diagrams/` di tiap fase.

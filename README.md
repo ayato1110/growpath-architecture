@@ -62,3 +62,5 @@ Jangan menyebut UAT, Gate 3, atau v1.0 selesai sebelum nilai peserta dan bukti l
 - `00_Vision/Skenario_Project ASP R001.pdf`
 - `00_Vision/Progress Pertemuan 12 Kelompok 6 - Growpath.docx`
 - `00_Vision/Ringkasan Proyek Growpath - Kelompok 6.docx`
+
+> **Bukti pengujian P16:** lihat [`BUKTI-PENGUJIAN/README.md`](BUKTI-PENGUJIAN/README.md) — kumpulan file uji asli dan ringkasan untuk pertanyaan pengujian yang mendalam.
