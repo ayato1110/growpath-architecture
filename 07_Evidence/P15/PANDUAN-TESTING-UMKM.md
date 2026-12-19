@@ -1,5 +1,8 @@
 # Panduan Testing UMKM Growpath
 
+> **Arsip historis (status per tanggal dokumen).** Hasil UAT final: 6 respons, nilai AI 4,7/5, SUS 73,75, dan 10/10 kasus dinyatakan lulus peserta. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026). Status final: [UAT-RESULTS-FINAL-20261215.md](UAT-RESULTS-FINAL-20261215.md) dan [FINAL-STATUS-20261219.md](../P16/FINAL-STATUS-20261219.md).
+
+
 **Berkas cetak:** `PANDUAN-TESTING-UMKM.docx`  
 **Google Docs:** https://docs.google.com/document/d/1x2Wk63uep0HNM6wR8_dYwYpLQ4pAXt7hR9a3eUYFNA8/edit  
 **Folder UAT:** https://drive.google.com/drive/folders/1viEDFLL2DwvxTvjZ-yAbZINwZfO6BONv  

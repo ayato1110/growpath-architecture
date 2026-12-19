@@ -1,5 +1,8 @@
 # P15 · Rencana UAT
 
+> **Arsip historis (status per tanggal dokumen).** Hasil UAT final: 6 respons, nilai AI 4,7/5, SUS 73,75, dan 10/10 kasus dinyatakan lulus peserta. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026). Status final: [UAT-RESULTS-FINAL-20261215.md](UAT-RESULTS-FINAL-20261215.md) dan [FINAL-STATUS-20261219.md](../P16/FINAL-STATUS-20261219.md).
+
+
 **Mitra:** Rumah Setrika  
 **Tanggal:** dijadwalkan ulang ke 6–7 Desember 2026. Tanggal dan jam final menunggu konfirmasi mitra. Jadwal awal 5 Desember 2026 pukul 10.00 WIB tidak dipakai lagi.  
 **Status:** belum dijalankan. Dokumen ini rencana, bukan hasil. Build final sudah ter-deploy 5 Desember 2026.  

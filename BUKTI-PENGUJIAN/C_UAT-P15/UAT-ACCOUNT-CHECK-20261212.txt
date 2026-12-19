@@ -1,0 +1,33 @@
+GROWPATH UAT ACCOUNT CHECK
+Waktu: 2026-12-12
+Tujuan: memastikan akun UMKM yang disiapkan untuk UAT benar-benar bisa menjalankan alur lima Must.
+Build: main 6fe0a95 (setelah PR #90), produksi aktif.
+
+HEALTH
+200 {'status': 'ok', 'version': '0.1.0', 'dependencies': {'auth': 'local'}}
+
+LOGIN AKUN
+umkm@growpath.id -> 200 umkm
+umkm2@growpath.id -> 200 umkm
+
+AKUN UMKM UTAMA (read-only)
+profile: 200 Puding Coklat Pak Hambali
+assessments: 200 9
+
+AKUN UMK2 FULL FLOW
+profile: 200 Rumah Setrika
+create: 201 criteria: 31
+answers: 200 31
+submit: 200
+scores: 200 19.52 Foundation Builders coverage 31 / 31 dims 5
+roadmap: 200 3
+consultation: 201 completed succeeded gemini-3.5-flash-lite
+log: 200 total 1
+
+FRONTEND
+login: 200
+dashboard: 200 skor: True aktivitas: True 5 dimensi: True
+
+CLEANUP UMK2
+sisa assessment: 0
+sisa consultation: 0

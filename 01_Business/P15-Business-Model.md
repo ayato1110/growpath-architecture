@@ -2,8 +2,8 @@
 
 **Deliverable:** pendalaman PR14-02 dan bahan Bab 2/8 laporan akhir
 **Pemilik:** Ripa Bagaskara
-**Disusun:** 13 Desember 2026
-**Status:** model kerja untuk diuji. Angka harga adalah usulan, bukan hasil penjualan.
+**Disusun:** 13 Desember 2026 · **Diperbarui:** 19 Desember 2026
+**Status:** final P16; model ekonomi diperkuat. Angka harga dan margin tetap skenario yang diuji pada pilot institusi.
 **Rujukan:** `P13-Vision-v1.0.md`, `P13-Business-Model-Canvas.md`, `04_Technology/P15-TCO.md`, `05_Opportunities/P15-Architecture-Roadmap.md`.
 
 ## 1. Ringkasan eksekutif
@@ -18,7 +18,7 @@ Model ini bertahan bila tiga hal terbukti:
 2. Pendamping menghemat waktu administrasi dan memakai rekomendasi Growpath.
 3. Institusi bersedia membayar per program, bukan hanya meminta demo gratis.
 
-Ketiganya **belum terbukti** pada 13 Desember 2026. UAT baru mencakup dua peserta; SUS 65,0 dan nilai AI 1,8 masih di bawah target. Karena itu dokumen ini memisahkan fakta, asumsi, dan hal yang harus diuji.
+Per 15 Desember 2026, validasi pengguna telah membaik: UAT final mencatat 6 respons, nilai AI 4,7/5 (target 4,0), SUS 73,75 (target 68), dan 10/10 kasus dinyatakan lulus peserta. Validasi willingness to pay dan harga tetap menjadi agenda pilot institusi; dokumen ini memisahkan fakta, asumsi, dan hal yang harus diuji.
 
 ## 2. Masalah yang layak dibayar
 
@@ -60,7 +60,7 @@ profil usaha → asesmen 31 kriteria → skor deterministik → segmen
 | Institusi | Laporan program lebih cepat dan konsisten | Jam penyusunan laporan sebelum vs sesudah | Belum diukur |
 | Pendamping | Waktu administrasi per UMKM turun | Menit per UMKM untuk asesmen dan rekap | Belum diukur |
 | UMKM | Tahu satu langkah berikutnya | 4 dari 5 merasa langkah berikutnya jelas | Belum diukur |
-| UMKM | Bisa bertanya dengan jawaban yang tercatat | Nilai kegunaan jawaban AI ≥4/5 | 1,8/5 pada UAT 13 Des 2026 |
+| UMKM | Bisa bertanya dengan jawaban yang tercatat | Nilai kegunaan jawaban AI ≥4/5 | 1,8/5 awal → 4,7/5 penilaian ulang 15 Des 2026 |
 | Semua | Hasil tidak berubah untuk input yang sama | Skor identik pada input identik | Terbukti deterministik di kode |
 
 **Pembeda:** bukan model AI. Pembeda adalah kombinasi katalog 31 kriteria yang dipakai institusi, skor yang bisa direproduksi, rekomendasi berbasis aturan, dan log jawaban yang bisa diperiksa. AI hanya lapisan narasi.
@@ -187,7 +187,7 @@ Model AI mudah ditiru. Yang sulit ditiru adalah katalog yang divalidasi, data be
 
 ### 11.1 Yang harus diukur dalam 90 hari
 
-1. UAT ulang: SUS ≥68 dan nilai AI ≥4,0 dari P-01/P-02 atau proksi berlabel.
+1. UAT ulang: SUS ≥68 dan nilai AI ≥4,0 dari P-01/P-02 atau proksi berlabel. **Tercapai 15 Des 2026: SUS 73,75; AI 4,7/5.**
 2. Pilot satu institusi: minimal 30 UMKM, completion ≥70%, median waktu <12 menit.
 3. Survei pendamping: penghematan waktu administrasi minimal 30%.
 4. Wawancara pembayar: minimal 3 institusi, harga yang dapat diterima.
@@ -217,7 +217,7 @@ Berhenti bukan berarti membubarkan produk; berarti mengganti segmen, model harga
 | Blok | Isi | Bukti |
 |---|---|---|
 | Customer segments | Institusi pembina (utama), pendamping (pengguna), UMKM (pengguna akhir) | Rumah Setrika baru satu mitra |
-| Value proposition | Profil yang bisa dibandingkan, langkah berikutnya, jejak progres | UAT belum lengkap |
+| Value proposition | Profil yang bisa dibandingkan, langkah berikutnya, jejak progres | UAT final 6 respons; AI 4,7/5; SUS 73,75 |
 | Channels | Penjualan langsung, pendamping, kampus/inkubator, CSR | Belum diuji |
 | Customer relationships | Pilot, pelatihan, dukungan, laporan berkala | Belum ada kontrak |
 | Revenue streams | Lisensi program, implementasi, laporan, pilot berbayar | Usulan |

@@ -1,0 +1,92 @@
+<mxfile host="localhost">
+  <diagram id="r8zeymys-2soh" name="Page-1">
+    <mxGraphModel dx="963" dy="803" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="DEPLOYMENT GROWPATH · PRODUKSI 16 DESEMBER 2026" style="text;fontSize=17;fontStyle=1;align=left;verticalAlign=middle;fontColor=#16211b;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="50" y="12" width="860" height="30" as="geometry"/></mxCell>
+        <mxCell id="3" parent="1" style="rounded=0;fillColor=#f8faf9;strokeColor=#9aa79f;verticalAlign=top;align=left;fontSize=12;fontStyle=1;fontColor=#16211b;spacingLeft=10;spacingTop=6;whiteSpace=wrap;html=1;" value="ZONA PUBLIK" vertex="1">
+          <mxGeometry height="180" width="150" x="20" y="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" parent="3" style="rounded=1;fillColor=#ffffff;strokeColor=#527a67;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;Browser UMKM&lt;/b&gt;&lt;br&gt;desktop / ponsel&lt;br&gt;HTTPS 443" vertex="1">
+          <mxGeometry height="62" width="120" x="15" y="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" parent="3" style="rounded=1;fillColor=#ffffff;strokeColor=#527a67;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;Browser Pendamping&lt;/b&gt;&lt;br&gt;akun uji / admin&lt;br&gt;HTTPS 443" vertex="1">
+          <mxGeometry height="54" width="120" x="15" y="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="VERCEL · icn1 (fungsi) · sin1 (edge)" style="rounded=0;fillColor=#f8faf9;strokeColor=#9aa79f;verticalAlign=top;align=left;fontSize=12;fontStyle=1;fontColor=#16211b;spacingLeft=10;spacingTop=6;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="190" y="60" width="482" height="350" as="geometry"/></mxCell>
+        <mxCell id="7" parent="6" style="rounded=1;fillColor=#e4f3ec;strokeColor=#087f5b;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;Vercel Edge&lt;/b&gt;&lt;br&gt;DNS · TLS 1.3 · CDN · Vercel Authentication" vertex="1">
+          <mxGeometry height="48" width="390" x="15" y="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" parent="6" style="rounded=1;fillColor=#e4f3ec;strokeColor=#087f5b;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;Next.js 16 · Frontend&lt;/b&gt;&lt;br&gt;growpath-staging.vercel.app&lt;br&gt;SSR · Server Components&lt;br&gt;Server Actions · /api/login&lt;br&gt;cookie sesi HttpOnly&lt;br&gt;&lt;br&gt;env: BACKEND_URL&lt;br&gt;VERCEL_BYPASS_SECRET" vertex="1">
+          <mxGeometry height="160" width="180" x="15" y="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" parent="6" style="rounded=1;fillColor=#e4f3ec;strokeColor=#087f5b;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;FastAPI · Backend&lt;/b&gt;&lt;br&gt;growpath-api.vercel.app&lt;br&gt;Python 3.12 · Vercel Functions&lt;br&gt;api → services → repositories → models&lt;br&gt;&lt;br&gt;JWT 60 menit · CORS&lt;br&gt;kuota AI 10/hari · burst 6/menit&lt;br&gt;OpenAPI 15 path" vertex="1">
+          <mxGeometry height="160" width="185" x="282" y="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" parent="6" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#58645c;whiteSpace=wrap;html=1;" value="Tidak ada koneksi browser langsung ke database.&lt;br&gt;Semua mutasi lewat FastAPI. Header bypass hanya dikirim server Next.js." vertex="1">
+          <mxGeometry height="45" width="390" x="15" y="285" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=0;fillColor=#f8faf9;strokeColor=#9aa79f;verticalAlign=top;align=left;fontSize=12;fontStyle=1;fontColor=#16211b;spacingLeft=10;spacingTop=6;whiteSpace=wrap;html=1;" value="SUPABASE · SEOUL" vertex="1">
+          <mxGeometry height="220" width="240" x="692" y="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" parent="11" style="rounded=1;fillColor=#ffffff;strokeColor=#527a67;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;PostgreSQL 17 + pgvector&lt;/b&gt;&lt;br&gt;Session pooler · 5432 · TLS&lt;br&gt;23 tabel · 38 foreign key&lt;br&gt;RLS · trigger append-only&lt;br&gt;view laporan" vertex="1">
+          <mxGeometry height="88" width="210" x="15" y="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" parent="11" style="rounded=1;fillColor=#ffffff;strokeColor=#527a67;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;Data aplikasi&lt;/b&gt;&lt;br&gt;profil · asesmen · skor&lt;br&gt;konsultasi · log AI · roadmap&lt;br&gt;katalog 31 kriteria" vertex="1">
+          <mxGeometry height="62" width="210" x="15" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=0;fillColor=#f8faf9;strokeColor=#9aa79f;verticalAlign=top;align=left;fontSize=12;fontStyle=1;fontColor=#16211b;spacingLeft=10;spacingTop=6;whiteSpace=wrap;html=1;" value="LAYANAN EKSTERNAL" vertex="1">
+          <mxGeometry height="240" width="240" x="692" y="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" parent="14" style="rounded=1;fillColor=#f3ecfa;strokeColor=#7048a8;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;Gemini API&lt;/b&gt;&lt;br&gt;gemini-3.5-flash-lite&lt;br&gt;JSON schema · timeout 20 s&lt;br&gt;retry 429/5xx" vertex="1">
+          <mxGeometry height="66" width="210" x="15" y="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" parent="14" style="rounded=1;fillColor=#f3ecfa;strokeColor=#7048a8;fontColor=#16211b;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;GitHub&lt;/b&gt;&lt;br&gt;repository + Actions backup&lt;br&gt;02.00 WIB · pg_dump logis&lt;br&gt;artefak 7 hari" vertex="1">
+          <mxGeometry height="66" width="210" x="15" y="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" parent="14" style="rounded=1;fillColor=#ffffff;strokeColor=#adb5bd;fontColor=#5c6770;fontSize=10;dashed=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Sentry · error monitoring&lt;br&gt;direncanakan, belum aktif" vertex="1">
+          <mxGeometry height="34" width="210" x="15" y="196" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;fontColor=#16211b;whiteSpace=wrap;html=1;" value="LEGENDA" vertex="1">
+          <mxGeometry height="20" width="120" x="20" y="565" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;align=left;verticalAlign=top;fontSize=9;fontColor=#58645c;whiteSpace=wrap;html=1;" value="Garis penuh = alur aktif. Garis putus-putus = direncanakan atau otomatisasi non-request. Koneksi keluar memakai HTTPS 443; database memakai PostgreSQL TLS 5432. Push ke main memicu deploy otomatis Vercel. Paket gratis tidak memberi IP statis." vertex="1">
+          <mxGeometry height="40" width="850" x="20" y="588" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#58645c;fontColor=#58645c;fontSize=10;entryX=0;entryY=0.3;html=1;exitX=1;exitY=0.18387;exitDx=0;exitDy=0;" target="7" value="HTTPS">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#58645c;fontColor=#58645c;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.7;html=1;" target="7" value="HTTPS">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#58645c;fontColor=#58645c;fontSize=10;exitX=0.3;exitY=1;entryX=0.3;entryY=0;html=1;" target="8" value="routing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#58645c;fontColor=#58645c;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="9" value="REST / JSON&lt;br&gt;+ bypass header">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#58645c;fontColor=#58645c;fontSize=10;exitX=1;exitY=0.35;entryX=0;entryY=0.35;html=1;" target="12" value="SQL · TLS 5432">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#58645c;fontColor=#58645c;fontSize=10;exitX=1;exitY=0.9;entryX=0.2;entryY=0;html=1;" target="15" value="prompt / JSON">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" source="16" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;strokeColor=#8a938c;fontColor=#6b756d;fontSize=9;dashed=1;exitX=0.6;exitY=0;entryX=0.85;entryY=1;html=1;" target="12" value="backup harian">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" source="16" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;strokeColor=#8a938c;fontColor=#6b756d;fontSize=9;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.9;html=1;" target="9" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" source="17" style="endArrow=open;strokeColor=#8a938c;fontColor=#6b756d;fontSize=9;dashed=1;html=1;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.78125;entryDx=0;entryDy=0;" target="9" value="error (rencana)">
+          <mxGeometry relative="1" x="0.157" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="513"/>
+              <mxPoint x="930" y="290"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

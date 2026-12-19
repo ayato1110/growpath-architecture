@@ -1,0 +1,37 @@
+GROWPATH FRONTEND CHECKS - 16 Desember 2026
+
+=== npm run lint ===
+
+> growpath-frontend@0.1.0 lint
+> eslint .
+
+
+=== npx tsc --noEmit ===
+tsc exit: 0
+
+=== npm run build ===
+✓ Generating static pages using 3 workers (6/6) in 259ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/login
+├ ƒ /api/logout
+├ ƒ /app
+├ ƒ /app/asesmen
+├ ƒ /app/asesmen/[id]/[aspek]
+├ ƒ /app/asesmen/[id]/tinjau
+├ ƒ /app/data-usaha
+├ ƒ /app/hasil/[id]
+├ ƒ /app/konsultasi
+├ ƒ /app/konsultasi/[id]
+├ ƒ /app/log
+├ ƒ /app/rencana/[id]
+├ ○ /icon.svg
+└ ƒ /login
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -15,11 +15,7 @@ Repositori: <https://github.com/ayato1110/growpath-architecture>
 - Sudah clone repositori utama, bukan fork.
 - Sudah login di GitHub Desktop, VS Code, atau terminal.
 
-Status akses saat ini:
-
-- Farras `farrasdelvioza` sudah punya akses `Write`.
-- Wisnu `Wisnucuy` masih menunggu konfirmasi undangan.
-- Anggota lain menyusul setelah username dikirim ke Ripa.
+Status akses: seluruh anggota tim sudah terhubung ke repositori dan pernah bekerja melalui branch/pull request. Riwayat pull request dan kontribusi bisa dilihat pada tab Pull requests dan Contributors.
 
 ## Aturan penting
 

@@ -1,0 +1,37 @@
+GROWPATH PRODUCTION SMOKE TEST
+Waktu: 2026-12-05 00.19 WIB
+Build: main 664ac1c (setelah PR #73), dev 4a9bf71
+URL backend: https://growpath-api.vercel.app
+URL frontend: https://growpath-staging.vercel.app
+
+Akun: umkm2@growpath.id
+Tujuan: membuktikan alur lima Must pada build produksi setelah merge.
+
+HASIL
+  health                    200  status ok, versi 0.1.0, auth local
+  login umkm2               200  role umkm
+  profil                    200  Rumah Setrika
+  buat asesmen              201  31 kriteria, lima dimensi INT/KEU/LIN/PAS/PSY
+  simpan jawaban            200  31 jawaban
+  submit asesmen            200
+  skor                      200  19,52, segmen Foundation Builders
+  cakupan                   31 / 31 kriteria
+  dimensi skor              5
+  roadmap                   200  3 milestone
+  judul milestone           Hitung kebutuhan tenaga kerja tetap
+                            Ikut satu organisasi usaha
+                            Catat transaksi harian
+  konsultasi AI             201  completed, answer succeeded
+  model                     gemini-3.5-flash-lite
+  log konsultasi            200  total 1
+
+PEMBERSIHAN
+  Data asesmen dan konsultasi umkm2 dihapus setelah uji.
+  Sisa asesmen: 0
+  Sisa konsultasi: 0
+
+CATATAN
+  - Ini uji alur produksi, bukan UAT.
+  - Tidak ada hasil SUS atau penilaian pengguna.
+  - Data uji memakai profil uji Rumah Setrika dan jawaban sintetis.
+  - Tidak ada token, password, atau connection string di file ini.
