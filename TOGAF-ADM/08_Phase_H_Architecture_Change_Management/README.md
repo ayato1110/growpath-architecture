@@ -10,9 +10,10 @@
 
 | Artefak | File | Kegunaan saat ditanya |
 |---|---|---|
-| Change request log | [`CHANGE-REQUEST-LOG.md`](CHANGE-REQUEST-LOG.md) | Log perubahan yang sudah tercatat di repo (saat ini memuat CR-001; CR-002–CR-007 tercatat di laporan akhir Bab 7.2). |
+| Change request log | [`CHANGE-REQUEST-LOG.md`](CHANGE-REQUEST-LOG.md) | Log perubahan CR-001–CR-007 yang tercatat di repo dan laporan akhir Bab 7.2. |
 | Template CR | [`CHANGE-REQUEST-TEMPLATE.md`](CHANGE-REQUEST-TEMPLATE.md) | Format baku permintaan perubahan: pemicu, dampak, keputusan, pemilik. |
-| Kesiapan P16 | [`READINESS-20261214.md`](READINESS-20261214.md) | Status kesiapan demo/app, bukti verifikasi 14 Des, dan hal yang belum selesai. |
+| Status final P16 | [`FINAL-STATUS-20261219.md`](FINAL-STATUS-20261219.md) | Status final 19 Des 2026: UAT final, ERD P16, Gate 3 & feature freeze selesai, artefak yang dibersihkan. |
+| Kesiapan P16 (arsip) | [`READINESS-20261214.md`](READINESS-20261214.md) | Arsip snapshot kesiapan demo/app 14 Des. |
 | Bukti perbaikan region | [`REGION-FIX-20261215.md`](REGION-FIX-20261215.md) | Masalah latency iad1 → perpindahan ke icn1 → hasil ukur setelah deploy. |
 
 ## Ringkasan perubahan yang sering ditanya (dari laporan Bab 7.2)
@@ -24,6 +25,7 @@
 | CR-003 | Provider AI ke Gemini 3.5 Flash-Lite | Kuota & ketersediaan DeepSeek |
 | CR-004 | Jadwal UAT digeser, dua akun peserta | Jadwal mitra berubah |
 | CR-005 | numeric(18,2) & validasi WhatsApp | Temuan kritis UAT 13 Des |
+| CR-007 | Revisi tampilan & kelengkapan bukti laporan akhir | Kelengkapan bukti P16; fitur tidak berubah |
 | CR-006 | Prompt v2, responseSchema, retry, burst 6/menit | Jawaban AI rendah/JSON tidak valid |
 | CR-007 | Revisi tampilan & bukti laporan | Kelengkapan laporan akhir; fitur tidak berubah |
 
@@ -32,12 +34,12 @@
 - **Bagaimana perubahan arsitektur dikelola?** Lewat change request (CR) dan ADR; setiap keputusan penting dicatat pemicu, dampak, keputusan, dan pemilik.
 - **Contoh perubahan nyata?** Hosting backend ke Vercel Functions (CR-002), provider AI ke Gemini 3.5 Flash-Lite (CR-003), prompt v2 + JSON schema + retry (CR-006), `numeric_value` menjadi numeric(18,2) lewat migrasi 003 (CR-005).
 - **Apa bukti perbaikan operasional?** `REGION-FIX-20261215.md`: backend/frontend dipindah ke icn1, respons `/app` turun dari ~10 detik menjadi ~1 detik.
-- **Apa yang belum ditutup?** Gate 3, feature freeze, tag v1.0, bukti observasi UAT lengkap, video demo cadangan; semuanya tercatat sebagai belum, bukan diklaim selesai.
+- **Apa yang belum ditutup?** Tag v1.0 tidak dibuat di repo, bukti observasi UAT formal lengkap tidak tercatat (task success rate formal tidak diklaim), video demo cadangan tidak diperlukan, Sentry belum aktif, dan auth live belum Supabase Auth.
 - **Apa pelajaran utama?** Uji manusia harus direncanakan lebih awal; setiap perubahan provider/prompt dicatat sebagai CR; jangan mengejar fitur fase 2 sebelum MVP stabil.
 
 ## Status jujur
 
-Belum ada klaim lulus Gate 3 atau tag v1.0. Region fix sudah diverifikasi 15 Des 2026. Bukti P16 menunjukkan aplikasi live siap didemokan, tetapi paket presentasi/UAT lengkap masih dalam proses.
+Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026); tag v1.0 tidak dibuat di repo ini. Region fix sudah diverifikasi 15 Des 2026. Deck dan naskah final P16 tersedia di `09_Pitch/`.
 
 ## Sumber asli di repo
 

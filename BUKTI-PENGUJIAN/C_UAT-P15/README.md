@@ -1,6 +1,8 @@
 # C · UAT P15, SUS, dan Kualitas AI
 
-## Angka terbaru (15 Des 2026)
+**Status:** final P16 (19 Desember 2026).
+
+## Angka final (15 Des 2026)
 
 | Ukuran | 13 Des 2026 (awal) | 15 Des 2026 (penilaian ulang) | Target | Status |
 |---|---:|---:|---:|---|
@@ -16,17 +18,18 @@
 
 | File | Isi |
 |---|---|
+| `UAT-RESULTS-FINAL-20261215.md` | Ringkasan hasil final: 6 respons, AI 4,7/5, SUS 73,75, 10/10 kasus dinyatakan lulus peserta |
 | `Catatan-Hasil-Terbaru-15Des2026.md` | Ringkasan olahan hasil 15 Des dari Laporan Bab 6.4 |
-| `UAT-RESULTS-20261213.md` | Hasil UAT awal 13 Des (2 respons, AI 1,8, SUS 65,0) beserta temuan |
-| `AI-QUALITY-RETEST-20261213.md` | Uji ulang teknis prompt v2: lokal 5/5, produksi 5/5 |
+| `UAT-RESULTS-20261213.md` | Arsip hasil UAT awal 13 Des (2 respons, AI 1,8, SUS 65,0) beserta temuan |
+| `AI-QUALITY-RETEST-20261213.md` | Arsip uji ulang teknis prompt v2: lokal 5/5, produksi 5/5 |
 | `AI-PROBE-LOCAL.json`, `AI-PROBE-STAGING.json` | Probe guardrail AI 27 Nov 2026 |
-| `UAT-PLAN.md`, `UAT-FORMS.md`, `SUS-KUESIONER.md` | Rencana dan instrumen UAT |
+| `UAT-PLAN.md`, `UAT-FORMS.md`, `SUS-KUESIONER.md` | Arsip rencana dan instrumen UAT |
 | `UAT-ACCOUNT-CHECK-20261212.txt` | Verifikasi dua akun UAT (full flow 31/31) |
 | `UAT-ACCOUNT-CLEAN-20261212.txt` | Pembersihan data uji sebelum UAT |
-| `UAT-RERATE-CHAT-TEMPLATE.md`, `UAT-CHAT-TEMPLATE.md`, `UAT-SHARE-PACKAGE.md` | Template penilaian ulang dan paket berbagi |
-| `GATE-3-CHECKLIST.md` | Checklist Gate 3 (status awal; belum lulus) |
-| `UAT-REPORT.md` | Templat laporan UAT yang belum diisi lengkap |
-| `Status-PR15-Asli.md` | README P15 asli |
+| `UAT-RERATE-CHAT-TEMPLATE.md`, `UAT-CHAT-TEMPLATE.md`, `UAT-SHARE-PACKAGE.md` | Arsip template penilaian ulang dan paket berbagi |
+| `GATE-3-CHECKLIST.md` | Arsip checklist Gate 3 (snapshot 4 Des; status final P16 di bagian atas) |
+| `UAT-REPORT.md` | Arsip templat laporan UAT |
+| `Status-PR15-Asli.md` | Arsip README P15 asli (13 Des) |
 | `screenshots-staging/` | 6 screenshot staging (konsultasi, log, data usaha, asesmen, mobile) |
 
 ## Link
@@ -36,5 +39,6 @@
 
 ## Batas
 
-- Laporan UAT formal belum lengkap → Gate 3, feature freeze, tag v1.0 belum diklaim.
+- Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Des 2026); tag v1.0 tidak dibuat di repo ini.
+- Bukti observasi formal UAT (waktu tugas, error, daftar hadir, persetujuan, foto/rekaman) tidak tercatat; task success rate formal tidak diklaim.
 - Catatan peserta: Q1 masih saran umum marketplace; P-01 menilai Q5 kurang relevan untuk jasa setrika.

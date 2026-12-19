@@ -12,14 +12,14 @@ Folder: [`Data_Architecture/`](Data_Architecture/)
 
 | Artefak | File | Kegunaan saat ditanya |
 |---|---|---|
-| ERD aktual 3NF | [`Data_Architecture/diagrams/erd-actual.png`](Data_Architecture/diagrams/erd-actual.png) | Satu gambar ERD 23 tabel, 38 FK dari database produksi; skrip render ada di folder yang sama. |
+| ERD final P16 (3NF) | [`Data_Architecture/diagrams/P16-ERD-Growpath.png`](Data_Architecture/diagrams/P16-ERD-Growpath.png) · [`.drawio`](Data_Architecture/diagrams/P16-ERD-Growpath.drawio) | Satu gambar ERD final 23 tabel, 38 FK, 271 kolom dari database produksi; sumber editable `.drawio`. |
 | ERD & bukti 3NF | [`Data_Architecture/erd-3nf.md`](Data_Architecture/erd-3nf.md) | Daftar 23 entitas, kardinalitas, bukti 1NF/2NF/3NF, denormalisasi yang disengaja. |
 | Kamus data | [`Data_Architecture/kamus-data-p13.md`](Data_Architecture/kamus-data-p13.md) | Definisi entitas/atribut, tipe data, null, validasi, retensi. |
 | Katalog 31 kriteria | [`Data_Architecture/P13-31-Kriteria.md`](Data_Architecture/P13-31-Kriteria.md) · [`P13-31-Kriteria-Asumsi.md`](Data_Architecture/P13-31-Kriteria-Asumsi.md) | 31 kriteria lima aspek scoring; Demografi non-scoring 10 field; asumsi bobot/segmen. |
 | Seed data | [`Data_Architecture/seed-data.md`](Data_Architecture/seed-data.md) | Penjelasan data uji dan seed. |
 | DDL & migrasi | [`Data_Architecture/db/001_init.sql`](Data_Architecture/db/001_init.sql) · [`002_p14.sql`](Data_Architecture/db/002_p14.sql) · [`003_p15_numeric_value.sql`](Data_Architecture/db/003_p15_numeric_value.sql) | Skema 23 tabel, view laporan, dan perbaikan numeric(18,2). |
 | Seed SQL | [`Data_Architecture/db/seed.sql`](Data_Architecture/db/seed.sql) | Seed 31 kriteria, dimensi, segmen, plan. |
-| Skrip render ERD | [`Data_Architecture/diagrams/render_erd_actual.py`](Data_Architecture/diagrams/render_erd_actual.py) | Cara membuat ulang ERD dari `information_schema`. |
+| Sumber editable ERD | [`Data_Architecture/diagrams/P16-ERD-Growpath.drawio`](Data_Architecture/diagrams/P16-ERD-Growpath.drawio) | Sumber draw.io untuk ERD final P16 (23 tabel, 38 FK, 271 kolom). |
 
 **Poin yang sering ditanya:** 23 tabel, 38 foreign key, 3NF; `assessment_answer.numeric_value` = `numeric(18,2)` setelah migrasi 003; submit asesmen satu transaksi; RLS per tenant; trigger append-only pada `progress_log` & `audit_log`; `ai_answer_log` menyimpan jawaban + feedback; view `v_assessment_report`; lima tabel fase 2 (`mentor_session`, `subscription`, `invoice`, `report`, `notification`) ada tetapi belum dipakai. Verifikasi 16 Des 2026: ERD 23 tabel = database aktual 23 tabel; 38 FK = 38 FK; 271 kolom.
 
@@ -44,7 +44,7 @@ Folder: [`Application_Architecture/`](Application_Architecture/)
 
 ## Kalau dosen bertanya
 
-- **Mana ERD terbaru?** `Data_Architecture/diagrams/erd-actual.png` (23 tabel, 38 FK).
+- **Mana ERD terbaru?** `Data_Architecture/diagrams/P16-ERD-Growpath.png` (23 tabel, 38 FK, 271 kolom; sumber `.drawio`).
 - **Apakah ERD sama dengan database?** Ya; verifikasi 16 Des 2026: 23 tabel = 23, 38 FK = 38, 271 kolom. Rincian tiap atribut dan tipe data ada di panduan naskah P16 Bagian 8.
 - **Mana kontrak API?** `Application_Architecture/openapi.yaml`.
 - **Bagaimana AI dijaga?** Lihat `P13-AI-Guardrails.md` dan `P13-AI-Architecture.md`.

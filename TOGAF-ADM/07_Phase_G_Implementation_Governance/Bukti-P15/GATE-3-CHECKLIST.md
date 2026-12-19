@@ -1,7 +1,10 @@
 # P15 · Gate 3 Dry-run Pitch Checklist
 
+> **Arsip historis (status per tanggal dokumen).** Hasil UAT final: 6 respons, nilai AI 4,7/5, SUS 73,75, dan 10/10 kasus dinyatakan lulus peserta. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026). Status final: [UAT-RESULTS-FINAL-20261215.md](UAT-RESULTS-FINAL-20261215.md) dan [FINAL-STATUS-20261219.md](../../08_Phase_H_Architecture_Change_Management/FINAL-STATUS-20261219.md).
+
+
 **Tanggal:** 4 Desember 2026  
-**Status:** belum lulus. Butir deploy, roadmap, dan restore sudah terpenuhi; UAT, dry-run, dan peer review belum.  
+**Status snapshot 4 Des 2026:** belum lulus saat itu. **Status final P16:** selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026).  
 **Sumber:** Skenario Project ASP R001 halaman 34.
 
 ## 1. Definition of Done dosen
@@ -95,7 +98,7 @@ Feature freeze dilakukan di akhir sesi P15. Setelah itu:
 - Jangan menyebut fase 2 atau fase 3 sudah dibangun.
 - Jangan menyebut dosen sudah bisa mengakses sebelum URL dan akun demo diuji.
 
-## 10. Ringkasan status
+## 10. Ringkasan status (snapshot historis 4 Des 2026)
 
 | Butir | Status |
 |---|---|

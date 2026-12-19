@@ -1,6 +1,6 @@
 # DEPLOYMENT GROWPATH · P15 FINAL
 
-**Tanggal verifikasi:** 13 Desember 2026
+**Tanggal verifikasi:** 16 Desember 2026 (region final diverifikasi 15 Desember 2026)
 **Status:** produksi aktif. Frontend, backend, database, dan AI sudah dipakai UAT.
 **Diagram:** `P15-Deployment-Diagram.png` (sumber: `.drawio`)
 **Rujukan keputusan:** ADR-001, D-048, D-049, D-050.
@@ -20,7 +20,7 @@
 | Zona | Isi | Batas |
 |---|---|---|
 | Publik | Browser UMKM dan pendamping | Hanya HTTPS 443, tanpa kredensial database |
-| Vercel | Vercel Edge, Next.js frontend, FastAPI backend | Satu akun Vercel, dua proyek, region sin1 |
+| Vercel | Vercel Edge, Next.js frontend, FastAPI backend | Satu akun Vercel, dua proyek; edge sin1, fungsi backend & frontend region icn1 (Seoul) |
 | Supabase | PostgreSQL 17 + pgvector | Seoul ap-northeast-2, pooler TLS 5432 |
 | Layanan eksternal | Gemini API, GitHub, Sentry | HTTPS 443, keluar dari backend atau runner |
 
@@ -74,7 +74,7 @@ Backend adalah satu-satunya pihak yang boleh membaca atau menulis database dan m
 | Kontrol | RLS, trigger append-only, view laporan dari `002_p14.sql` |
 | Isi utama | tenant, user, profil UMKM, asesmen, skor, roadmap, konsultasi, log AI, katalog 31 kriteria |
 
-ERD aktual ada di `../02_Data/diagrams/erd-actual.png`.
+ERD final P16 ada di `../02_Data/diagrams/P16-ERD-Growpath.png` (23 tabel, 38 foreign key, 271 kolom).
 
 ### 3.5 Gemini API
 

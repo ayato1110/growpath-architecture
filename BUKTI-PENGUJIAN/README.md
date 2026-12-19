@@ -6,7 +6,7 @@
 
 Folder ini mengumpulkan **file uji asli** dan **ringkasan yang sudah diolah** supaya saat dosen bertanya detail tentang pengujian, kita bisa langsung menunjukkan file-nya.
 
-> **Status klaim:** Semua angka di sini adalah hasil pengujian yang tercatat. **Gate 3, feature freeze, dan tag v1.0 belum diklaim** karena laporan UAT formal (waktu tugas, jumlah error, daftar hadir, persetujuan tertulis, foto/rekaman) belum lengkap.
+> **Status final P16:** Semua angka di sini adalah hasil pengujian yang tercatat. **Gate 3 dan feature freeze dinyatakan selesai** setelah presentasi akhir direview dosen pengampu (17 Desember 2026); tag v1.0 tidak dibuat di repositori ini. Bukti observasi formal UAT (waktu tugas, jumlah error, daftar hadir, persetujuan tertulis, foto/rekaman) tidak tercatat sehingga task success rate formal tidak diklaim.
 
 ## Mulai dari mana?
 
@@ -46,6 +46,7 @@ Folder ini mengumpulkan **file uji asli** dan **ringkasan yang sudah diolah** su
 ## Dokumen laporan yang sudah diolah
 
 - `LAPORAN/LaporanAkhir_R001_Growpath.pdf` — Bab 6.4 UAT, Bab 6.5 traceability, Bab 7.
+- `C_UAT-P15/UAT-RESULTS-FINAL-20261215.md` — ringkasan hasil UAT final (6 respons; AI 4,7/5; SUS 73,75; 10/10 kasus dinyatakan lulus peserta).
 - `Naskah-Presentasi-dan-Panduan-QA-Growpath-P16.pdf` — Bagian 7–11: verifikasi ERD/DB, jenis data, 38 FK, bukti UAT, proyeksi.
 - `Growpath-P16-Demo-Day.pdf` — deck 10 slide presentasi.
 - `Bank-Bukti-Pengujian-Growpath-P16.pdf` — ringkasan paket ini.

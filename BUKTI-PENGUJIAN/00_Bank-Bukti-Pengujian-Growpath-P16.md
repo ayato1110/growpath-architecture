@@ -5,7 +5,7 @@
 **Tanggal:** 16 Desember 2026  
 **Dokumen ini:** ringkasan yang sudah diolah dari file bukti asli di folder ini dan laporan akhir.
 
-> **Batas klaim:** Dokumen ini merangkum bukti yang ada. Gate 3, feature freeze, dan tag v1.0 belum diklaim karena laporan UAT formal belum lengkap.
+> **Status final P16:** Dokumen ini merangkum bukti yang ada. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026); tag v1.0 tidak dibuat di repositori ini. Bukti observasi formal yang tidak tercatat tetap menjadi batas bukti; task success rate formal tidak diklaim.
 
 ## 1. Daftar semua pengujian
 

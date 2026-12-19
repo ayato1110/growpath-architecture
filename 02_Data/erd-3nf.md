@@ -2,23 +2,24 @@
 
 **Deliverable:** P13-09, P13-11
 **Pemilik:** Wisnu Nugroho
-**Disusun oleh:** Tim Growpath P13, 22 November 2026
-**Status:** v2.0, 13 Desember 2026. Satu ERD aktual, 23 tabel, sesuai database produksi.
+**Disusun oleh:** Tim Growpath P13; ERD diperbarui final P16, 16 Desember 2026
+**Status:** v3.0 final P16, 16 Desember 2026. Satu ERD aktual, 23 tabel, 38 foreign key, 271 kolom, sesuai database produksi.
 
 ## 1. Notasi dan sumber
 
 Diagram memakai notasi crow's foot (IE notation): persegi untuk entitas, garis untuk relasi, simbol satu dan banyak di ujung relasi, serta tanda tanya pada tipe untuk kolom nullable. Sumber notasi: Redgate Data Modeler, *Crow's Foot Notation*, diakses 22 November 2026; Gordon Everest (1976) sebagai asal notasi.
 
-**Satu gambar untuk laporan:** `diagrams/erd-actual.png`.
+**Satu gambar untuk laporan:** `diagrams/P16-ERD-Growpath.png` (sumber editable: `diagrams/P16-ERD-Growpath.drawio`).
 
-Gambar itu dibuat ulang dari database produksi, bukan dari salinan dokumen lama. Skrip `diagrams/render_erd_actual.py` membaca `information_schema` PostgreSQL dan menggambar seluruh tabel beserta foreign key-nya. Tabel fase 2 yang sudah ada di skema tetapi belum dipakai MVP diberi garis putus-putus agar tidak diklaim sebagai fitur berjalan.
+Gambar final P16 (`P16-ERD-Growpath.png`) menggambarkan seluruh 23 tabel, 38 foreign key, dan 271 kolom dari database aktif 16 Desember 2026. Tabel fase 2 yang ada di skema tetapi belum dipakai MVP ditandai agar tidak diklaim sebagai fitur berjalan. File skrip/render lama sudah dihapus pada pembersihan 19 Desember 2026.
 
 | Butir | Nilai |
 |---|---|
 | Jumlah tabel | 23 |
 | Jumlah foreign key | 38 |
 | Sumber | PostgreSQL 17, Supabase Seoul, database produksi |
-| Tanggal baca skema | 13 Desember 2026 |
+| Tanggal baca skema | 16 Desember 2026 |
+| Jumlah kolom | 271 (251 kolom tabel dasar + 20 kolom view) |
 | Migrasi yang tercakup | `001_init.sql`, `002_p14.sql`, `003_p15_numeric_value.sql` |
 
 Dokumen ini tetap memuat daftar entitas, kardinalitas, dan bukti 3NF. Gambar tunggal dipakai untuk laporan; halaman terpisah lama tidak dipakai lagi.

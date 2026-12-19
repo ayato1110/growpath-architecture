@@ -1,66 +1,68 @@
 # Architecture Repository Growpath
 
-Repositori arsitektur Kelompok 6, Kelas R001, proyek Growpath: platform advisory UMKM berbasis AI. Repositori ini mengikuti TOGAF ADM dari Preliminary sampai Fase H dan menjadi lampiran laporan akhir P16.
+Repositori arsitektur Kelompok 6, Kelas R001, proyek **Growpath**: platform advisory UMKM berbasis AI. Repositori ini memuat artefak TOGAF ADM dari Preliminary sampai Fase H, kode prototipe, bukti pengujian, serta materi presentasi P16.
 
-> **Navigasi artefak per fase TOGAF ADM:** lihat [`TOGAF-ADM/README.md`](TOGAF-ADM/README.md) — salinan artefak dikelompokkan per fase (Preliminary sampai Fase H + Requirements Management) untuk kebutuhan presentasi P16.
+## Status final — 19 Desember 2026
 
-## Status 13 Desember 2026
-
-| Area | Status | Bukti |
+| Area | Status final | Bukti |
 |---|---|---|
 | P13 Gate 1 | Hijau | `06_Governance/P13-Gate-1-Checklist.md` |
-| P14/P15 MVP | Ter-deploy | <https://growpath-staging.vercel.app>, <https://growpath-api.vercel.app> |
-| Lima Must | Ada | Data usaha, asesmen 31 kriteria, rekomendasi, konsultasi AI, log, dashboard |
-| ERD | Satu gambar aktual | `02_Data/diagrams/erd-actual.png` |
-| Deployment | Satu diagram final | `04_Technology/P15-Deployment-Diagram.png` |
-| Model bisnis | v2, siap diuji | `01_Business/P15-Business-Model.md` |
-| UAT | Form 2 respons; laporan lengkap belum | `07_Evidence/P15/UAT-RESULTS-20261213.md` |
-| SUS | 65,0 (target 68) | Form UAT |
-| Nilai AI | 1,8/5 (target 4,0); uji ulang teknis 5/5 menjawab | `07_Evidence/P15/AI-QUALITY-RETEST-20261213.md` |
-| Gate 3, feature freeze, v1.0 | Belum diklaim | `07_Evidence/P15/GATE-3-CHECKLIST.md` |
+| P14/P15/P16 MVP | Ter-deploy dan live | <https://growpath-staging.vercel.app>, <https://growpath-api.vercel.app> |
+| Lima Must | Selesai dan berjalan | Data usaha, asesmen 31 kriteria, rekomendasi, konsultasi AI + log, dashboard |
+| ERD terbaru | ERD logis P16 | `02_Data/diagrams/P16-ERD-Growpath.png` (editable: `.drawio`) |
+| Deployment final | Region `icn1` (Seoul) | `04_Technology/P15-Deployment.md`, `P15-Deployment-Diagram.png` |
+| UAT final | 6 respons; 10/10 kasus dinyatakan lulus peserta | `07_Evidence/P15/UAT-RESULTS-FINAL-20261215.md` |
+| Nilai AI | 1,8/5 (awal) → **4,7/5** (penilaian ulang) | `07_Evidence/P15/UAT-RESULTS-FINAL-20261215.md` |
+| SUS | 65,0 (awal) → **73,75** (revisi) | `07_Evidence/P15/UAT-RESULTS-FINAL-20261215.md` |
+| Gate 3 dan feature freeze | **Selesai** setelah presentasi akhir direview dosen pengampu (17 Des 2026) | `07_Evidence/P16/FINAL-STATUS-20261219.md` |
+| Materi P16 | Deck final 10 slide, naskah, dan panduan Q&A | `09_Pitch/` |
+| Repository final | Dirapikan 19 Des 2026 | Dokumen ini, `MANIFEST.md`, `07_Evidence/P16/FINAL-STATUS-20261219.md` |
 
-Jangan menyebut UAT, Gate 3, atau v1.0 selesai sebelum nilai peserta dan bukti laporan lengkap ada.
+Tag `v1.0` tidak dibuat di repositori ini; status gate dan feature freeze dicatat selesai dalam laporan dan `07_Evidence/P16/FINAL-STATUS-20261219.md`.
 
-## Struktur
+## Navigasi cepat
 
-| Folder | Isi | Artefak kunci |
-|---|---|---|
-| `00_Vision` | Visi, MoSCoW, dokumen sumber | `P13-Vision-v1.0.md` |
-| `01_Business` | BMC, model bisnis, use case, BPMN | `P15-Business-Model.md`, `P13-Business-Model-Canvas.md` |
-| `02_Data` | ERD aktual, kamus data, 31 kriteria | `diagrams/erd-actual.png`, `erd-3nf.md`, `kamus-data-p13.md` |
-| `03_Application` | Struktur aplikasi, API, AI, UX | `openapi.yaml`, `P13-App-Structure.md`, `ai/` |
-| `04_Technology` | Deployment, NFR, keamanan, TCO | `P15-Deployment.md`, `P15-Deployment-Diagram.png`, `P15-TCO.md` |
-| `05_Opportunities` | Roadmap dan migrasi | `P15-Architecture-Roadmap.md`, `P15-Data-Migration-Plan.md` |
-| `06_Governance` | ADR, charter, traceability, change request | `ADR-001-tech-stack.md`, `P13-Traceability-Matrix.md` |
-| `07_Evidence` | Bukti per tahap dan UAT | `P15/`, `P14/`, `P13-*` |
-| `08_Source` | Kode, migrasi, seed, dokumentasi | `backend/`, `frontend/`, `db/` |
-| `09_Pitch` | Materi P16 | menyusul |
+| Kebutuhan | Lokasi |
+|---|---|
+| Artefak per fase TOGAF ADM | [`TOGAF-ADM/README.md`](TOGAF-ADM/README.md) |
+| Bukti pengujian (unit, smoke, UAT, SUS, AI, DB, backup) | [`BUKTI-PENGUJIAN/README.md`](BUKTI-PENGUJIAN/README.md) |
+| Status final P16 | `07_Evidence/P16/FINAL-STATUS-20261219.md` |
+| ERD terbaru | `02_Data/diagrams/P16-ERD-Growpath.png`, `.drawio` |
+| Deployment final | `04_Technology/P15-Deployment.md`, `P15-Deployment-Diagram.png` |
+| Model bisnis | `01_Business/P15-Business-Model.md`, `P13-Business-Model-Canvas.md` |
+| Roadmap dan migrasi | `05_Opportunities/P15-Architecture-Roadmap.md`, `P15-Data-Migration-Plan.md` |
+| Traceability | `06_Governance/P13-Traceability-Matrix.md` |
+| TCO | `04_Technology/P15-TCO.md` |
+| Deck final P16 | `09_Pitch/Growpath-P16-Demo-Day.pdf`, `.pptx` |
+| Naskah & panduan Q&A P16 | `09_Pitch/Naskah-Presentasi-dan-Panduan-QA-Growpath-P16.pdf`, `.docx` |
 
-## Tiga perbaikan dari catatan ASP
+## Struktur repositori
 
-1. **ERD satu gambar.** `02_Data/diagrams/erd-actual.png` dibuat dari `information_schema` database produksi, bukan dari dokumen lama. Skrip render ulang ada di `02_Data/diagrams/render_erd_actual.py`.
-2. **Deployment rinci.** `04_Technology/P15-Deployment.md` menjelaskan zona kepercayaan, frontend, backend, database, AI, backup, port, alur request, keamanan, dan risiko. Diagram final ada di `P15-Deployment-Diagram.png`.
-3. **Model bisnis matang.** `01_Business/P15-Business-Model.md` memuat pembayar/pengguna, paket harga, unit economics, titik impas, go-to-market, moat, risiko, dan kriteria berhenti. Semua angka yang belum diuji ditandai asumsi.
+| Folder | Isi |
+|---|---|
+| `00_Vision` | Visi, MoSCoW, dokumen sumber |
+| `01_Business` | BMC, model bisnis, use case, BPMN |
+| `02_Data` | ERD P16, kamus data, 31 kriteria, seed |
+| `03_Application` | Struktur aplikasi, API, arsitektur AI, UX |
+| `04_Technology` | Deployment, NFR, keamanan, TCO |
+| `05_Opportunities` | Roadmap dan rencana migrasi |
+| `06_Governance` | ADR, charter, traceability, log perubahan, compliance |
+| `07_Evidence` | Bukti P13–P16; status final dan arsip historis |
+| `08_Source` | Backend FastAPI, frontend Next.js, migrasi, seed, smoke test, docs |
+| `09_Pitch` | Deck demo day final dan naskah presentasi P16 |
+| `TOGAF-ADM` | Salinan artefak disusun per fase ADM + README navigasi |
+| `BUKTI-PENGUJIAN` | Paket bukti pengujian dan ringkasan QA |
 
-## Menjalankan dan memverifikasi
+## Pembersihan 19 Desember 2026
 
-- Kode dan perintah: `08_Source/README.md`.
-- Deployment: `04_Technology/P15-Deployment.md`.
-- UAT: `07_Evidence/P15/UAT-PLAN.md`, `UAT-RESULTS-20261213.md`.
-- Backup/restore: `07_Evidence/P15/RESTORE-DRILL.md`, `BACKUP-RUN-20261205.txt`.
+- Menambahkan artefak final P16 yang sebelumnya belum masuk: ERD `P16-ERD-Growpath`, deck `Growpath-P16-Demo-Day`, dan naskah `Naskah-Presentasi-dan-Panduan-QA-Growpath-P16`.
+- Menghapus artefak basi: `02_Data/diagrams/erd-actual.png`, `02_Data/diagrams/render_erd_actual.py`, dan `09_Pitch/P15-Dry-Run-Outline.md`. Semua rujukan diarahkan ke ERD P16 dan materi P16 final.
+- Memperbarui status README, manifest, indeks bukti, dan dokumen yang masih menyebut UAT lama; angka awal 13 Desember tetap diarsipkan di `07_Evidence/P15/UAT-RESULTS-20261213.md`.
+- Dokumen rencana/templat P15 yang sudah dilaksanakan diberi penanda **arsip historis** agar tidak terbaca sebagai status terkini.
 
-## Aturan
+## Aturan repositori
 
-- Setiap artefak mencantumkan penyusun dan status bukti.
-- Perubahan lingkup lewat `06_Governance/CHANGE-REQUEST-LOG.md`.
-- Keputusan teknologi dicatat sebagai ADR.
-- Jangan push langsung ke `main` atau `dev`; gunakan pull request.
-- Jangan commit `.env` atau rahasia.
-
-## Sumber
-
-- `00_Vision/Skenario_Project ASP R001.pdf`
-- `00_Vision/Progress Pertemuan 12 Kelompok 6 - Growpath.docx`
-- `00_Vision/Ringkasan Proyek Growpath - Kelompok 6.docx`
-
-> **Bukti pengujian P16:** lihat [`BUKTI-PENGUJIAN/README.md`](BUKTI-PENGUJIAN/README.md) — kumpulan file uji asli dan ringkasan untuk pertanyaan pengujian yang mendalam.
+- Setiap perubahan melewati branch dan pull request; jangan push langsung ke `main` atau `dev`.
+- Jangan commit `.env`, token, password, connection string, atau data pribadi.
+- Skor Growpath deterministik; AI hanya memberi narasi dengan guardrail, sumber, dan log.
+- Bukti rencana dan bukti pelaksanaan dibedakan; angka UAT dan pengujian harus merujuk sumbernya.

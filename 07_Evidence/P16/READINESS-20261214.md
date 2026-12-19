@@ -1,5 +1,8 @@
 # Kesiapan P16 · 14 Desember 2026
 
+> **Arsip historis (snapshot 14 Desember 2026).** Status final P16: lima Must live, UAT final 6 respons (AI 4,7/5; SUS 73,75; 10/10), ERD P16, deck final tersedia, serta Gate 3 dan feature freeze selesai setelah review presentasi akhir 17 Desember 2026. Lihat [FINAL-STATUS-20261219.md](FINAL-STATUS-20261219.md) dan [UAT-RESULTS-FINAL-20261215.md](../P15/UAT-RESULTS-FINAL-20261215.md).
+
+
 **Status:** aplikasi live siap didemokan. Paket presentasi akhir belum lengkap. Dokumen ini tidak menyatakan P16 lulus.
 
 ## 1. Yang sudah diverifikasi hari ini
@@ -21,7 +24,7 @@
 | Butir P16 | Status | Catatan |
 |---|---|---|
 | Tag `v1.0` | Belum | Menunggu Gate 3 dan temuan UAT diselesaikan |
-| Dry-run pitch 7 menit | Belum | `09_Pitch/P15-Dry-Run-Outline.md` baru outline |
+| Dry-run pitch 7 menit | Belum (snapshot 14 Des) | Deck final dan naskah tersedia di `09_Pitch/` (menggantikan outline lama) |
 | Peer review berantai | Belum | Formulir belum dijalankan |
 | Laporan UAT lengkap | Belum | Waktu tugas, daftar hadir, persetujuan, bukti observasi belum lengkap |
 | SUS | 65,0 | Di bawah target 68 |

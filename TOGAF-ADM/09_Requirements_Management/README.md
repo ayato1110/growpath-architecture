@@ -24,12 +24,12 @@
 - **Bagaimana menelusuri kebutuhan?** Buka `P13-Traceability-Matrix.md`; setiap kebutuhan dipetakan ke use case, tabel, layar, dan bukti.
 - **Ada berapa use case dan user story?** 9 use case dan 8 user story.
 - **Bagaimana kebutuhan divalidasi?** Lewat cross-review, UAT plan/form, uji UAT, dan penilaian SUS/AI; hasilnya dicatat dengan kode peserta P-01/P-02.
-- **Apa status validasi?** Form UAT terisi 6 respons total (2 awal 13 Des, 2 penilaian ulang AI 15 Des, 2 revisi SUS 15 Des). Nilai AI naik 1,8 → 4,7/5; SUS 65,0 → 73,75; 10/10 kasus uji dinyatakan lulus oleh peserta. Bukti observasi lengkap (waktu tugas, error, daftar hadir, persetujuan, foto/rekaman, TTD penguji) belum lengkap, jadi Gate 3 belum diklaim.
+- **Apa status validasi?** Form UAT terisi 6 respons total (2 awal 13 Des, 2 penilaian ulang AI 15 Des, 2 revisi SUS 15 Des). Nilai AI naik 1,8 → 4,7/5; SUS 65,0 → 73,75; 10/10 kasus uji dinyatakan lulus oleh peserta. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Des 2026); bukti observasi formal yang tidak tercatat tetap menjadi batas bukti dan task success rate formal tidak diklaim.
 - **Bagaimana perubahan kebutuhan dikelola?** Lewat change request (lihat Fase H) dan pembaruan traceability.
 
 ## Status jujur
 
-Traceability matrix, use case, user story, dan instrumen UAT ada. Bukti pelaksanaan UAT sudah ada, tetapi belum lengkap untuk mengklaim Gate 3 lulus. UAT awal 13 Des 2026 diarsipkan di `Bukti-P15/UAT-RESULTS-20261213.md` (2 respons); angka penilaian ulang 15 Des 2026 ada di laporan akhir Bab 6.4.
+Traceability matrix, use case, user story, dan instrumen UAT ada. Bukti pelaksanaan UAT final ada di `07_Phase_G_Implementation_Governance/Bukti-P15/UAT-RESULTS-FINAL-20261215.md`. UAT awal 13 Des 2026 diarsipkan di `Bukti-P15/UAT-RESULTS-20261213.md` (2 respons). Status final: Gate 3 dan feature freeze selesai setelah review presentasi akhir 17 Des 2026; tag v1.0 tidak dibuat di repo.
 
 ## Sumber asli di repo
 

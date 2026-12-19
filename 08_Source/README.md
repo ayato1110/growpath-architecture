@@ -2,7 +2,7 @@
 
 Folder ini memuat kode aplikasi, struktur kerja, changelog, dan panduan menjalankan.
 
-Status 13 Desember 2026: lima Must sudah berjalan di produksi. Backend 98 tes lulus, 5 skip; frontend lint/build lulus; UAT form sudah diisi dua peserta. Lihat `../04_Technology/P15-Deployment.md`.
+Status final 19 Desember 2026: lima Must berjalan di produksi. Backend 98 tes lulus, 5 skip; frontend lint, typecheck, dan build lulus; UAT final 6 respons (nilai AI 4,7/5; SUS 73,75; 10/10 kasus dinyatakan lulus peserta). Lihat `../07_Evidence/P16/FINAL-STATUS-20261219.md`.
 
 ## Struktur
 
@@ -243,6 +243,6 @@ Tes frontend otomatis (Vitest dan Playwright sesuai TRD) belum ada. Alur login d
 
 ### Batas scope
 
-Aplikasi sudah mencakup login, data usaha, asesmen 31 kriteria, skor, rekomendasi, konsultasi AI, log, dan dashboard. UAT form sudah diisi dua peserta; SUS 65,0 dan nilai AI 1,8 masih di bawah target, jadi Gate 3 dan v1.0 belum diklaim.
+Aplikasi sudah mencakup login, data usaha, asesmen 31 kriteria, skor, rekomendasi, konsultasi AI, log, dan dashboard. UAT final mencatat 6 respons dengan nilai AI 4,7/5 dan SUS 73,75; Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026). Tag v1.0 tidak dibuat di repositori ini.
 
-Backend menyediakan dependency `require_role` untuk endpoint yang membatasi peran. Pada PR ini endpoint yang ada, `/auth/me`, memang terbuka untuk semua peran yang sah, jadi pembatasan peran baru terpakai saat endpoint asesmen dan konsultasi datang.
+Backend memakai dependency `require_role` untuk endpoint yang dibatasi per peran; endpoint auth/health tetap tersedia untuk pengecekan sesi dan kesehatan layanan.

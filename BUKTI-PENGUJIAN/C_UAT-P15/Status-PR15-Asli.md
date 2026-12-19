@@ -1,5 +1,8 @@
 # P15 · Status PR15 dan kesiapan UAT
 
+> **Arsip historis (snapshot 13 Desember 2026).** UAT final 15 Desember 2026: 6 respons; AI 4,7/5; SUS 73,75; 10/10 kasus dinyatakan lulus peserta. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026); tag v1.0 tidak dibuat di repo. Status final ada di `07_Evidence/P16/FINAL-STATUS-20261219.md`.
+
+
 **Diperbarui:** 13 Desember 2026  
 **Arti PR15:** pekerjaan rumah sebelum P15, bukan pull request GitHub.
 

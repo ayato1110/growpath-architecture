@@ -1,5 +1,8 @@
 # Laporan UAT P15 · Growpath
 
+> **Arsip historis (status per tanggal dokumen).** Hasil UAT final: 6 respons, nilai AI 4,7/5, SUS 73,75, dan 10/10 kasus dinyatakan lulus peserta. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026). Status final: [UAT-RESULTS-FINAL-20261215.md](UAT-RESULTS-FINAL-20261215.md) dan [FINAL-STATUS-20261219.md](../../08_Phase_H_Architecture_Change_Management/FINAL-STATUS-20261219.md).
+
+
 **Status:** templat. Form UAT sudah menerima 2 respons pada 13 Desember 2026; hasil ringkas ada di `UAT-RESULTS-20261213.md`. Laporan ini belum lengkap karena waktu tugas, observasi, persetujuan, dan bukti belum terkumpul.  
 **Mitra:** Rumah Setrika  
 **Tanggal:** dijadwalkan ulang ke 6–7 Desember 2026, menunggu konfirmasi final.

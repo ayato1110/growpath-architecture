@@ -78,4 +78,4 @@ TC-01 login, TC-02 isi data usaha, TC-03 mulai asesmen, TC-04 isi 31 kriteria, T
 | Jawaban AI banyak "Informasi belum tersedia" | Tinggi | Prompt v2, `responseSchema`, retry; 5/5; penilaian ulang 4,7/5 | Diperbaiki; terukur membaik |
 | Waktu tugas, error, kehadiran, persetujuan tidak tercatat | Tinggi | Lengkapi lembar observasi dan penilaian ulang | Belum |
 
-**Kesimpulan:** target AI (≥4,0) dan SUS (≥68) tercapai pada penilaian ulang 15 Des 2026, tetapi **Gate 3 belum diklaim lulus** karena bukti UAT formal belum lengkap.
+**Kesimpulan:** target AI (≥4,0) dan SUS (≥68) tercapai pada penilaian ulang 15 Des 2026. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026); tag v1.0 tidak dibuat di repo ini. Bukti observasi formal yang tidak tercatat tetap menjadi batas bukti, sehingga task success rate formal tidak diklaim.

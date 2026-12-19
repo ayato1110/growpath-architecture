@@ -1,8 +1,8 @@
 # P15 · Architecture Roadmap Growpath
 
-**Tanggal:** 4 Desember 2026  
-**Status:** rancangan roadmap P15. Bukan klaim bahwa fase 2 atau fase 3 sudah dibangun.  
-**Sumber:** Vision v1.0, PRD, TRD, D-001 sampai D-050, hasil P14, dan tugas P15 halaman 32.
+**Disusun:** 4 Desember 2026 · **Diperbarui:** 19 Desember 2026 (final P16)  
+**Status:** roadmap P15–P16 selesai untuk MVP; fase 2 dan fase 3 **belum dibangun**.  
+**Sumber:** Vision v1.0, PRD, TRD, D-001 sampai D-050, hasil P14, tugas P15 halaman 32, laporan akhir P16 Bab 6.4 dan Bab 8.
 
 ## 1. Posisi sekarang
 
@@ -19,22 +19,21 @@ Login
 → dashboard UMKM
 ```
 
-Yang sudah ada:
+Status final P16 (19 Desember 2026):
 
-- Login lokal, data usaha, asesmen, skor, segmen, dan rekomendasi.
-- Konsultasi AI dengan Gemini 3.5 Flash-Lite, guardrail, kuota, dan log.
-- Dashboard UMKM dengan langkah berikutnya, skor, progres, dan aktivitas terakhir.
-- 31 kriteria di kode aplikasi melalui PR #62.
-- Staging Vercel dan Supabase Seoul.
-- Restore ke database baru dalam 29,5 detik.
+- Lima Must berjalan di produksi: login, data usaha, asesmen 31 kriteria, skor deterministik, rekomendasi, konsultasi AI + log, dan dashboard.
+- Frontend dan backend production aktif di Vercel Functions region `icn1`; database Supabase PostgreSQL 17 Seoul.
+- UAT final: 6 respons (2 awal, 2 penilaian ulang AI, 2 revisi SUS); nilai AI 4,7/5 dan SUS 73,75; 10/10 kasus dinyatakan lulus oleh peserta (bukan task success rate formal).
+- Backup harian aktif; restore ke database baru terbukti 23 tabel, 0 selisih, 29,5 detik, dan restore artefak backup terjadwal 28,8 detik.
+- Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026).
+- Tag v1.0 tidak dibuat di repositori ini.
 
 Yang belum boleh dianggap selesai:
 
-- UAT dan SUS dengan manusia.
-- Deploy final setelah PR #62 merge.
-- Backup terjadwal yang benar-benar berjalan.
-- Roadmap ini dan rencana migrasi belum divalidasi mitra.
-- Gate 3, feature freeze, dan tag v1.0.
+- Fase 2 (auth produksi, billing, mentor, notifikasi, mobile, RAG penuh) dan fase 3 (skala B2G) belum dibangun.
+- Validasi harga, margin, dan willingness to pay institusi tetap agenda pilot.
+- Bukti observasi UAT formal (waktu tugas, error per tugas, daftar hadir, persetujuan tertulis, foto/rekaman) tidak tercatat sehingga task success rate formal tidak diklaim.
+- Sentry dan Supabase Auth belum aktif di produksi.
 
 ## 2. Prinsip roadmap
 
@@ -48,19 +47,21 @@ Yang belum boleh dianggap selesai:
 
 **Tujuan:** lima Must selesai, diuji pengguna, dan bisa didemokan.
 
-| Area | Isi | Status 4 Desember |
+| Area | Isi | Status final P16 (19 Desember 2026) |
 |---|---|---|
-| Data usaha | 10 field demografi, validasi, simpan | Ada |
-| Asesmen | 31 kriteria, lima aspek, draf, tinjau | Kode di PR #62 |
-| Skor | Deterministik, segmen, lima dimensi | Ada; 31 kriteria setelah PR #62 |
-| Rekomendasi | Tiga milestone dari kriteria terendah | Ada; teks 31 kriteria setelah PR #62 |
-| Konsultasi AI | Gemini, guardrail, kuota, penafian, sumber | Ada |
-| Log | Riwayat, detail, feedback, filter tanggal | Ada |
-| Dashboard | Langkah berikutnya, skor, progres, aktivitas | Ada; perlu verifikasi staging |
-| UAT dan SUS | Dua UMKM, lima jawaban AI, SUS | Belum dijalankan |
-| Restore | Database baru, 15 menit | Lulus 29,5 detik |
-| Backup terjadwal | Harian | Workflow ada; secret belum diisi |
-| Gate 3 | Dry-run 7 menit, peer review | Belum |
+| Data usaha | 10 field demografi, validasi, simpan | Live di produksi |
+| Asesmen | 31 kriteria, lima aspek, draf, tinjau | Live di produksi |
+| Skor | Deterministik, segmen, lima dimensi | Live; 31 kriteria, 5 dimensi |
+| Rekomendasi | Tiga milestone dari kriteria terendah | Live; 3 milestone |
+| Konsultasi AI | Gemini, guardrail, kuota, penafian, sumber | Live; prompt v2, responseSchema, retry |
+| Log | Riwayat, detail, feedback, filter tanggal | Live |
+| Dashboard | Langkah berikutnya, skor, progres, aktivitas | Live dan terverifikasi di produksi |
+| UAT dan SUS | Dua UMKM, lima jawaban AI, SUS | 6 respons; AI 4,7/5; SUS 73,75; 10/10 kasus dinyatakan lulus peserta |
+| Restore | Database baru, 15 menit | Terbukti: 23 tabel, 0 selisih, 29,5 detik |
+| Backup terjadwal | Harian | Aktif; run pertama 5 Des 2026, restore artefak 28,8 detik |
+| Gate 3 | Dry-run 7 menit, peer review | Selesai setelah presentasi akhir direview dosen pengampu (17 Des 2026) |
+| Feature freeze | Setelah Gate 3 | Selesai bersama Gate 3 |
+| Tag v1.0 | Setelah temuan Gate 3 diperbaiki | Tidak dibuat di repositori ini |
 
 **Kriteria keluar MVP:**
 
@@ -68,9 +69,9 @@ Yang belum boleh dianggap selesai:
 - UAT tercatat dengan bukti dan SUS.
 - Restore terbukti.
 - Roadmap dan rencana migrasi tersedia.
-- Gate 3 dry-run dan peer review tercatat.
-- Feature freeze di akhir P15.
-- Tag v1.0 setelah temuan Gate 3 diperbaiki.
+- Gate 3 dry-run dan peer review tercatat. **Selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026).**
+- Feature freeze di akhir P15. **Selesai bersama Gate 3.**
+- Tag v1.0 setelah temuan Gate 3 diperbaiki. **Tidak dibuat di repositori ini; status gate dicatat di laporan dan bukti P16.**
 
 ## 4. Fase 2 · Produksi awal
 

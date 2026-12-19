@@ -1,17 +1,16 @@
 # Batas Bukti dan Yang Belum Diuji
 
-Dokumen ini penting supaya jawaban ke dosen tetap jujur. **Jangan ubah bagian ini menjadi klaim lulus tanpa bukti baru.**
+Dokumen ini penting supaya jawaban ke dosen tetap jujur. **Jangan mengubah batas bukti menjadi klaim yang tidak didukung data.**
 
-## 1. Yang belum lengkap / belum diklaim
+## 1. Status gate dan batas bukti
 
-| Hal | Status sebenarnya | Yang perlu dilakukan |
+| Hal | Status sebenarnya | Catatan |
 |---|---|---|
-| Laporan UAT lengkap | Belum lengkap: waktu tugas, jumlah error per tugas, daftar hadir, persetujuan tertulis, foto/rekaman belum ada | Lengkapi lembar observasi, persetujuan, dan bukti kehadiran |
-| Gate 3 | **Belum diklaim lulus** | Selesaikan butir UAT, dry-run, peer review |
-| Feature freeze | Belum | Lakukan setelah temuan Gate 3 diselesaikan |
-| Tag `v1.0` | Belum dibuat | Tunggu Gate 3 dan temuan ditutup |
-| Task success rate formal | Tidak dihitung | Form UAT tidak mencatat waktu/error per tugas |
-| UAT per skenario | Peserta menyatakan 10/10 kasus dapat diselesaikan; ini laporan peserta, bukan observasi formal | Lengkapi bukti observasi |
+| Gate 3 | **Selesai** setelah presentasi akhir direview dosen pengampu (17 Desember 2026) | Status final laporan/P16 |
+| Feature freeze | **Selesai** bersama Gate 3 setelah review presentasi akhir | Tidak menambah fitur setelah 17 Des 2026 |
+| Tag `v1.0` | Tidak dibuat di repositori ini | Status gate dicatat di laporan dan bukti P16 |
+| Laporan UAT formal | Formulir UAT 6 respons; 10/10 kasus dinyatakan lulus peserta | Bukti observasi formal (waktu tugas, jumlah error per tugas, daftar hadir, persetujuan tertulis, foto/rekaman) tidak tercatat |
+| Task success rate formal | Tidak diklaim | Form UAT tidak mencatat waktu/error per tugas |
 
 ## 2. Celah teknis pengujian
 
@@ -31,11 +30,11 @@ Dokumen ini penting supaya jawaban ke dosen tetap jujur. **Jangan ubah bagian in
 
 - Backup/restore adalah **restore logis** (dump/restore tabel), bukan restore fisik/WAL.
 - Smoke test P14 27 Nov 2026 dijalankan di lokal dan staging; staging diverifikasi ulang di P15.
-- Angka UAT terbaru (4,7/5 dan 73,75) berasal dari **penilaian ulang peserta 15 Des 2026** yang tercatat di formulir, bukan dari sesi tatap muka baru.
+- Angka UAT final (AI 4,7/5 dan SUS 73,75) berasal dari **penilaian ulang peserta 15 Des 2026** yang tercatat di formulir, bukan dari sesi tatap muka baru.
 - Form UAT total 6 respons adalah 2 peserta × 3 pengisian (awal, penilaian ulang AI, revisi SUS), bukan 6 peserta berbeda.
 - Uji data UAT memakai akun demo `umkm@growpath.id` dan `umkm2@growpath.id`; data uji dibersihkan setelah pengujian.
 - Semua screenshot dan log yang dibagikan tidak memuat kata sandi, token, atau connection string.
 
 ## 4. Kalimat aman untuk presentasi
 
-> "Gate 3, feature freeze, dan tag v1.0 belum kami klaim karena bukti observasi UAT belum lengkap. Yang sudah kami miliki: 98 unit test lulus, smoke test P14 dan produksi, verifikasi database 23 tabel/38 FK/RLS 10 tabel, UAT dengan nilai AI 4,7/5 dan SUS 73,75 pada penilaian ulang, serta backup/restore 0 selisih."
+> "Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu, 17 Desember 2026. Yang sudah kami miliki: 98 unit test lulus, smoke test P14 dan produksi, verifikasi database 23 tabel/38 FK/RLS 10 tabel, UAT final 6 respons dengan nilai AI 4,7/5 dan SUS 73,75, serta backup/restore 0 selisih. Kami tidak mengklaim task success rate formal karena bukti observasi lengkap tidak tercatat."

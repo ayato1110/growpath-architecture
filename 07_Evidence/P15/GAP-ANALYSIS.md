@@ -1,5 +1,8 @@
 # P15 · Gap Analysis per Domain
 
+> **Arsip historis (status per tanggal dokumen).** Hasil UAT final: 6 respons, nilai AI 4,7/5, SUS 73,75, dan 10/10 kasus dinyatakan lulus peserta. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026). Status final: [UAT-RESULTS-FINAL-20261215.md](UAT-RESULTS-FINAL-20261215.md) dan [FINAL-STATUS-20261219.md](../P16/FINAL-STATUS-20261219.md).
+
+
 **Tanggal:** 27 November 2026  
 **Posisi:** akhir P14, sebelum PR15 dan P15  
 **Sumber acuan:** Vision v1.0, PRD, TRD, ERD 3NF, OpenAPI, ADR-001, dan hasil P14.

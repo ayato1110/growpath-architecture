@@ -45,7 +45,7 @@ Hasil: **98 passed, 5 skipped, 0 gagal** (dijalankan 16 Des 2026). Yang 5 skip i
 
 ## 5. "Kenapa SUS bisa naik dari 65 ke 73,75? Jangan-jangan dikarang?"
 
-**Jawab:** Nilai awal 65,0 dicatat 13 Des 2026. Setelah bug rupiah dan kualitas AI diperbaiki, peserta mengisi revisi SUS pada 15 Des 2026 pukul 16.28–16.29 WIB. Perubahannya tercatat di formulir dan laporan Bab 6.4 Tabel 6.4: P-01 67,5 → 75,0 dan P-02 62,5 → 72,5; rata-rata menjadi 73,75 dengan rumus Brooke. **Nilai lama tidak dihapus** — keduanya ditampilkan. Kami juga tidak mengklaim Gate 3 lulus karena bukti observasi belum lengkap.
+**Jawab:** Nilai awal 65,0 dicatat 13 Des 2026. Setelah bug rupiah dan kualitas AI diperbaiki, peserta mengisi revisi SUS pada 15 Des 2026 pukul 16.28–16.29 WIB. Perubahannya tercatat di formulir dan laporan Bab 6.4 Tabel 6.4: P-01 67,5 → 75,0 dan P-02 62,5 → 72,5; rata-rata menjadi 73,75 dengan rumus Brooke. **Nilai lama tidak dihapus** — keduanya ditampilkan. Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu (17 Desember 2026); tag v1.0 tidak dibuat di repo ini. Bukti observasi formal yang tidak tercatat tetap menjadi batas bukti.
 
 **Buka:** `C_UAT-P15/Catatan-Hasil-Terbaru-15Des2026.md`, Laporan Akhir Bab 6.4.
 
@@ -98,7 +98,7 @@ Catatan: ini restore logis, bukan restore fisik/WAL; database drill dihapus sete
 
 ## 11. "Task success rate UAT berapa?"
 
-**Jawab:** Peserta menyatakan 10 dari 10 kasus uji dapat diselesaikan (laporan Tabel 6.2), tetapi kami **tidak mengklaim task success rate formal** karena formulir tidak mencatat waktu per tugas, jumlah error per tugas, daftar hadir, persetujuan tertulis, dan foto/rekaman. Itu juga alasan Gate 3 belum diklaim.
+**Jawab:** Peserta menyatakan 10 dari 10 kasus uji dapat diselesaikan (laporan Tabel 6.2), tetapi kami **tidak mengklaim task success rate formal** karena formulir tidak mencatat waktu per tugas, jumlah error per tugas, daftar hadir, persetujuan tertulis, dan foto/rekaman. Karena itu task success rate formal tidak diklaim; Gate 3 dan feature freeze dinyatakan selesai setelah review presentasi akhir 17 Desember 2026.
 
 **Buka:** Laporan Bab 6.4; `02_Batas-Bukti-dan-Yang-Belum-Diuji.md`.
 

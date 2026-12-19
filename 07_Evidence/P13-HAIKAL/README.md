@@ -7,7 +7,7 @@ Folder ini berisi salinan bukti QA teknologi P13. Sumber kanonik tetap di `04_Te
 - `P13-HAIKAL-QA.md` - checklist QA topologi, hosting, deployment, dan NFR.
 - `P13-NFR-Test-Plan.md` - rencana uji NFR untuk P14/P15.
 
-Salinan NFR, hosting, security, topologi, dan deployment tidak disimpan lagi di folder ini. Sumber kanonik ada di `04_Technology/` dan `02_Data/diagrams/erd-actual.png`.
+Salinan NFR, hosting, security, topologi, dan deployment tidak disimpan lagi di folder ini. Sumber kanonik ada di `04_Technology/` dan `02_Data/diagrams/P16-ERD-Growpath.png`.
 
 ## Catatan
 
