@@ -1,0 +1,21 @@
+=== DRY RUN ===
+Tenant: 31886f23-9948-4cc9-9cb5-966403f8fecb
+Baris valid: 3
+Dry-run: 3 baris akan diimpor, transaksi di-rollback.
+exit: 0
+tenant setelah dry-run: 0
+=== IMPORT ===
+Tenant: 2d35686e-ee49-40c4-9833-23e763faff8f
+Baris valid: 3
+Berhasil impor: 3 profil.
+Rollback: hapus tenant impor atau pulihkan dari backup.
+exit: 0
+=== VERIFIKASI ===
+tenant: (UUID('2d35686e-ee49-40c4-9833-23e763faff8f'), 'Impor Anonim P15', 'impor-p15-20261205', 'partner')
+users: 3
+profiles: 3
+  ('Usaha A', 'Pemilik A', 'jasa', Decimal('80.00'))
+  ('Usaha B', 'Pemilik B', 'kuliner', Decimal('80.00'))
+  ('Usaha C', 'Pemilik C', 'perdagangan', Decimal('80.00'))
+=== CLEANUP ===
+database drill dihapus

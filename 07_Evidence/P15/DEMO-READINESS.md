@@ -1,5 +1,8 @@
 # P15 · Checklist Kesiapan Demo
 
+> **Arsip historis (snapshot 4 Desember 2026).** Demo Day P16 terlaksana 17 Desember 2026; Gate 3 dan feature freeze dinyatakan selesai setelah presentasi akhir direview dosen pengampu. Status final: `07_Evidence/P16/FINAL-STATUS-20261219.md`; deck dan naskah final ada di `09_Pitch/`.
+
+
 **Tanggal:** 4 Desember 2026  
 **Status:** aplikasi sudah ter-deploy dan dua akun teruji. Demo belum siap sampai data demo, video cadangan, dan latihan 7 menit selesai.
 

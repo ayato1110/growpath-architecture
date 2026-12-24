@@ -1,6 +1,6 @@
 # Indeks Bukti Final
 
-**Diperbarui:** 13 Desember 2026. Indeks ini menggantikan indeks P13 yang sudah tidak sesuai.
+**Diperbarui:** 19 Desember 2026. Indeks ini menggantikan indeks P13 dan indeks 13 Desember 2026.
 
 ## 1. Bukti per tahap
 
@@ -16,33 +16,35 @@
 | RLS dan trigger | Ada | `Uji RLS*.png`, `Uji Trigger.png` |
 | Smoke test P14 | Ada | `P14/smoke-report.json`, `P14/TEST-CASES-P14.md` |
 | Screenshot P14 | Ada | `P14/screenshots/` |
-| UAT form | Ada, 2 respons | `P15/UAT-RESULTS-20261213.md` |
-| Laporan UAT lengkap | Belum | Waktu tugas, daftar hadir, persetujuan, bukti observasi belum lengkap |
-| SUS | Ada, 65,0 | `P15/UAT-RESULTS-20261213.md` |
-| Nilai AI peserta | Ada, 1,8/5 | `P15/UAT-RESULTS-20261213.md` |
-| Uji ulang AI teknis | Ada, 5/5 menjawab | `P15/AI-QUALITY-RETEST-20261213.md` |
-| Penilaian ulang peserta | Belum | Template: `P15/UAT-RERATE-CHAT-TEMPLATE.md` |
+| UAT final | Ada, 6 respons; AI 4,7/5; SUS 73,75; 10/10 | `P15/UAT-RESULTS-FINAL-20261215.md` |
+| UAT awal (baseline historis) | Ada, 2 respons; AI 1,8/5; SUS 65,0 | `P15/UAT-RESULTS-20261213.md` |
+| Uji ulang teknis AI | Ada, 5/5 pertanyaan dijawab | `P15/AI-QUALITY-RETEST-20261213.md` |
 | Backup terjadwal | Ada | `P15/BACKUP-RUN-20261205.txt` |
 | Restore database baru | Ada | `P15/RESTORE-DRILL.md`, `P15/RESTORE-DRILL-20261204.txt` |
 | Restore artefak backup | Ada | `P15/BACKUP-ARTIFACT-RESTORE-20261205.txt` |
 | Impor anonim | Ada | `P15/IMPORT-ANONIM-20261205.txt` |
-| Gate 3 | Belum | `P15/GATE-3-CHECKLIST.md` |
-| Kesiapan P16 | Sebagian | `P16/READINESS-20261214.md` |
+| Smoke test produksi lima Must | Ada | `P15/PRODUCTION-SMOKE-20261205.txt` |
+| Region fix `icn1` | Ada | `P16/REGION-FIX-20261215.md` |
+| Gate 3 dan feature freeze | Selesai setelah review presentasi akhir 17 Des 2026 | `P16/FINAL-STATUS-20261219.md` |
+| Kesiapan P16 | Selesai (snapshot 14 Des diarsipkan) | `P16/FINAL-STATUS-20261219.md`, `P16/READINESS-20261214.md` |
 
 ## 2. Artefak yang sering ditanya
 
 | Pertanyaan | Jawaban |
 |---|---|
-| ERD aktual | `../02_Data/diagrams/erd-actual.png` |
+| ERD terbaru | `../02_Data/diagrams/P16-ERD-Growpath.png`, `.drawio` |
 | Deployment final | `../04_Technology/P15-Deployment-Diagram.png`, `../04_Technology/P15-Deployment.md` |
 | Model bisnis | `../01_Business/P15-Business-Model.md` |
 | Traceability | `../06_Governance/P13-Traceability-Matrix.md` |
 | TCO | `../04_Technology/P15-TCO.md` |
 | Roadmap | `../05_Opportunities/P15-Architecture-Roadmap.md` |
+| Deck dan naskah P16 | `../09_Pitch/` |
+| Paket bukti pengujian | `../BUKTI-PENGUJIAN/README.md` |
+| Artefak per fase ADM | `../TOGAF-ADM/README.md` |
 
 ## 3. Aturan
 
 - Bukti rencana tidak sama dengan bukti pelaksanaan.
 - Tangkapan layar tanpa tanggal dan konteks bukan bukti penuh.
-- Angka SUS, nilai AI, dan waktu tugas tidak boleh diisi tanpa data peserta.
+- Angka final UAT merujuk `P15/UAT-RESULTS-FINAL-20261215.md`; angka awal tetap diarsipkan.
 - Data pribadi peserta tidak ditampilkan; gunakan kode P-01/P-02.

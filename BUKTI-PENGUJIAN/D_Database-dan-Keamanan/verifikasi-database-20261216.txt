@@ -1,0 +1,61 @@
+GROWPATH - VERIFIKASI DATABASE AKTUAL
+Waktu: 2026-12-16 14:45:14 WIB
+Sumber: database aktif dari DATABASE_URL (tanpa menampilkan kredensial)
+
+Server: PostgreSQL 17.12 on aarch64-unknown-linux-gnu
+Jumlah tabel (public, BASE TABLE): 23
+Jumlah kolom tabel dasar: 251
+Jumlah kolom view v_assessment_report: 20
+Jumlah kolom di information_schema (public): 271
+Primary key: 23
+Foreign key: 38
+Unique constraint: 12
+Check constraint (pg_constraint contype='c'): 37
+View: 1
+Daftar view: v_assessment_report
+Kolom numeric_value: assessment_answer.numeric_value tipe numeric(18,2)
+
+Seed / data referensi:
+  criterion          31 baris
+  dimension          6 baris
+  segment            4 baris
+  plan               3 baris
+
+Tabel fase 2 (ada di skema, belum diisi):
+  mentor_session     0 baris
+  subscription       0 baris
+  invoice            0 baris
+  report             0 baris
+  notification       0 baris
+
+RLS aktif pada 10 tabel (10 policy):
+  ai_answer_log, assessment, assessment_answer, audit_log, consultation, dimension_score, milestone, progress_log, roadmap, umkm_profile
+
+Trigger pengguna: 17 total (15 trigger updated_at + 2 trigger append-only)
+  append-only: audit_log.trg_audit_log_append_only
+  append-only: progress_log.trg_progress_log_append_only
+
+Daftar 23 tabel:
+  - ai_answer_log
+  - assessment
+  - assessment_answer
+  - audit_log
+  - consultation
+  - criterion
+  - dimension
+  - dimension_score
+  - invoice
+  - knowledge_chunk
+  - knowledge_document
+  - mentor_session
+  - milestone
+  - notification
+  - plan
+  - progress_log
+  - report
+  - roadmap
+  - segment
+  - subscription
+  - tenant
+  - umkm_profile
+  - user

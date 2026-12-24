@@ -3,7 +3,7 @@
 **Deliverable:** PR14-02
 **Pemilik:** Ripa Bagaskara
 **Disusun oleh:** Tim Growpath P13, 22 November 2026
-**Status:** v2.0, 13 Desember 2026. Canvas tetap; model ekonomi dan pembelaan diperdalam di `P15-Business-Model.md`.
+**Status:** v2.1 final P16, 19 Desember 2026. Canvas tetap; model ekonomi dan pembelaan diperdalam di `P15-Business-Model.md`.
 
 ## Canvas
 
@@ -18,7 +18,7 @@ Sumber editable: `diagrams/P13-Business-Model-Canvas.drawio`.
 - **Paket usulan:** 50 UMKM Rp45 juta/tahun (Rp900 ribu/UMKM); 200 UMKM Rp140 juta/tahun (Rp700 ribu/UMKM). Harga belum divalidasi.
 - **Titik impas langsung:** sekitar Rp496 ribu/UMKM/tahun pada skala 50 UMKM. Margin kontribusi 41–52% sebelum biaya tim inti.
 - **Pembeda:** katalog 31 kriteria yang berversi, skor deterministik, data benchmark, dan jejak audit — bukan model AI.
-- **Status bukti:** UAT baru dua peserta; SUS 65,0 dan nilai AI 1,8. Model belum boleh diklaim tervalidasi.
+- **Status bukti final:** UAT 6 respons; nilai AI 4,7/5 dan SUS 73,75 (target terlampaui); 10/10 kasus dinyatakan lulus peserta. Harga dan margin tetap asumsi yang diuji pada pilot institusi.
 
 Rincian unit economics, go-to-market, moat, risiko, dan kriteria berhenti ada di `P15-Business-Model.md`.
 
@@ -132,12 +132,12 @@ Harga per kontrak institusi. Rentang usulan: Rp45 juta/tahun untuk 50 UMKM, Rp14
 
 ## 4. Bukti, asumsi, dan batas klaim
 
-| Butir | Status 13 Desember 2026 | Bukti |
+| Butir | Status final P16 (19 Desember 2026) | Bukti |
 |---|---|---|
 | Mitra UAT | Satu, Rumah Setrika | `07_Evidence/P14-01/` |
-| UAT | Form terisi 2 respons; laporan lengkap belum | `07_Evidence/P15/UAT-RESULTS-20261213.md` |
-| SUS | 65,0 (target 68) | Form UAT |
-| Nilai AI | 1,8/5 (target 4,0); uji ulang teknis 5/5 menjawab | `AI-QUALITY-RETEST-20261213.md` |
+| UAT | 6 respons (2 awal, 2 penilaian ulang AI, 2 revisi SUS); 10/10 kasus dinyatakan lulus peserta | `07_Evidence/P15/UAT-RESULTS-FINAL-20261215.md` |
+| SUS | 73,75 (target 68); awal 65,0 | Form UAT |
+| Nilai AI | 4,7/5 (target 4,0); awal 1,8/5; uji ulang teknis 5/5 menjawab | `07_Evidence/P15/UAT-RESULTS-FINAL-20261215.md` |
 | Kesiapan bayar institusi | Belum diuji | Belum ada LOI/kontrak |
 | Biaya infrastruktur | Dihitung dari harga daftar | `04_Technology/P15-TCO.md` |
 | Margin | Estimasi, bukan laba | `P15-Business-Model.md` §6 |
